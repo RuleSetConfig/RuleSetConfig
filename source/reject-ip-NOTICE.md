@@ -26,6 +26,30 @@ The maintainer added 119.29.29.29/32 on 2026-11-29 after observing Tencent
 START query the HTTPDNS endpoint on TCP port 80. The address also serves
 DNSPod Public DNS on port 53.
 
+## Mainland China public recursive DNS addresses
+
+The 2026-11-29 review covers addresses published for public recursive DNS
+services from mainland Chinese providers and the current addresses of their
+identified encrypted DNS endpoints. Each addition covers an individual host
+address across all destination ports.
+
+| Service | IPv4 | IPv6 | References |
+| --- | --- | --- | --- |
+| AliDNS | `223.5.5.5`, `223.6.6.6` | `2400:3200::1`, `2400:3200:baba::1` | [Alibaba Cloud public DNS](https://help.aliyun.com/zh/dns/free-service-disclaimer) |
+| DNSPod Public DNS | `119.29.29.29`, `1.12.12.12`, `120.53.53.53`, `1.12.34.56` | `2402:4e00::`, `2402:4e00:1::` | [Tencent Cloud device setup](https://cloud.tencent.com/document/product/302/110786), [DNSPod production encrypted endpoints](https://docs.dnspod.cn/notices/guan-yu-doh-dotdu-li-ce-shi-ipxia-xian-de-gong-gao/) |
+| 114DNS | `114.114.114.110`, `114.114.114.114`, `114.114.114.119`, `114.114.115.110`, `114.114.115.115`, `114.114.115.119` | — | [114DNS access addresses](https://www.114dns.com/) |
+| Baidu Public DNS | `180.76.76.76` | `2400:da00::6666` | [Baidu public DNS help](https://dudns.baidu.com/support/localdns/Address/index.html) |
+| 360 Secure DNS | `101.226.4.6`, `218.30.118.6`, `123.125.81.6`, `140.207.198.6`, `101.198.198.198`, `101.198.199.200`, `101.198.192.33`, `101.198.193.29` | — | [360 DNS device setup](https://sdns.360.net/dnsPublic.html), [360 mobile DNS setup](https://sdns.360.net/mobile/dnsPublic.html) |
+| CNNIC SDNS | `1.2.4.8`, `210.2.4.8` | — | [CNNIC recursive resolution](https://www.cnnic.cn/n4/2026/0105/c221-11459.html) |
+| Volcengine PublicDNS | `180.184.1.1`, `180.184.2.2` | — | [TrafficRoute public DNS addresses](https://docs.volcengine.com/docs/traffic-route-dns-suite/vpc-designated-exit-ip-resolution-based-on-privatezone-forwarding?lang=zh) |
+| OneDNS | `117.50.10.10`, `52.80.52.52`, `117.50.22.22`, `52.80.66.66`, `117.50.60.30`, `52.80.60.30`, `52.80.248.44`, `42.236.73.39`, `54.223.159.81` | `2400:7fc0:849e:200::4`, `2400:7fc0:849e:200::8`, `2404:c2c0:85d8:901::4`, `2404:c2c0:85d8:901::8` | [OneDNS personal service](https://www.onedns.net/personal), [AdGuard OneDNS connection settings](https://adguard-dns.io/kb/general/dns-providers/#onedns) |
+| BII IPv6 Public DNS | — | `240c::6644`, `240c::6666` | [Public launch and access addresses](https://www.cww.net.cn/article?id=480956), [Prefix in RIPE RIS](https://stat.ripe.net/240c%3A%3A%2F48) |
+
+Google Public DNS and Cloudflare DNS returned the same A records for
+DNSPod's doh.pub, dot.pub and dns64.doh.pub, 360's doh.360.cn and dot.360.cn,
+and OneDNS's doh.onedns.net, dot.onedns.net, doh-pure.onedns.net and
+dot-pure.onedns.net during the review.
+
 ## Source attribution and snapshots
 
 SukkaW/Surge, Reject Non-IP:
