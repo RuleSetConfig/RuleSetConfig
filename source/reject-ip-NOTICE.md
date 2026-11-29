@@ -20,6 +20,12 @@ require a separate scope review. Current DNS answers were also sampled: they
 differ from these maintained HTTPDNS snapshots and were not used to infer
 exclusive ownership or to pin shared CDN networks.
 
+## Maintainer-selected HTTPDNS addition
+
+The maintainer added 119.29.29.29/32 on 2026-11-29 after observing Tencent
+START query the HTTPDNS endpoint on TCP port 80. The address also serves
+DNSPod Public DNS on port 53.
+
 ## Source attribution and snapshots
 
 SukkaW/Surge, Reject Non-IP:
