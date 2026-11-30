@@ -8,22 +8,22 @@
     "google": {
       "url": "https://www.gstatic.com/ipranges/goog.json",
       "bytes": 6315,
-      "sha256": "62521c32b4d086ae0a964da4e5720a74369966a6caec5cb6de3effcaed766318"
+      "sha256": "fc4ba5ad431751c5ac770e616f6291d0f2284ed34e68a3b65a1192098d265070"
     },
     "google-cloud": {
       "url": "https://www.gstatic.com/ipranges/cloud.json",
       "bytes": 117975,
-      "sha256": "dec66cd2414cb0c90af640d07eff05fb67a8117f68390aa8835b39b4d0cb68ee"
+      "sha256": "50b654ff65e5d65fc734f3c6e882c1245f441a752f46af308cfa7235b4d42990"
     },
     "microsoft365": {
       "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=1a018bf0-72b1-4ffd-8ce8-152303bc5927",
-      "bytes": 27239,
-      "sha256": "01da0d29fd8925ffd445bd95d8906613e68aeb29b09a11dc62b4cb12c596736e"
+      "bytes": 27143,
+      "sha256": "d63de88775d1f5556ea36e8891beef8cd79b27500600849e7d6888f9fb62bf1c"
     },
     "meta": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
       "bytes": 63770,
-      "sha256": "590a832ea83c2e41a4d97aa9c637dc95674ab1adc3c919de90cfb766b3d961b3",
+      "sha256": "a02e748fb3ed5f3af1b19abe86dbbc6e22f67d1160295b81cc6d88e176f4b9b4",
       "representation": "canonical RIPEstat resource, query interval and prefix timelines"
     },
     "curated": {
@@ -39,12 +39,12 @@
   },
   "outputs": {
     "PROXY-IP-SET.list": {
-      "bytes": 13842,
-      "sha256": "a288e71f3c108a82e3eb17dad9faa88cf51ecb69f9351389d1d8abfe8679c20f"
+      "bytes": 13818,
+      "sha256": "c9ea2fe8b2028a55de78e7305f50d29b65936c9fc8c04da405f775536f69da07"
     },
     "PROXY-IP-SET.srs": {
-      "bytes": 2460,
-      "sha256": "58c6d996b269a262f0fd22bec4f445d9a31e89d22f28fee1da374a6f3f6f86b6"
+      "bytes": 2456,
+      "sha256": "24b01c03cad2a54d5bf721cf21d333dde2d0166508c89c7fe66a9048a4c735ae"
     }
   },
   "selection": {
@@ -58,7 +58,7 @@
         "ipv6": 95
       },
       "microsoft365": {
-        "ipv4": 40,
+        "ipv4": 39,
         "ipv6": 62
       },
       "meta": {
@@ -83,7 +83,7 @@
     ],
     "meta": {
       "asn": 32934,
-      "query_endtime": "2026-11-28T16:00:00",
+      "query_endtime": "2026-11-29T16:00:00",
       "observed_prefixes": 554,
       "active_prefixes": 543
     },
@@ -92,7 +92,7 @@
       "ipv6": 18
     },
     "result_cidrs": {
-      "ipv4": 381,
+      "ipv4": 380,
       "ipv6": 167
     },
     "direct_ip_overlap": [],
