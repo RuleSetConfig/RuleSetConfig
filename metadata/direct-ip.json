@@ -7,13 +7,13 @@
   "sources": {
     "apnic": {
       "url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest",
-      "bytes": 4365542,
-      "sha256": "0eae245825badfeec052ee6596f8639206fc2787c8aa537af5309083caf6f5cc"
+      "bytes": 4366321,
+      "sha256": "de39b78ab140a86bf2d1d8c70e6f9e8b0a7b159cd5cc828233980a7bbcd240da"
     },
     "apnic_md5": {
       "url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest.md5",
       "bytes": 64,
-      "sha256": "c4bca856343d2a9d1af46b3b9b5241b04ce1a70e6166d33e2cb212a1ebdd29d7"
+      "sha256": "17ad87cb09203af798970d7ca81605f31e184c708c8c73694814ed455aff36f6"
     }
   },
   "outputs": {
@@ -33,15 +33,15 @@
       "assigned"
     ],
     "country_semantics": "organisation allocation/assignment country; not physical geolocation",
-    "serial": "20261201",
+    "serial": "20261203",
     "start_date": "19830613",
-    "end_date": "20261130",
+    "end_date": "20261202",
     "utc_offset": "+1000",
-    "total_records": 89911,
+    "total_records": 89928,
     "type_records": {
-      "asn": 14047,
-      "ipv4": 58479,
-      "ipv6": 17385
+      "asn": 14056,
+      "ipv4": 58484,
+      "ipv6": 17388
     },
     "cn_records": {
       "ipv4": 8797,
