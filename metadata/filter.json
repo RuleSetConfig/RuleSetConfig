@@ -17,8 +17,8 @@
     },
     "filter_1": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
-      "bytes": 4815252,
-      "sha256": "bfef75ae2c0aac8c17ad4ec74bfa52943c76513a6af3a105641be498285302f7"
+      "bytes": 4815173,
+      "sha256": "5cab22bb2b8c964d54ce2097db8f260272d3ad85a86027c3f69573cfc55d8b4f"
     },
     "filter_2": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
@@ -27,18 +27,18 @@
     },
     "filter_27": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt",
-      "bytes": 4789132,
-      "sha256": "2e9f7b519771f4870dc7ad8d1011dc5bc8fa5eaf731fbff7ae05f73830e1f808"
+      "bytes": 4794952,
+      "sha256": "0b116140826734e7092a4b0024ba1643f8d11c2b302b89bf4031bcfe2cc7727e"
     },
     "filter_34": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
-      "bytes": 4163922,
-      "sha256": "86e9d3c56ca0f89a777e56264d4449a2f213b6b92cc89a2b9a730ae44e05f665"
+      "bytes": 4169131,
+      "sha256": "d01955a304e0cb62848b2e2fe1834633cc477dddb90533c04acf5ffc2a4ae301"
     },
     "filter_5": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_5.txt",
-      "bytes": 1444012,
-      "sha256": "ffcd4d7dca2d089413f78b9f915db5e77e067273bb2692385c967044173556ee"
+      "bytes": 1449725,
+      "sha256": "a9248a264478262c240d1f3078be08ec9030f075fbb48b9672b5643d755e5186"
     },
     "filter_53": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
@@ -47,8 +47,8 @@
     },
     "filter_59": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_59.txt",
-      "bytes": 57240,
-      "sha256": "592fe005f5548f429dbafa748fa9d912afad9917a461d7fdb47a5862fe40eeda"
+      "bytes": 55319,
+      "sha256": "2974f73b9adbc9046cb8c8894e94dddd3ac0fab6acfe7007e3c3547cb10f19de"
     },
     "filter_optimizer": {
       "url": "repository:scripts/filter_optimizer.py",
@@ -477,7 +477,7 @@
     "application_scope_sources": {
       "filter_1.txt": {
         "before": {
-          "suffix": 198502,
+          "suffix": 198382,
           "exact": 1,
           "patterns": 1363
         },
@@ -487,7 +487,7 @@
           "patterns": 231
         },
         "removed": {
-          "suffix": 197737,
+          "suffix": 197617,
           "exact": 1,
           "patterns": 1132
         },
@@ -566,7 +566,7 @@
       },
       "filter_5.txt": {
         "before": {
-          "suffix": 63671,
+          "suffix": 63931,
           "exact": 0,
           "patterns": 0
         },
@@ -576,7 +576,7 @@
           "patterns": 0
         },
         "removed": {
-          "suffix": 62812,
+          "suffix": 63072,
           "exact": 0,
           "patterns": 0
         },
@@ -662,7 +662,7 @@
       },
       "filter_59.txt": {
         "before": {
-          "suffix": 1043,
+          "suffix": 1008,
           "exact": 0,
           "patterns": 0
         },
@@ -672,7 +672,7 @@
           "patterns": 0
         },
         "removed": {
-          "suffix": 1041,
+          "suffix": 1006,
           "exact": 0,
           "patterns": 0
         },
@@ -683,7 +683,7 @@
     },
     "source_counts": {
       "filter_1.txt": {
-        "accepted": 199439,
+        "accepted": 199319,
         "badfilter": 5,
         "disabled-by-badfilter": 1,
         "exception-lines": 215,
@@ -694,19 +694,19 @@
         "accepted": 6540
       },
       "filter_27.txt": {
-        "accepted": 212548
+        "accepted": 212832
       },
       "filter_34.txt": {
-        "accepted": 177375
+        "accepted": 177562
       },
       "filter_5.txt": {
-        "accepted": 63671
+        "accepted": 63931
       },
       "filter_53.txt": {
         "accepted": 921
       },
       "filter_59.txt": {
-        "accepted": 1043
+        "accepted": 1008
       },
       "reject-domain-exclusions.list": {
         "manual-domain-exclusions": 1
