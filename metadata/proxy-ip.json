@@ -8,12 +8,12 @@
     "google": {
       "url": "https://www.gstatic.com/ipranges/goog.json",
       "bytes": 6315,
-      "sha256": "da0b3783599a7b2f41aa3c030fa3334fe8ccabd1d90b5a1b1ff17f1962841622"
+      "sha256": "c52f246b7f1a057e0f4fe116b3fd5101171ba1f70c94e79ee6b6c3fa64d8e357"
     },
     "google-cloud": {
       "url": "https://www.gstatic.com/ipranges/cloud.json",
       "bytes": 117975,
-      "sha256": "6a145779c8382d5299afa6a3777a590be14c5a43bcdce53901a8a38efc0e03f0"
+      "sha256": "269ff207bdc5b4078cd70cd20f0d0dd19dfb3a68b884ff5fb626c4acd4157c10"
     },
     "microsoft365": {
       "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=1a018bf0-72b1-4ffd-8ce8-152303bc5927",
@@ -22,8 +22,8 @@
     },
     "meta": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
-      "bytes": 62775,
-      "sha256": "0fd0b0a9686146a31a2c11a1a7f17b32abd252a4acd744d29fd9401659fd5a3b",
+      "bytes": 62152,
+      "sha256": "37cbc3039ca8359c77fc1ad66858fbd530f1cfedc24e8dc5a618fdf86c6d8dda",
       "representation": "canonical RIPEstat resource, query interval and prefix timelines"
     },
     "curated": {
@@ -33,8 +33,8 @@
     },
     "direct_ip": {
       "url": "repository:DIRECT-IP-SET.list",
-      "bytes": 178195,
-      "sha256": "abd9b98310721d2ca53ff8d4aa6bd355badcb958c15b8ab9a7b326840a38ddd4"
+      "bytes": 178219,
+      "sha256": "abc01763e40dd809134a006266c85d31dee1832a49a3eaa45143fd4787e89afc"
     }
   },
   "outputs": {
@@ -62,8 +62,8 @@
         "ipv6": 62
       },
       "meta": {
-        "ipv4": 231,
-        "ipv6": 313
+        "ipv4": 230,
+        "ipv6": 312
       }
     },
     "google_services_after_cloud_exclusion": {
@@ -83,9 +83,9 @@
     ],
     "meta": {
       "asn": 32934,
-      "query_endtime": "2026-12-04T00:00:00",
-      "observed_prefixes": 550,
-      "active_prefixes": 544
+      "query_endtime": "2026-12-05T00:00:00",
+      "observed_prefixes": 545,
+      "active_prefixes": 542
     },
     "curated_cidrs": {
       "ipv4": 21,
