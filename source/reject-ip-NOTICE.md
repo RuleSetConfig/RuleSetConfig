@@ -20,11 +20,12 @@ require a separate scope review. Current DNS answers were also sampled: they
 differ from these maintained HTTPDNS snapshots and were not used to infer
 exclusive ownership or to pin shared CDN networks.
 
-## Maintainer-selected HTTPDNS addition
+## Tencent START HTTPDNS
 
 The maintainer added 119.29.29.29/32 on 2026-11-29 after observing Tencent
-START query the HTTPDNS endpoint on TCP port 80. The address also serves
-DNSPod Public DNS on port 53.
+START query the HTTPDNS endpoint on TCP port 80. The rule was removed on
+2026-12-05 to allow that connection. DNSPod Public DNS also uses this address
+on port 53.
 
 ## Mainland China public recursive DNS addresses
 
@@ -36,7 +37,7 @@ address across all destination ports.
 | Service | IPv4 | IPv6 | References |
 | --- | --- | --- | --- |
 | AliDNS | `223.5.5.5`, `223.6.6.6` | `2400:3200::1`, `2400:3200:baba::1` | [Alibaba Cloud public DNS](https://help.aliyun.com/zh/dns/free-service-disclaimer) |
-| DNSPod Public DNS | `119.29.29.29`, `1.12.12.12`, `120.53.53.53`, `1.12.34.56` | `2402:4e00::`, `2402:4e00:1::` | [Tencent Cloud device setup](https://cloud.tencent.com/document/product/302/110786), [DNSPod production encrypted endpoints](https://docs.dnspod.cn/notices/guan-yu-doh-dotdu-li-ce-shi-ipxia-xian-de-gong-gao/) |
+| DNSPod Public DNS | `1.12.12.12`, `120.53.53.53`, `1.12.34.56` | `2402:4e00::`, `2402:4e00:1::` | [Tencent Cloud device setup](https://cloud.tencent.com/document/product/302/110786), [DNSPod production encrypted endpoints](https://docs.dnspod.cn/notices/guan-yu-doh-dotdu-li-ce-shi-ipxia-xian-de-gong-gao/) |
 | 114DNS | `114.114.114.110`, `114.114.114.114`, `114.114.114.119`, `114.114.115.110`, `114.114.115.115`, `114.114.115.119` | — | [114DNS access addresses](https://www.114dns.com/) |
 | Baidu Public DNS | `180.76.76.76` | `2400:da00::6666` | [Baidu public DNS help](https://dudns.baidu.com/support/localdns/Address/index.html) |
 | 360 Secure DNS | `101.226.4.6`, `218.30.118.6`, `123.125.81.6`, `140.207.198.6`, `101.198.198.198`, `101.198.199.200`, `101.198.192.33`, `101.198.193.29` | — | [360 DNS device setup](https://sdns.360.net/dnsPublic.html), [360 mobile DNS setup](https://sdns.360.net/mobile/dnsPublic.html) |
