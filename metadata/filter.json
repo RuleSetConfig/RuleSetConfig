@@ -17,8 +17,8 @@
     },
     "filter_1": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
-      "bytes": 4840964,
-      "sha256": "543c0d2f4c443b9693d6d6194f034454da354c195afbcdfcc63bf6a0b8369fe5"
+      "bytes": 4879709,
+      "sha256": "bb30aadc43fcb7f0e79b1eea0647cf2aff38005434a71a0bcc3b003ab7923c6c"
     },
     "filter_2": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
@@ -27,18 +27,18 @@
     },
     "filter_27": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt",
-      "bytes": 4829367,
-      "sha256": "9cbcd2f8799c31b06d1a9b782b8b8b13f4e67553ee90be62aa7870cb91113e8c"
+      "bytes": 4874990,
+      "sha256": "abea17a0c20407a0e5701c0613754a8c72d36c0b619d73cd3a15760045673f2a"
     },
     "filter_34": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
-      "bytes": 4089021,
-      "sha256": "e49002d1d23da4467cbc818b31f91a8c22775d786e3703f3f3a43139d80d7f89"
+      "bytes": 3863716,
+      "sha256": "de84469b7e7544986542df11e12b1e78279a087e572593eb2730b55c950ccaa5"
     },
     "filter_5": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_5.txt",
-      "bytes": 1468118,
-      "sha256": "81323ef863d7cd4567bbd23e8ce7665e90f2877b44501e11d3310e950da74b29"
+      "bytes": 1479135,
+      "sha256": "15114546071ccc4178f72948f8d7bd7af67423607be083c0ddae615f629cf09c"
     },
     "filter_53": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
@@ -362,7 +362,7 @@
         "mode": "source-only",
         "source": "reject-domain-set.list",
         "policy_sha256": "f028801b42e22ab1b666abfa5a47f7f5cb4e373af65d32e37efc9b3f2c3910f8",
-        "omitted_base_suffix": 998,
+        "omitted_base_suffix": 999,
         "omitted_base_exact": 309,
         "omitted_base_migration": "disabled"
       },
@@ -432,7 +432,7 @@
     "surge_only": [],
     "source_inclusions": {
       "filter_1.txt": {
-        "suffix": 766,
+        "suffix": 778,
         "exact": 0,
         "patterns": 231,
         "ip_rules": 99
@@ -477,19 +477,19 @@
     "application_scope_sources": {
       "filter_1.txt": {
         "before": {
-          "suffix": 199531,
+          "suffix": 201046,
           "exact": 1,
-          "patterns": 1363
+          "patterns": 1365
         },
         "selected": {
-          "suffix": 766,
+          "suffix": 778,
           "exact": 0,
           "patterns": 231
         },
         "removed": {
-          "suffix": 198765,
+          "suffix": 200268,
           "exact": 1,
-          "patterns": 1132
+          "patterns": 1134
         },
         "families": {
           "alibaba": 85,
@@ -513,14 +513,14 @@
           "mozilla": 5,
           "netease": 16,
           "openai": 2,
-          "oppo-vivo": 11,
+          "oppo-vivo": 12,
           "pinduoduo": 3,
           "qihoo-sogou": 27,
           "qimao": 1,
           "samsung": 31,
           "tencent": 47,
           "travel": 4,
-          "web-ad-analytics": 101,
+          "web-ad-analytics": 112,
           "weibo": 14,
           "xiaohongshu": 9,
           "xiaomi": 33,
@@ -566,7 +566,7 @@
       },
       "filter_5.txt": {
         "before": {
-          "suffix": 64757,
+          "suffix": 65195,
           "exact": 0,
           "patterns": 0
         },
@@ -576,7 +576,7 @@
           "patterns": 0
         },
         "removed": {
-          "suffix": 63897,
+          "suffix": 64335,
           "exact": 0,
           "patterns": 0
         },
@@ -683,7 +683,7 @@
     },
     "source_counts": {
       "filter_1.txt": {
-        "accepted": 200468,
+        "accepted": 201984,
         "badfilter": 5,
         "disabled-by-badfilter": 1,
         "exception-lines": 215,
@@ -694,13 +694,13 @@
         "accepted": 6540
       },
       "filter_27.txt": {
-        "accepted": 214110
+        "accepted": 216195
       },
       "filter_34.txt": {
-        "accepted": 175771
+        "accepted": 167672
       },
       "filter_5.txt": {
-        "accepted": 64757
+        "accepted": 65195
       },
       "filter_53.txt": {
         "accepted": 921
