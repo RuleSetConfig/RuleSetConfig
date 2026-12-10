@@ -8,12 +8,12 @@
     "google": {
       "url": "https://www.gstatic.com/ipranges/goog.json",
       "bytes": 6315,
-      "sha256": "dc6f41b61abc42f430f2e5ab7c2d73101b3c4fc0507eca05ae38b5c6db1c9eae"
+      "sha256": "96ee8b6b422c8b50fd688d2d65f2faea224904f8af1dbe7015a0190868e4cad4"
     },
     "google-cloud": {
       "url": "https://www.gstatic.com/ipranges/cloud.json",
       "bytes": 118975,
-      "sha256": "09562b4543f294872b34554a8a672c0fc72906c7c520b2726ad94ff2f912533c"
+      "sha256": "fe4dd55cc2430663260657d55daa467b9fffbae6b1da1fc1bf06b062d8233e1d"
     },
     "microsoft365": {
       "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=1a018bf0-72b1-4ffd-8ce8-152303bc5927",
@@ -22,8 +22,8 @@
     },
     "meta": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
-      "bytes": 62534,
-      "sha256": "9d3cb649108163e6aa6152ea30dd8326449bef05b866e392a4d9fc87edf2e6e7",
+      "bytes": 62670,
+      "sha256": "24f30c299d3c90d07c3d46f31ffdecef76685433a2485769c4934303a33301c9",
       "representation": "canonical RIPEstat resource, query interval and prefix timelines"
     },
     "curated": {
@@ -83,7 +83,7 @@
     ],
     "meta": {
       "asn": 32934,
-      "query_endtime": "2026-12-09T00:00:00",
+      "query_endtime": "2026-12-10T00:00:00",
       "observed_prefixes": 549,
       "active_prefixes": 544
     },
