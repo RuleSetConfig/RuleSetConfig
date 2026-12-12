@@ -7,13 +7,13 @@
   "sources": {
     "google": {
       "url": "https://www.gstatic.com/ipranges/goog.json",
-      "bytes": 6314,
-      "sha256": "8643ccb2545e0a10ac238ad5c0df9a1773f3a40a78d2a3131a6141b8d401f9b3"
+      "bytes": 6315,
+      "sha256": "1c727dec2f6ebcff3ecd35a0f9f34b4e4698ef283ac0f9b331c142ef13b721f1"
     },
     "google-cloud": {
       "url": "https://www.gstatic.com/ipranges/cloud.json",
-      "bytes": 118974,
-      "sha256": "fd156b00f798bdcc00b10e60f88384c83df6972ba9d392649b53738a0ab9d1c5"
+      "bytes": 118975,
+      "sha256": "7f3f082f6dda6b5a3fe91cccf8150c32297316b8452458fd511f1326d27834e9"
     },
     "microsoft365": {
       "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=1a018bf0-72b1-4ffd-8ce8-152303bc5927",
@@ -22,8 +22,8 @@
     },
     "meta": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
-      "bytes": 63099,
-      "sha256": "cea7ca344af64c8c9424e1efa6ee238f70b414ebde894666b33abf1d140b54bb",
+      "bytes": 63324,
+      "sha256": "c531445c5128fe530bf4d8a676b2b4af88d97399e08cd4fe1cdf5d729ebc832c",
       "representation": "canonical RIPEstat resource, query interval and prefix timelines"
     },
     "curated": {
@@ -62,7 +62,7 @@
         "ipv6": 62
       },
       "meta": {
-        "ipv4": 232,
+        "ipv4": 233,
         "ipv6": 316
       }
     },
@@ -83,9 +83,9 @@
     ],
     "meta": {
       "asn": 32934,
-      "query_endtime": "2026-12-11T08:00:00",
-      "observed_prefixes": 551,
-      "active_prefixes": 548
+      "query_endtime": "2026-12-12T08:00:00",
+      "observed_prefixes": 553,
+      "active_prefixes": 549
     },
     "curated_cidrs": {
       "ipv4": 21,
