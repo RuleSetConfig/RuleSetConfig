@@ -17,8 +17,8 @@
     },
     "filter_1": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
-      "bytes": 4906897,
-      "sha256": "1e41fbf1f50b459d39cdd8ee8179f32a7cbc7b5dc8bbc848699df5b36cf5269e"
+      "bytes": 4914398,
+      "sha256": "8f6cbcc3e86582889e7be5d72274b953d951e625a6437a200ef582eaa5225d2c"
     },
     "filter_2": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
@@ -27,18 +27,18 @@
     },
     "filter_27": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt",
-      "bytes": 4794083,
-      "sha256": "1d10547b25a18d4fdd9a9f253341d163238afa6b0dabc602be76c0d954dcc20f"
+      "bytes": 4801531,
+      "sha256": "881e550930557d400d005b6b492abe165b7a04976798b35ca6e305b7238dc3a2"
     },
     "filter_34": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
-      "bytes": 4020951,
-      "sha256": "5644ba4289eeac2354946fca45fbbf54f300be4e67ca47b8d3e218c3564970f9"
+      "bytes": 4027107,
+      "sha256": "c18cd370856b3e1ec9684e7a6d8f0f4f4ace2af2858d21b1058e3c602639614c"
     },
     "filter_5": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_5.txt",
-      "bytes": 1435269,
-      "sha256": "23977ecb2c55e6af3fc9e1ff36d4aead4c4fad3dc94f547626d3c819e326324a"
+      "bytes": 1440162,
+      "sha256": "83b239e121fa6c1ed729bc82520198e12adc851fc127007c31067112555422e5"
     },
     "filter_53": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
@@ -477,9 +477,9 @@
     "application_scope_sources": {
       "filter_1.txt": {
         "before": {
-          "suffix": 202259,
+          "suffix": 202593,
           "exact": 1,
-          "patterns": 1365
+          "patterns": 1367
         },
         "selected": {
           "suffix": 778,
@@ -487,9 +487,9 @@
           "patterns": 231
         },
         "removed": {
-          "suffix": 201481,
+          "suffix": 201815,
           "exact": 1,
-          "patterns": 1134
+          "patterns": 1136
         },
         "families": {
           "alibaba": 85,
@@ -566,7 +566,7 @@
       },
       "filter_5.txt": {
         "before": {
-          "suffix": 64271,
+          "suffix": 64489,
           "exact": 0,
           "patterns": 0
         },
@@ -576,7 +576,7 @@
           "patterns": 0
         },
         "removed": {
-          "suffix": 63414,
+          "suffix": 63632,
           "exact": 0,
           "patterns": 0
         },
@@ -683,7 +683,7 @@
     },
     "source_counts": {
       "filter_1.txt": {
-        "accepted": 203198,
+        "accepted": 203533,
         "badfilter": 5,
         "disabled-by-badfilter": 1,
         "exception-lines": 216,
@@ -694,13 +694,13 @@
         "accepted": 6540
       },
       "filter_27.txt": {
-        "accepted": 213500
+        "accepted": 213780
       },
       "filter_34.txt": {
-        "accepted": 174248
+        "accepted": 174515
       },
       "filter_5.txt": {
-        "accepted": 64271
+        "accepted": 64489
       },
       "filter_53.txt": {
         "accepted": 921
