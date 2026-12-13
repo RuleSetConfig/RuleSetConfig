@@ -21,7 +21,7 @@ from filter_domains import read_domain_rules
 from filter_optimizer import PatternCoverage, optimize_filter, read_optional_patterns
 from filter_exclusions import DEFAULT_DOMAIN_EXCLUSIONS, read_domain_exclusions, check_domain_exclusions
 from rule_sorting import check_ruleset_order, domain_sort_key
-from scope_compaction import expand_text, compact_text, records as scope_records
+from scope_compaction import expand_text, compact_text, inventory_digest, records as scope_records
 from domain_keywords import (KEYWORD_SOURCE, IMPORT_SOURCE, covering_keyword, covering_domain_or_keyword,
                              read_inline_keywords, read_companion_suffixes, read_companion_domains, read_companion_processes)
 from ip_rulesets import read_networks, subtract
@@ -29,8 +29,8 @@ from ruleset_format import RULE_SET_VERSION, compile_ruleset
 
 TLD_SETS = ("PROXY-DOMAIN-SET", "DIRECT-DOMAIN-SET")
 FILTER_SOURCE_ROLES = {
-    "filter_1.txt": "domains-patterns-and-ips",
-    "filter_2.txt": "domains-patterns-only",
+    "filter_1.txt": "rule-set-and-ips",
+    "filter_2.txt": "rule-set-and-ips",
     "filter_5.txt": "domains-patterns-only",
     "filter_34.txt": "selection-support-only",
     "filter_27.txt": "selection-support-only",
@@ -50,7 +50,8 @@ MANIFEST_CONTRACTS = {
                     "filter_selection", "reject_rule_set_policy",
                     "filter_optimizer", "glob_optimizer", "scope_compactor", "reject_domain_exclusions",
                     "reject_domain_extra", "reject_domain_set_policy", "reject_ip_extra", "reject_ip_notice",
-                    "filter_patterns", "rule_sorting", "merge_filter", "traffic_brand_priority",
+                    "filter_patterns", "rule_sorting", "merge_filter", "filter_imports",
+                    "reject_upstream_notice", "traffic_brand_priority",
                     "reject_app_scope", "filter_scope", "write_manifest"},
         "repository": {
             "reject_app_scope": "source/reject-app-scope.json",
@@ -62,6 +63,8 @@ MANIFEST_CONTRACTS = {
             "filter_patterns": "scripts/filter_patterns.py",
             "rule_sorting": "scripts/rule_sorting.py",
             "merge_filter": "scripts/merge-filter.py",
+            "filter_imports": "scripts/filter_imports.py",
+            "reject_upstream_notice": "source/reject-upstream-NOTICE.md",
             "filter_optimizer": "scripts/filter_optimizer.py",
             "glob_optimizer": "scripts/glob_optimizer.py",
             "scope_compactor": "scripts/scope_compaction.py",
@@ -413,7 +416,7 @@ def verify_supplemental_patterns(root):
             covered = (value in exact or covering_suffix(value, suffixes) is not None
                        or coverage.domain_proof(value) is not None)
         elif kind == "domain_suffix":
-            covered = covering_suffix(value, suffixes) is not None
+            covered = covering_suffix(value, suffixes) is not None or coverage.domain_proof("." + value)
         else:
             covered = coverage.covers_pattern(kind, value, suffixes)
         if not covered:
@@ -697,16 +700,30 @@ def verify_manifests(root):
             maintained = root / "source/reject-rule-set.list"
             if maintained.is_file():
                 from filter_patterns import pattern_source_lines
-                expected = pattern_source_lines(maintained)
                 rows = scope_records(expand_text((root / "REJECT-RULE-SET.list").read_text()))
-                policy = document.get("filter", {}).get("result", {}).get("rule_set_policy", {})
-                if (set(rows) != expected or len(rows) != len(expected)
-                        or policy.get("mode") != "source-only"
-                        or policy.get("source") != maintained.name
+                result = document.get("filter", {}).get("result", {})
+                policy = result.get("rule_set_policy", {})
+                if (policy.get("source") != maintained.name
                         or policy.get("policy_sha256") != hashlib.sha256(maintained.read_bytes()).hexdigest()
-                        or policy.get("upstream_rule_imports") != "disabled" or summary is not None):
-                    fail("source-only rejection rules do not match their maintained source and manifest")
-                print(f"source-only rejection rules verified: {len(rows)} entries")
+                        or summary is not None):
+                    fail("rejection rule policy does not match its maintained source")
+                if policy.get("mode") == "maintained-and-upstream":
+                    feeds = sorted(name for name, role in FILTER_SOURCE_ROLES.items()
+                                   if role == "rule-set-and-ips")
+                    if (policy.get("upstream_rule_imports") != feeds
+                            or policy.get("inventory_sha256") != inventory_digest(rows)
+                            or len(rows) != len(set(rows))
+                            or len(rows) != result.get("partitions", {}).get("REJECT-RULE-SET")
+                            or listed["ip_cidr"] or listed["process_name"]):
+                        fail("upstream rejection rule inventory does not match its manifest")
+                    print(f"maintained and upstream rejection rules verified: {len(rows)} entries")
+                else:
+                    expected = pattern_source_lines(maintained)
+                    if (set(rows) != expected or len(rows) != len(expected)
+                            or policy.get("mode") != "source-only"
+                            or policy.get("upstream_rule_imports") != "disabled"):
+                        fail("source-only rejection rules do not match their maintained source and manifest")
+                    print(f"source-only rejection rules verified: {len(rows)} entries")
             elif selection_path.is_file() or summary is not None:
                 from filter_selection import RuleSelection, selection_digest
                 policy = RuleSelection(selection_path)
@@ -835,7 +852,9 @@ def main():
     from brand_scope import optional
     brand_scope = optional(root)
     if brand_scope:
-        print("reviewed keyword and companion boundary verified:", brand_scope.verify_lists(root))
+        # Rejection has its own maintained coverage and live-feed manifest checks.
+        print("reviewed routing companion boundary verified:",
+              brand_scope.verify_lists(root, policies=("DIRECT", "PROXY")))
         for filename in ["metadata/filter.json", "metadata/keywords.json"]:
             manifest = json.loads((root / filename).read_text())
             if not {"brand_scope", "brand_scope_code"} <= set(manifest["sources"]):

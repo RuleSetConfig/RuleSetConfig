@@ -128,10 +128,10 @@ class RepositoryContractTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     VERIFY.verify_repository_contract(root)
 
-    def test_filter_source_roles_cannot_reintroduce_nonprimary_ips(self):
+    def test_filter_source_roles_cannot_enable_an_unrequested_feed(self):
         root = self.fixture()
         self.mutate(root, "filter", lambda d: d["filter"]["result"]["source_roles"].update(
-            {"filter_2.txt": "domains-patterns-and-ips"}))
+            {"filter_5.txt": "rule-set-and-ips"}))
         with self.rejected("source roles"):
             VERIFY.verify_repository_contract(root)
 

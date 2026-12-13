@@ -84,12 +84,56 @@ class SourcePolicyTests(unittest.TestCase):
                 MERGE.build(args)
             self.assertFalse((root / "output").exists())
 
+    def test_live_feeds_keep_host_scopes_exceptions_and_destination_ips(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            primary, hosts, other = [root / name for name in ("dns.txt", "hosts.txt", "other.txt")]
+            primary.write_text(
+                "||ads.example^\n||tracker.example^\n@@||safe.tracker.example^\n"
+                "||real.tracker.example^\n||allow.client.example^\n"
+                "@@||allow.client.example^$dnstype=A\n||mixed.example^\n"
+                "@@||cdn-*.mixed.example^|\n||cdn*.mixed.example^\n"
+                "||tag-*.isolated.example^\n||beacon.cdn.qq.com^\n"
+                "||child.beacon.cdn.qq.com^\n"
+                "||192.0.2.7^\n@@||192.0.2.7^\n||192.0.2.8^\n")
+            hosts.write_text("127.0.0.1 exact.hosts.example\n127.0.0.1 safe.tracker.example\n"
+                             "||2001:db8::1^\n")
+            other.write_text("||other.example^\n||192.0.2.9^\n")
+            exclusions = root / "exclusions.list"
+            exclusions.write_text("beacon.cdn.qq.com\n")
+            domains = root / "domains.list"
+            domains.write_text(".data\n")
+            maintained = root / "maintained.list"
+            maintained.write_text("AND,((DOMAIN-KEYWORD,misc),(DOMAIN-KEYWORD,fqnovel))\n"
+                                  "DOMAIN-KEYWORD,manual-pattern\n")
+            output = root / "output"
+            args = argparse.Namespace(adblock=[], rule_set_adblock=[primary, hosts],
+                                      domain_only_adblock=[other], domain_exclusions=exclusions,
+                                      domain_set_source=domains, rule_set_source=maintained, output_dir=output)
+            with patch.object(MERGE, "MIN_ADBLOCK", 1), patch.object(MERGE, "MIN_SUFFIX", 1), \
+                    patch.object(MERGE, "MIN_EXACT", 0), redirect_stdout(io.StringIO()):
+                self.assertEqual(MERGE.build(args), 0)
+            names = VERIFY.parse_list(output / "REJECT-RULE-SET.list")
+            self.assertEqual(names["domain_suffix"], {"ads.example", "real.tracker.example"})
+            self.assertEqual(names["domain"], {"exact.hosts.example"})
+            self.assertEqual(names["domain_keyword"], {"manual-pattern"})
+            self.assertEqual(names["domain_regex"], {
+                MERGE.wildcard_regex("tag-*.isolated.example"),
+                MERGE.wildcard_regex("*.tag-*.isolated.example")})
+            self.assertIn("AND,((DOMAIN-KEYWORD,misc),(DOMAIN-KEYWORD,fqnovel))\n",
+                          (output / "REJECT-RULE-SET.list").read_text())
+            ips = VERIFY.parse_list(output / "REJECT-IP-SET.list")["ip_cidr"]
+            self.assertEqual(ips, {"192.0.2.8/32", "2001:db8::1/128"})
+            self.assertEqual((output / "REJECT-DOMAIN-SET.list").read_text(), ".data\n")
+            VERIFY.verify_filter_parent_pruning(output)
+            VERIFY.verify_filter_optimization(output)
+
     def test_workflow_selects_only_the_requested_sources(self):
         workflow = (ROOT / ".github/workflows/build-filter.yml").read_text()
-        both = set(re.findall(r'--adblock "\$FILTER_BUILD_DIR/upstream/(filter_\d+\.txt)"', workflow))
+        both = set(re.findall(r'--rule-set-adblock "\$FILTER_BUILD_DIR/upstream/(filter_\d+\.txt)"', workflow))
         domain_only = set(re.findall(r'--domain-only-adblock "\$FILTER_BUILD_DIR/upstream/(filter_\d+\.txt)"', workflow))
-        self.assertEqual(both, {"filter_1.txt"})
-        self.assertEqual(domain_only, {"filter_2.txt", "filter_5.txt", "filter_53.txt", "filter_59.txt"})
+        self.assertEqual(both, {"filter_1.txt", "filter_2.txt"})
+        self.assertEqual(domain_only, {"filter_5.txt", "filter_53.txt", "filter_59.txt"})
         self.assertEqual(re.findall(r"for id in ([0-9 ]+); do", workflow), ["1 2 5 27 34 53 59", "1 2 5 27 34 53 59"])
         support_only = set(re.findall(r'--selection-only-adblock "\$FILTER_BUILD_DIR/upstream/(filter_\d+\.txt)"', workflow))
         self.assertEqual(support_only, {"filter_27.txt", "filter_34.txt"})

@@ -10,7 +10,7 @@ assigns the rejection action or outbound policy.
 | Rule set | Scope | Surge text | sing-box |
 | --- | --- | --- | --- |
 | REJECT-DOMAIN-SET | Maintained `.data` suffix only | [DOMAIN-SET](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/REJECT-DOMAIN-SET.list) | [SRS](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/REJECT-DOMAIN-SET.srs) |
-| REJECT-RULE-SET | Maintained suffixes, keywords and AND rules | [RULE-SET](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/REJECT-RULE-SET.list) | [SRS](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/REJECT-RULE-SET.srs) |
+| REJECT-RULE-SET | AdGuard DNS and AdAway hostname rules, maintained keywords and AND rules | [RULE-SET](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/REJECT-RULE-SET.list) | [SRS](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/REJECT-RULE-SET.srs) |
 | REJECT-IP-SET | Selected destination IPv4 and IPv6 ranges | [RULE-SET](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/REJECT-IP-SET.list) | [SRS](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/REJECT-IP-SET.srs) |
 | PROXY-DOMAIN-SET | IANA country-code and reviewed TLDs | [DOMAIN-SET](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/PROXY-DOMAIN-SET.list) | [SRS](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/PROXY-DOMAIN-SET.srs) |
 | PROXY-RULE-SET | Maintained source-supported proxy keywords | [RULE-SET](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/PROXY-RULE-SET.list) | [SRS](https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/PROXY-RULE-SET.srs) |
@@ -119,23 +119,22 @@ there. Its explicit STUN rejection is a client policy separate from these lists.
 REJECT-DOMAIN-SET and currently contains only `.data`. The generated list retains
 that content without a header.
 
-[reject-rule-set.list](source/reject-rule-set.list) is the complete source for
-REJECT-RULE-SET: maintained domain suffixes, keywords and logical AND conditions.
+[reject-rule-set.list](source/reject-rule-set.list) supplies the maintained
+suffixes, keywords and logical AND conditions for REJECT-RULE-SET. The daily
+build also converts hostname rules from the AdGuard DNS filter (filter 1)
+and the AdAway Default Blocklist (filter 2).
 Suffixes include their apex and descendants while preserving hostname boundaries;
 for example, e.qq.com does not match qzone.qq.com or live.qq.com. Each AND
 requires both keyword conditions to match. The source's condition order is preserved in the generated text, while semantic verification treats equivalent
 AND orderings alike.
 
-The AdGuard import continues to validate seven upstream lists and audit candidate
-rules. The maintained sources above determine the published domain and rule
-companions; upstream hostname inventories are omitted from those outputs.
-Only HostlistsRegistry filter 1 supplies upstream rejection IPs. Reviewed
-[IP supplements](source/reject-ip-extra.list) are merged into REJECT-IP-SET;
-[the review notice](source/reject-ip-NOTICE.md) records their scope and attribution.
-Upstream Adblock exceptions are audited under the block-wins policy, with
-[reviewed local exclusions](source/reject-domain-exclusions.list) enforced
-separately. The lists contain portable rules; no MITM, rewrite or script setup
-is required by these subscriptions.
+The build validates all seven upstream lists. Filters 1 and 2 supply published
+hostname scopes and supported destination IP rules. Hosts-file entries retain
+exact hostname matching. The importer omits hostname rules that intersect a
+feed exception or a reviewed local exclusion and applies IP exceptions before
+merging the [maintained IP supplements](source/reject-ip-extra.list).
+[Filter attribution](source/reject-upstream-NOTICE.md) and the
+[IP source review](source/reject-ip-NOTICE.md) document these inputs.
 
 ### Domain routing
 
