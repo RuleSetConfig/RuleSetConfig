@@ -49,8 +49,8 @@
     },
     "brand_scope_code": {
       "url": "repository:scripts/brand_scope.py",
-      "bytes": 6994,
-      "sha256": "a86c41f971834452ea512f0192ffd311ba4359e989d1ead6e9a3308ccfcc9026"
+      "bytes": 7012,
+      "sha256": "36da19f0e3aaaa7565cf6ac3fdd7c12d7511ab71c0db07e950269e93843f7961"
     },
     "import_policy": {
       "url": "repository:source/companion-import.json",
@@ -109,8 +109,8 @@
     },
     "reject_rule_set": {
       "url": "repository:REJECT-RULE-SET.list",
-      "bytes": 7496,
-      "sha256": "cc5c8d2a16dcc10922665457e6fed9879f51cc07e31eefd3ce87fa1866c61786"
+      "bytes": 7225191,
+      "sha256": "bb5521401d3e952115b7219ffc36861695047ee5b99d6a44c53a4b396db6ea53"
     },
     "companion_refresh": {
       "url": "repository:scripts/refresh-companions.py",

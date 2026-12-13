@@ -87,12 +87,12 @@ class BrandScope:
                 "allowed_types": sorted(ALLOWED), "exact_hosts": "literal DOMAIN-WILDCARD",
                 "preserved_and_conditions": 2}
 
-    def verify_lists(self, root):
-        """Check published syntax and membership, not merely the source document."""
+    def verify_lists(self, root, *, policies=("DIRECT", "PROXY", "REJECT")):
+        """Check published syntax and membership for the selected companions."""
         from filter_optimizer import read_optional_patterns
         from scope_compaction import expand_text, records
         counts = {}
-        for policy in ("DIRECT", "PROXY", "REJECT"):
+        for policy in policies:
             path = Path(root) / (policy + "-RULE-SET.list")
             if not path.exists():
                 continue

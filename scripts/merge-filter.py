@@ -6,10 +6,9 @@ Usage:
     --adblock /tmp/filter_1.txt --domain-only-adblock /tmp/filter_2.txt \
     --output-dir /tmp/filter-build
 
-The Adblock style files are merged as domain rules plus the small number of
-hosts style entries they carry. Adblock exception rules (``@@``) are counted for
-audit purposes but do not remove positive blocking rules and are not published
-as routing policy.
+Named publication feeds supply hostname rules and destination IPs.
+The maintained rule companion can import those feeds with exception protection.
+Other Adblock inputs retain the legacy audit-only exception policy.
 Child domains are pruned under a parent suffix. Wildcards and supported regexes
 are preserved through the common Surge glob / sing-box RE2 representation.
 """
@@ -23,7 +22,7 @@ from filter_exclusions import (DEFAULT_DOMAIN_EXCLUSIONS, read_domain_exclusions
 from bisect import bisect_left
 from filter_patterns import (split_options, mask_rules, regex_globs, wildcard_regex,
                              ipv4_regex_networks, covering_suffix, wildcard_covering_suffix,
-                             read_pattern_rules, pattern_line, pattern_source_lines, SURGE_ONLY_KINDS)
+                             read_pattern_rules, pattern_line, pattern_source_lines, parse_keyword_and, SURGE_ONLY_KINDS)
 from collections import Counter
 import hashlib
 import ipaddress
@@ -33,7 +32,8 @@ import re
 import sys
 from ruleset_format import RULE_SET_VERSION
 from filter_optimizer import optimize_filter
-from scope_compaction import compact_file, expand_text, records as scope_records
+from scope_compaction import compact_file, expand_text, inventory_digest, records as scope_records
+from filter_imports import select_upstream_rules
 from filter_scope import AppScope
 from filter_selection import RuleSelection
 
@@ -63,6 +63,7 @@ SOURCE_FLOORS = {
 }
 
 PARTITIONS = ("REJECT-DOMAIN-SET", "REJECT-IP-SET", "REJECT-RULE-SET")
+RULE_SET_ROLE = "rule-set-and-ips"
 
 
 def fail(message):
@@ -137,7 +138,7 @@ def domain_rule(line):
     return rules, reason
 
 
-def scan_adblock(path):
+def scan_adblock(path, *, publish_rules=False):
     suffix, exact = set(), set()
     exc_suffix, exc_exact = set(), set()
     lines = Path(path).read_text(encoding="utf-8", errors="strict").splitlines()
@@ -160,7 +161,20 @@ def scan_adblock(path):
         if canonical_rule(line) in disabled:
             rules, reason = None, "disabled-by-badfilter"
         else:
-            rules, reason = domain_rule(line[2:] if is_exc else line)
+            rule = line[2:] if is_exc else line
+            rules, reason = domain_rule(rule)
+            if publish_rules and is_exc and reason == "unsupported-modifier":
+                # Protect the complete hostname scope of a conditional exception.
+                rules, reason = domain_rule(split_options(rule)[0])
+            if (publish_rules and is_exc and rules is None
+                    and reason not in {"badfilter", "disabled-by-badfilter", "non-host-regex", "non-host-pattern"}):
+                fail(f"{path}:{number}: cannot project upstream exception {line}")
+        if publish_rules and rules:
+            if any(kind == "ip_cidr" for kind, _ in rules):
+                rules = [(kind, value) for kind, value in rules if kind == "ip_cidr"]
+            else:
+                rules = [("domain" if kind == "domain_wildcard" and valid_domain(value) else kind, value)
+                         for kind, value in rules]
         counts[reason] += 1
         if is_exc:
             counts["exception-lines"] += 1
@@ -212,11 +226,17 @@ def prune_patterns(suffix, patterns):
             if kind != "domain_wildcard" or not wildcard_covering_suffix(value, suffix)}
 
 
-def write_domain_rulesets(suffix, exact, list_path, json_path, patterns=(), *, no_domain=False):
+def write_domain_rulesets(suffix, exact, list_path, json_path, patterns=(), *, no_domain=False,
+                          upstream=False, ordered_and=None):
     """Write portable scopes plus audited Surge-only STUN and User-Agent rules."""
     entries = {("domain_suffix", d) for d in suffix} | {("domain", d) for d in exact} | set(patterns)
-    lines = [pattern_line(kind, value) for kind, value in sorted(entries)]
+    ordered_and = ordered_and or {}
+    lines = [ordered_and[value] if kind == "logical_and" and value in ordered_and
+             else pattern_line(kind, value) for kind, value in sorted(entries)]
     text = "# Surge RULE-SET; use RULE-SET,URL,REJECT (not DOMAIN-SET).\n"
+    if upstream:
+        text += ("# Converted from the AdGuard DNS filter and AdAway Default Blocklist.\n"
+                 "# Attribution: https://github.com/RuleSetConfig/RuleSetConfig/blob/main/source/reject-upstream-NOTICE.md\n")
     if any(kind in SURGE_ONLY_KINDS for kind, _ in entries):
         text += "# Surge-only STUN/User-Agent entries are omitted from SRS; see README.\n"
     text += "\n".join(lines) + "\n"
@@ -236,11 +256,11 @@ def write_domain_rulesets(suffix, exact, list_path, json_path, patterns=(), *, n
                        for kind, values in sorted(fields.items())]
     Path(json_path).write_text(json.dumps({"version": RULE_SET_VERSION, "rules": rules},
                                          ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    return compact_file(list_path, no_domain=no_domain)["published_rules"]
+    return len(lines) if upstream else compact_file(list_path, no_domain=no_domain)["published_rules"]
 
 
 def write_filter_partitions(suffix, exact, patterns, output_dir, rule_domains=(), *, brand_scope=None,
-                            source_only_domains=False):
+                            source_only_domains=False, upstream=False, ordered_and=None):
     """Partition the already deduplicated match language without widening it.
 
     Surge's IP-only partition is a RULE-SET of IP-CIDR/IP-CIDR6 declarations;
@@ -281,7 +301,7 @@ def write_filter_partitions(suffix, exact, patterns, output_dir, rule_domains=()
             {v for k, v in rule_domains if k == "domain_suffix"},
             {v for k, v in rule_domains if k == "domain"},
             output_dir / f"{rule_name}.list", output_dir / f"{rule_name}.json", other_rules,
-            no_domain=bool(brand_scope)),
+            no_domain=bool(brand_scope), upstream=upstream, ordered_and=ordered_and),
     }
 
 
@@ -297,15 +317,23 @@ def build(args):
     except (ValueError, KeyError, TypeError) as error:
         fail(f"invalid application scope: {error}")
     raw_suffix = set()
-    inputs = [(path, "domains-patterns-and-ips") for path in args.adblock]
+    upstream = getattr(args, "rule_set_adblock", [])
+    domain_set_source = getattr(args, "domain_set_source", None)
+    rule_set_source = getattr(args, "rule_set_source", None)
+    if upstream and not (domain_set_source and rule_set_source):
+        fail("upstream rule-set imports require the maintained domain and rule sources")
+    live_suffix, live_exact, live_patterns, live_exceptions = set(), set(), set(), set()
+    inputs = [(path, RULE_SET_ROLE) for path in upstream]
+    inputs += [(path, "domains-patterns-and-ips") for path in args.adblock]
     inputs += [(path, "domains-patterns-only") for path in getattr(args, "domain_only_adblock", [])]
     inputs += [(path, "selection-support-only") for path in getattr(args, "selection_only_adblock", [])]
     for path, role in inputs:
-        domain_only = role != "domains-patterns-and-ips"
+        publish_rules = role == RULE_SET_ROLE
+        domain_only = role == "domains-patterns-only"
         name = Path(path).name
         if name in sources:
             fail(f"duplicate upstream source identity: {name}")
-        (s, e, es, ee), audit = scan_adblock(path)
+        (s, e, es, ee), audit = scan_adblock(path, publish_rules=publish_rules)
         selection_sources[name] = (s, e, es, ee)
         if role == "selection-support-only":
             audit["role"] = role
@@ -314,15 +342,23 @@ def build(args):
             continue
         selected = {(kind, value) for kind, value in audit["patterns"]
                     if not domain_only or kind != "ip_cidr"}
+        if publish_rules:
+            live_suffix.update(s)
+            live_exact.update(e)
+            live_patterns.update(selected)
+            live_exceptions.update((entry["kind"], entry["domain"])
+                                   for exception in audit["exceptions"] for entry in exception["domains"])
         raw_suffix.update(s)
         if scope:
             s, e, selected, audit["application_scope"] = scope.select(s, e, selected)
-        audit["role"] = "domains-patterns-only" if domain_only else "domains-patterns-and-ips"
+        audit["role"] = role
         audit["included"] = {"suffix": len(s), "exact": len(e),
                              "patterns": len(selected),
                              "ip_rules": sum(kind == "ip_cidr" for kind, _ in selected)}
         sources[name] = audit
-        patterns.update(selected)
+        if not publish_rules:
+            # These patterns are only applied after protecting the feeds' exceptions.
+            patterns.update(selected)
         block_sources[name] = (s, e)
         suffix |= s
         exact |= e
@@ -348,7 +384,7 @@ def build(args):
     # @@ is an Adblock allow/exception operator, not a DIRECT/PROXY routing
     # signal. Keep the count visible for upstream audits, but never let those
     # lines weaken positive rules from this or another source.
-    print(f"ignored upstream exceptions: suffix {len(exc_suffix)} / "
+    print(f"upstream domain exceptions: suffix {len(exc_suffix)} / "
           f"exact {len(exc_exact)}")
 
     for path in getattr(args, "pattern_rules", []):
@@ -396,7 +432,6 @@ def build(args):
     if len(exact) < MIN_EXACT:
         fail(f"the merged list holds only {len(exact)} exact rules, looks incomplete")
 
-    domain_set_source = getattr(args, "domain_set_source", None)
     omitted_suffix, omitted_exact = set(), set()
     domain_set_policy = None
     if domain_set_source:
@@ -422,8 +457,9 @@ def build(args):
             "omitted_base_migration": "disabled",
         }
 
-    rule_set_source = getattr(args, "rule_set_source", None)
     rule_set_policy = None
+    upstream_audit = None
+    ordered_and = None
     if rule_set_source:
         try:
             maintained_patterns = read_pattern_rules(rule_set_source)
@@ -444,6 +480,21 @@ def build(args):
                                              if kind == "domain"}, maintained_patterns)
         except ValueError as error:
             fail(str(error))
+
+    if upstream:
+        fixed_domains = suffix, exact
+        imported_suffix, imported_exact, imported_patterns, upstream_audit = select_upstream_rules(
+            live_suffix, live_exact, live_patterns, live_exceptions, exclusions,
+            scope.functional_exact_hosts if scope else set())
+        suffix, exact = prune_domains(
+            suffix | imported_suffix | {v for k, v in maintained_patterns if k == "domain_suffix"},
+            exact | imported_exact | {v for k, v in maintained_patterns if k == "domain"})
+        patterns = collapse_ip_rules({(k, v) for k, v in patterns if k not in {"domain", "domain_suffix"}}
+                                     | imported_patterns)
+        ordered_and = {parse_keyword_and(line): line for line in pattern_source_lines(rule_set_source)
+                       if line.startswith("AND,")}
+        rule_set_policy.update(mode="maintained-and-upstream",
+                               upstream_rule_imports=sorted(Path(path).name for path in upstream))
 
     patterns_before = len(patterns)
     patterns = prune_patterns(suffix, patterns)
@@ -492,6 +543,13 @@ def build(args):
     if scope and not domain_set_source and not scope.minimum <= len(suffix) + len(exact) <= scope.maximum:
         fail("optimised domain count is outside the reviewed application-scope limits")
     selection, selected_domains, selection_records = None, set(), []
+    if upstream:
+        fixed_suffix, fixed_exact = fixed_domains
+        if not (fixed_suffix <= suffix and fixed_exact <= exact):
+            fail("upstream rules would displace a maintained DOMAIN-SET entry")
+        selected_domains = ({("domain_suffix", v) for v in suffix - fixed_suffix}
+                            | {("domain", v) for v in exact - fixed_exact})
+        suffix, exact = fixed_domains
     selection_path = getattr(args, "rule_selection", None)
     if selection_path and not rule_set_source:
         try:
@@ -509,25 +567,31 @@ def build(args):
         patterns_for_report = patterns
     partitions = write_filter_partitions(suffix, exact, patterns, output_dir, selected_domains,
                                          brand_scope=brand_scope,
-                                         source_only_domains=bool(domain_set_source))
+                                         source_only_domains=bool(domain_set_source),
+                                         upstream=bool(upstream), ordered_and=ordered_and)
     patterns = patterns_for_report
     if selection and brand_scope:
         selection["preserved_rules"] = sum(k != "ip_cidr" for k, _ in patterns)
     rule_path = output_dir / "REJECT-RULE-SET.list"
-    if rule_set_source:
+    if rule_set_source and not upstream:
         rule_path.write_text(sort_list_text(
             "# Surge RULE-SET; use RULE-SET,URL,REJECT (not DOMAIN-SET).\n" +
             "\n".join(pattern_source_lines(rule_set_source)) + "\n"), encoding="utf-8")
-    expanded_count = len(scope_records(expand_text(rule_path.read_text())))
-    if selection and selection["target_rules"] is not None and expanded_count != selection["target_rules"]:
+    expanded_rows = scope_records(expand_text(rule_path.read_text()))
+    if selection and selection["target_rules"] is not None and len(expanded_rows) != selection["target_rules"]:
         fail("expanded rule scope differs from the declared selection target")
-    scope_compaction = compact_file(rule_path, no_domain=bool(brand_scope or rule_set_source))
+    if upstream:
+        rule_set_policy["inventory_sha256"] = inventory_digest(expanded_rows)
+        scope_compaction = None
+    else:
+        scope_compaction = compact_file(rule_path, no_domain=bool(brand_scope or rule_set_source))
     count = sum(partitions.values())
     print("equivalent cross-set optimisation: "
           f"{optimization['summary']['domain_records_removed']} domain records / "
           f"{optimization['summary']['wildcard_rules_net_removed']} net wildcard rules removed")
     report = {
-        "schema": 1, "exception_policy": "audit-only-block-wins",
+        "schema": 1, "exception_policy": ("protect-exceptions-in-published-feeds" if upstream
+                                           else "audit-only-block-wins"),
         "optimization": optimization,
         "selected_rule_sources": selection_records,
         "sources": sources,
@@ -538,6 +602,7 @@ def build(args):
                    **({"domain_set_policy": domain_set_policy} if domain_set_policy else {}),
                    **({"rule_set_policy": rule_set_policy} if rule_set_policy else {}),
                    "rule_selection": selection,
+                   **({"upstream_rule_projection": upstream_audit} if upstream else {}),
                    "parent_pruned_patterns": parent_pruned_patterns,
                    "equivalent_optimization": optimization["summary"],
                    "domain_exclusions": exclusion_audit,
@@ -549,8 +614,9 @@ def build(args):
     }
     (output_dir / "filter-audit.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"exception audit: {conflicts} domains overlap the final block set; "
-          "positive block rules retained")
+    print(f"exception audit: {conflicts} exception domains overlap the domain projection")
+    if upstream:
+        print("upstream rule projection:", json.dumps(upstream_audit, sort_keys=True))
     for name, size in partitions.items():
         print(f"{output_dir / (name + '.list')}: {size} rules")
     return 0
@@ -561,8 +627,10 @@ def main():
     sub = ap.add_subparsers(dest="command", required=True)
 
     build_cmd = sub.add_parser("build", help="build the block candidate")
-    build_cmd.add_argument("--adblock", action="append", default=[], required=True,
+    build_cmd.add_argument("--adblock", action="append", default=[],
                            help="Adblock source for hostnames, domain patterns and destination IPs; may be repeated")
+    build_cmd.add_argument("--rule-set-adblock", action="append", default=[],
+                           help="publish hostnames, patterns and IPs from the named feed with exception protection")
     build_cmd.add_argument("--domain-only-adblock", action="append", default=[],
                            help="Adblock source for hostnames/domain patterns only; never import its destination IPs")
     build_cmd.add_argument("--ip-rules", action="append", default=[],
@@ -576,7 +644,7 @@ def main():
     build_cmd.add_argument("--domain-set-source",
                            help="publish only this maintained DOMAIN-SET source; omit base hostnames without migrating them")
     build_cmd.add_argument("--rule-set-source",
-                           help="publish only these maintained patterns; disable upstream rule-companion additions")
+                           help="maintained rule companion, optionally combined with --rule-set-adblock inputs")
     build_cmd.add_argument("--app-scope", help="reviewed upstream application namespace selection; preserves manual supplements")
     build_cmd.add_argument("--selection-only-adblock", action="append", default=[],
                            help="domain support for bounded additions only; no base domains, patterns or IPs")
@@ -586,6 +654,8 @@ def main():
 
     args = ap.parse_args()
     if args.command == "build":
+        if not (args.adblock or args.rule_set_adblock):
+            build_cmd.error("at least one --adblock or --rule-set-adblock source is required")
         return build(args)
     return 1
 

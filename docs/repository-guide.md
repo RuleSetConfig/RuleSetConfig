@@ -30,7 +30,7 @@ current counts and hashes are recorded in the manifests.
 | [reject-app-scope.json](../source/reject-app-scope.json) | Application and advertising-platform selection namespaces |
 | [reject-domain-set.list](../source/reject-domain-set.list) | Complete published rejection DOMAIN-SET, currently `.data` only |
 | [reject-domain-extra.list](../source/reject-domain-extra.list) | Reviewed hostname candidates retained as rule-selection exclusions |
-| [reject-rule-set.list](../source/reject-rule-set.list) | Complete published rejection suffixes, keywords and AND conditions |
+| [reject-rule-set.list](../source/reject-rule-set.list) | Maintained rejection suffixes, keywords and AND conditions |
 | [reject-domain-exclusions.list](../source/reject-domain-exclusions.list) | Reviewed rejection exclusions |
 | [reject-ip-extra.list](../source/reject-ip-extra.list) | Maintained supplementary rejection ranges; [source review](../source/reject-ip-NOTICE.md) |
 | [proxy-ip-extra.list](../source/proxy-ip-extra.list) | Maintained supplementary proxy ranges |
@@ -39,15 +39,11 @@ Reviewed foreign brand IDNs use explicit Punycode names and must retain matching
 IANA owner, country and active delegation evidence. Open-registration IDNs are
 not admitted through the brand exception. TLD selection has no numeric target.
 
-Official IANA data supplies both TLD pairs. AdGuard filters 1, 2, 5, 53 and 59 supply
-the hostname rejection candidates; filters 27 and 34 provide selection evidence
-only. All seven inputs retain integrity checks. Only filter 1 contributes
-upstream IP blocks.
-The application selector retains existing rules within explicit namespace roots
-and preserves manual supplements. It does not create blocks for catalogue roots.
-Upstream Adblock exceptions are audited under the block-wins policy; reviewed
-local exclusions are enforced separately. APNIC and the documented service
-sources supply the IP routing pairs.
+Official IANA data supplies both TLD pairs. AdGuard filters 1 and 2 supply live
+hostname and IP rejection rules. Filters 5, 53 and 59 remain inputs to the
+application candidate audit, and filters 27 and 34 provide selection evidence.
+The build runs integrity checks on all seven lists. APNIC and the documented
+service sources supply the IP routing pairs.
 
 ## Source-only rejection domain set
 
@@ -56,12 +52,10 @@ REJECT-DOMAIN-SET publishes exactly the maintained entries in
 Its SRS preserves the same apex-and-descendants suffix scope. The published text
 contains no generated header. Verification rejects any additional hostname.
 
-The application-selected upstream hostname inventory and reviewed hostname
-supplements remain selection exclusions: they are omitted from publication and
-are not migrated into REJECT-RULE-SET. Integrity floors still validate those
-upstream inputs. Maintained rule publication and IP selection continue separately; pruning uses only
-the domain scopes that will actually be published. The audit records the explicit
-source-only policy and omitted base counts.
+The application-selected hostname inventory and reviewed hostname supplements
+remain a separate audit input. The audit records its omitted counts. The
+REJECT-RULE-SET import reads filters 1 and 2 directly and prunes only against
+the domain scopes included in publication.
 
 The order of conditions inside each maintained AND is preserved exactly as
 written. The first rule uses `ads`, then `zijieapi`; the second uses `misc`, then
@@ -91,20 +85,22 @@ such as `notqq.com` and `qq.com.invalid`.
 
 ## Maintained rejection companion
 
-[The complete rejection rule source](../source/reject-rule-set.list) contains
+[The maintained rejection rule source](../source/reject-rule-set.list) contains
 maintained DOMAIN-SUFFIX and DOMAIN-KEYWORD entries and two AND conditions.
 The source and [filter manifest](../metadata/filter.json) record the current
 inventory and counts. It includes `douyin`, uses `ads` with `zijieapi` in the first conjunction, and uses `misc` with `fqnovel`
 in the second. Conjunction order does not change matching scope. Duplicate
 `dig.bdurl` input and trailing whitespace are removed.
 
-The builder publishes exactly this source for REJECT-RULE-SET. Upstream
-additions and the legacy source-agreement selector are disabled for this
-companion. Suffix consolidation requires reviewed source evidence and must
-preserve [local exclusions](../source/reject-domain-exclusions.list), including
-`beacon.cdn.qq.com`. Its SRS preserves the same suffix, substring and
-conjunction semantics. The verifier compares the complete
-published inventory with the maintained source and its provenance fingerprint.
+The builder merges the maintained rules with supported hostname scopes from
+[the two feeds](../source/reject-upstream-NOTICE.md). Hosts-file entries retain
+exact matching, and suffix blocks retain label boundaries. For the imported
+rules, the builder omits hostname scopes that overlap a feed exception,
+a [local exclusion](../source/reject-domain-exclusions.list) or a reviewed service
+host. It applies IP exceptions before merging the maintained IP supplements.
+The conversion audit records unsupported input and the omitted scopes. The
+verifier checks maintained rule coverage, the generated inventory fingerprint
+and matching parity between the list and its SRS.
 
 ## Matching and optimisation
 
@@ -115,8 +111,8 @@ published inventory with the maintained source and its provenance fingerprint.
   inventories are checked against domain-keywords.json.
 - Logical AND rules retain conjunction semantics and appear before other
   patterns. The maintained rejection rule source contains domain suffixes,
-  keywords and conjunctions; it contains no exact-host, protocol or User-Agent rules. The
-  generic parser retains exact-host and wildcard regression coverage.
+  keywords and conjunctions. The published rejection companion also contains
+  exact hostname and wildcard rules converted from the two feeds.
 - REJECT domain and pattern companions must be loaded together at the same
   policy and matching stage. The optimiser removes a domain or wildcard only
   when retained rules prove its whole matching scope remains covered. Wildcard
@@ -309,11 +305,10 @@ implement the finite union. SRS JSON keeps the original domain and suffix arrays
 existing trie-based matching and SRS bytes remain unchanged for an unchanged
 source selection.
 
-The rejection companion retains its complete maintained source. Finite
-compaction never adds missing hostnames or matching scope. Manifest
+The live rejection companion publishes exact and suffix hostname rules in their
+native types. For companions that use finite compaction, manifest
 `scope_compaction` records show source and published counts, bytes and identical
-before/after inventory digests. Existing exclusions, process rules, logical
-conjunctions and Surge-only entries remain in effect.
+before/after inventory digests.
 
 ## Traffic-observed brand priorities
 
@@ -324,9 +319,8 @@ policies, request counts and volumes are not committed. Unknown domains are
 not assigned invented ownership. Shared CDN/cloud references stay exact.
 
 These observations retain source-review context and generic-selector test
-coverage. Current keyword inventories and explicit rejection sources determine
-publication. Observations do not add base advertising blocks, infer a new keyword
-or widen an exact host to a suffix.
+coverage. Current keyword inventories, maintained rejection sources and the
+two live feeds determine publication.
 Twelve reviewed service portals receive exact-host protection during reject
 selection; their advertising children remain subject to the ordinary support
 and exception checks. Verification also rejects a release that blocks one of
