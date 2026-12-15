@@ -7,13 +7,13 @@
   "sources": {
     "google": {
       "url": "https://www.gstatic.com/ipranges/goog.json",
-      "bytes": 6314,
-      "sha256": "6029309171cd997e10abae670fcd6f8072ef8441d5af642df3bcfb6ea63f43c6"
+      "bytes": 6315,
+      "sha256": "974f8cfdb1c2e210609f3c5566c86399938686798bf27b728468f1d2b83f5ebf"
     },
     "google-cloud": {
       "url": "https://www.gstatic.com/ipranges/cloud.json",
-      "bytes": 118974,
-      "sha256": "94282cebcddd5176cd050778fd2164353545652237f6b09eafd9dfc2dc60777d"
+      "bytes": 119575,
+      "sha256": "2a17b09316b491521511e8081257e04dce9a83f02816398dac8351fdc03a51ad"
     },
     "microsoft365": {
       "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=1a018bf0-72b1-4ffd-8ce8-152303bc5927",
@@ -23,7 +23,7 @@
     "meta": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
       "bytes": 63324,
-      "sha256": "f31e9e01e3bc7fda36078f56631ab139d685d7bf49c255f0c4cbe91a0e0ca46b",
+      "sha256": "c549348e742faa95cf70f531daa6d5ac2ab373a0f2c428c227337d92cbf3a0be",
       "representation": "canonical RIPEstat resource, query interval and prefix timelines"
     },
     "curated": {
@@ -33,18 +33,18 @@
     },
     "direct_ip": {
       "url": "repository:DIRECT-IP-SET.list",
-      "bytes": 178247,
-      "sha256": "9583ed5c699006cdfe6d226deac7d602f752e26a94eea5a67398cf2ad4bc96ce"
+      "bytes": 178199,
+      "sha256": "b31cc746b8cbaea43a158a721c238b9dc5ba28bd8b56fad77ec4bccbddc474ab"
     }
   },
   "outputs": {
     "PROXY-IP-SET.list": {
-      "bytes": 13889,
-      "sha256": "e24a67b088feb581bb4b265bea9719c40d9c41a8e36aef21db3343fc063bc1e6"
+      "bytes": 13865,
+      "sha256": "1995ac30975b8ab9def42c3ef012bdbc276be65f3801536166e295105f3d1e41"
     },
     "PROXY-IP-SET.srs": {
-      "bytes": 2456,
-      "sha256": "12f33097e3230bf19360c5f00edfdda8d2da019a4940f4d052c17f57a8cc5f1b"
+      "bytes": 2466,
+      "sha256": "203ec5682af77f8a5c0cd69fa71ca2cc3a419bb41d41d6810f474ab213b5a086"
     }
   },
   "selection": {
@@ -54,7 +54,7 @@
         "ipv6": 16
       },
       "google-cloud": {
-        "ipv4": 1068,
+        "ipv4": 1074,
         "ipv6": 95
       },
       "microsoft365": {
@@ -62,12 +62,12 @@
         "ipv6": 62
       },
       "meta": {
-        "ipv4": 233,
+        "ipv4": 232,
         "ipv6": 316
       }
     },
     "google_services_after_cloud_exclusion": {
-      "ipv4": 300,
+      "ipv4": 299,
       "ipv6": 98
     },
     "microsoft365_endpoint_ids": [
@@ -83,16 +83,16 @@
     ],
     "meta": {
       "asn": 32934,
-      "query_endtime": "2026-12-14T00:00:00",
+      "query_endtime": "2026-12-15T08:00:00",
       "observed_prefixes": 553,
-      "active_prefixes": 549
+      "active_prefixes": 548
     },
     "curated_cidrs": {
       "ipv4": 21,
       "ipv6": 18
     },
     "result_cidrs": {
-      "ipv4": 383,
+      "ipv4": 382,
       "ipv6": 167
     },
     "direct_ip_overlap": [],
