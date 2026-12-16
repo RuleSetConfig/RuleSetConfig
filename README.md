@@ -38,9 +38,9 @@ fingerprints and output hashes.
   `qq.com` can also match `notqq.com` and `qq.com.invalid`. A dotted keyword
   retains keyword semantics rather than becoming a suffix rule.
 
-## Surge Rust DoH
+## Surge DNS script
 
-The [Rust DoH module](surge/dns/) adds DNS-over-HTTPS with configurable
+The [SCRIPT_DNS usage](surge/dns/) adds DNS-over-HTTPS with configurable
 upstreams and a system-DNS exception list.
 
 ## Configuration
