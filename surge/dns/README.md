@@ -15,7 +15,7 @@ RULE-SET:https://raw.githubusercontent.com/RuleSetConfig/RuleSetConfig/main/surg
 
 | First matching list | Scope | Resolver |
 | --- | --- | --- |
-| [HOST_SYS.list](HOST_SYS.list) | `dmit.io` and its descendants | System DNS |
+| [HOST_SYS.list](HOST_SYS.list) | `dmit.io` and its descendants, plus the exact hosts `api.termius.com` and `stun.sgponte.com` | System DNS |
 | [HOST_DNS.list](HOST_DNS.list) | Regular domain names via `HOSTNAME-TYPE,DOMAIN` | Rust DoH |
 
 Keep the system DNS entry above the Rust DoH entry. Place any explicit
