@@ -329,7 +329,7 @@
 
   const args = readArguments();
   const log = message => {
-    if (args.log === "1") console.log("[RustDoH] " + message);
+    if (args.log === "1") console.log("[SCRIPT_DNS] " + message);
   };
 
   resolveDomain(args, log).then(

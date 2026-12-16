@@ -13,7 +13,7 @@ TARGET = "wasm32-unknown-unknown"
 
 def main():
     parser = argparse.ArgumentParser(description="Build the self-contained Surge DNS script")
-    parser.add_argument("--output", type=Path, default=ROOT / "RustDoH.js")
+    parser.add_argument("--output", type=Path, default=ROOT / "SCRIPT_DNS.js")
     args = parser.parse_args()
 
     subprocess.run(
