@@ -17,8 +17,8 @@
     },
     "filter_1": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
-      "bytes": 4987730,
-      "sha256": "9fcc9f7fa568de5b9aec7141221e3619252b360db21f44e04e781f2bd9792a21"
+      "bytes": 4993385,
+      "sha256": "e8e37967d0884703d6c13cabba2eb5dbfeff66ac8cf395ad43150c42fe4fe333"
     },
     "filter_2": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
@@ -27,18 +27,18 @@
     },
     "filter_27": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt",
-      "bytes": 4889296,
-      "sha256": "d6f6df2f0004810dcac4bef4f1efc1d6ae7920140a31099f1dd8e778233d233c"
+      "bytes": 4922230,
+      "sha256": "db71b3ec11ba7b09480481f6bcbf742514c3b1e48faa1198e88c9e6c6d5d64cf"
     },
     "filter_34": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
-      "bytes": 4112375,
-      "sha256": "e063b13a5b51585a68faa0af0339bd02f88ed2585997abebeabe9848f3d38721"
+      "bytes": 4110637,
+      "sha256": "f12bd764096edbb57676f599be53b293585a8f47c008ebfd9c512cba33928cc5"
     },
     "filter_5": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_5.txt",
-      "bytes": 1548458,
-      "sha256": "403979dd0b028a7608ac7aec03e1a195536f2529ea5a690597dca6f4a3d4bd1e"
+      "bytes": 1554012,
+      "sha256": "06bad8a8453658e2f2378ee88890aa707dc4b329935ec94f222b5bf420a808dd"
     },
     "filter_53": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
@@ -164,12 +164,12 @@
       "sha256": "b816bf2c8584da9c342a81d99a05e7fd95b6a95267a0ceee2df28ed68474f921"
     },
     "REJECT-RULE-SET.list": {
-      "bytes": 7319207,
-      "sha256": "cc9969cbeede190ebc5522782d4f31f89386effa8a8de83f5e97e3a3d81ec38a"
+      "bytes": 7327623,
+      "sha256": "10395d6ffef6dad3a478f8761fa1da87e274d3781668504dea7bb2087205094e"
     },
     "REJECT-RULE-SET.srs": {
-      "bytes": 1853259,
-      "sha256": "06adcdc0c62bc6e994e9fb8c413d9d3a9fe638c3717987ea78dee7ec00ca430a"
+      "bytes": 1854982,
+      "sha256": "52e559b0c0b54c7a8ea253e7b25c0c1ec00b63d5cf73e1208fe8b0f7eee2babe"
     }
   },
   "filter": {
@@ -179,11 +179,11 @@
       "suffix": 1,
       "exact": 0,
       "patterns": 958,
-      "total": 208552,
+      "total": 208803,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
         "REJECT-IP-SET": 190,
-        "REJECT-RULE-SET": 208361
+        "REJECT-RULE-SET": 208612
       },
       "scope_compaction": null,
       "application_scope": {
@@ -370,12 +370,12 @@
           "filter_1.txt",
           "filter_2.txt"
         ],
-        "inventory_sha256": "a74ad5afa35d0e33a36f71977587e58369a2b3b4876429d154eac8510b8dd3bc"
+        "inventory_sha256": "cbf475344a12b5b862c665bfc9fca5304891a503bba20ae58bbc24eda25d0df5"
       },
       "rule_selection": null,
       "upstream_rule_projection": {
         "input": {
-          "suffix": 205470,
+          "suffix": 205721,
           "exact": 6540,
           "patterns": 1253,
           "ip_cidrs": 99
@@ -492,7 +492,7 @@
     "application_scope_sources": {
       "filter_1.txt": {
         "before": {
-          "suffix": 205470,
+          "suffix": 205721,
           "exact": 1,
           "patterns": 1352
         },
@@ -502,7 +502,7 @@
           "patterns": 231
         },
         "removed": {
-          "suffix": 204683,
+          "suffix": 204934,
           "exact": 1,
           "patterns": 1121
         },
@@ -581,7 +581,7 @@
       },
       "filter_5.txt": {
         "before": {
-          "suffix": 68842,
+          "suffix": 69090,
           "exact": 0,
           "patterns": 0
         },
@@ -591,7 +591,7 @@
           "patterns": 0
         },
         "removed": {
-          "suffix": 67985,
+          "suffix": 68233,
           "exact": 0,
           "patterns": 0
         },
@@ -698,7 +698,7 @@
     },
     "source_counts": {
       "filter_1.txt": {
-        "accepted": 206410,
+        "accepted": 206661,
         "badfilter": 5,
         "disabled-by-badfilter": 1,
         "exception-lines": 216,
@@ -709,13 +709,13 @@
         "accepted": 6540
       },
       "filter_27.txt": {
-        "accepted": 217356
+        "accepted": 218862
       },
       "filter_34.txt": {
-        "accepted": 177586
+        "accepted": 177520
       },
       "filter_5.txt": {
-        "accepted": 68842
+        "accepted": 69090
       },
       "filter_53.txt": {
         "accepted": 921
