@@ -40,8 +40,13 @@ fingerprints and output hashes.
 
 ## Surge DNS script
 
-The [SCRIPT_DNS usage](surge/dns/) adds DNS-over-HTTPS with configurable
-upstreams and a system-DNS exception list.
+[SCRIPT_DNS.js](surge/dns/SCRIPT_DNS.js) provides DNS over HTTPS in a single
+JavaScript file. It omits EDNS Client Subnet (ECS) by default. See the
+[configuration guide](surge/dns/) for the upstream settings and system DNS
+exceptions.
+
+Thanks to [xream](https://github.com/xream/scripts/tree/main/surge/modules/dns)
+for the original Surge DNS script. See the [source notes and licence](surge/dns/README.md#sources-and-licence).
 
 ## Configuration
 
