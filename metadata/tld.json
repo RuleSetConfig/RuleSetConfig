@@ -7,8 +7,8 @@
   "sources": {
     "iana": {
       "url": "https://data.iana.org/TLD/v1/tlds.json",
-      "bytes": 2917154,
-      "sha256": "45209450c2202053c8ea59750e48559ead97f04cbd438d87e6f4859466536f8d",
+      "bytes": 2917035,
+      "sha256": "5e22163acd325541a9db2b9311d7ac0b50e38d197a4b616675ba6552d6f107c5",
       "domain_entries": 1603
     },
     "iana_direct_selector": {
@@ -1405,7 +1405,7 @@
           "type": "country-code",
           "manager": "Kaunas University of Technology",
           "country_iso": "LT",
-          "nameserver_count": 6
+          "nameserver_count": 7
         },
         {
           "tld": "lu",
