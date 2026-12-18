@@ -193,6 +193,149 @@
     return key === undefined ? "" : String(headers[key]);
   }
 
+  function decodeRelayBatch(data) {
+    const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : data;
+    if (!(bytes instanceof Uint8Array)) throw new Error("Expected a binary DNS batch");
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const packets = [];
+    let offset = 0;
+    for (let index = 0; index < 2; index++) {
+      if (offset + 6 > bytes.length) throw new Error("Incomplete DNS batch");
+      const age = view.getUint32(offset);
+      const length = view.getUint16(offset + 4);
+      offset += 6;
+      if ((length > 0 && length < 12) || offset + length > bytes.length) {
+        throw new Error("Invalid DNS packet length");
+      }
+      packets.push({ age, body: bytes.subarray(offset, offset + length) });
+      offset += length;
+    }
+    if (offset !== bytes.length) throw new Error("Trailing DNS batch bytes");
+    return packets;
+  }
+
+  function createRelay(args) {
+    const port = Number(args.relay_port);
+    const upstream = args.doh?.trim();
+    if (!/^\d+$/.test(args.relay_port || "") || port < 1 || port > 65535 ||
+        !/^[a-f0-9]{32}$/.test(args.relay_key || "") ||
+        !upstream || upstream.includes(",") ||
+        (args.type || "dual").toLowerCase() !== "dual" ||
+        (args.method || "post").toLowerCase() !== "post") {
+      return null;
+    }
+
+    const media = "application/octet-stream";
+    const requests = [];
+    let settled = false;
+    let failed = false;
+
+    function fail(reason) {
+      if (settled) return;
+      settled = true;
+      failed = true;
+      if (args.relay_trace === "1") console.log("DOH_FALLBACK " + JSON.stringify({ reason }));
+      for (const request of requests) request.callback("Loopback DoH request failed");
+    }
+
+    function receiveBatch(error, response, body) {
+      if (settled) return;
+      if (error || !response) {
+        fail("relay-transport");
+        return;
+      }
+      if (response.status !== 200) {
+        fail("relay-http");
+        return;
+      }
+
+      let packets;
+      try {
+        const type = readHeader(response.headers, "content-type").split(";")[0].trim().toLowerCase();
+        if (type !== media) throw new Error("Unexpected DNS batch media type");
+        packets = decodeRelayBatch(body);
+      } catch {
+        fail("relay-response");
+        return;
+      }
+      if (packets.every(packet => packet.body.length === 0)) {
+        fail("relay-upstream");
+        return;
+      }
+
+      settled = true;
+      if (args.relay_trace === "1") {
+        const header = name => readHeader(response.headers, name);
+        console.log("H2_RELAY " + JSON.stringify({
+          session: header("x-relay-session"),
+          port: header("x-relay-upstream-port"),
+          streams: header("x-relay-streams"),
+          overlap: header("x-relay-overlap"),
+          maxStreams: header("x-relay-max-streams"),
+          retry: header("x-relay-retry"),
+        }));
+      }
+      for (let index = 0; index < packets.length; index++) {
+        const packet = packets[index];
+        if (packet.body.length) {
+          requests[index].callback(null, {
+            status: 200,
+            headers: { "content-type": MEDIA_TYPE, Age: String(packet.age) },
+          }, packet.body);
+        } else {
+          requests[index].callback("The upstream DNS question failed");
+        }
+      }
+    }
+
+    function dispatch() {
+      const body = new Uint8Array(requests.reduce((size, request) => size + 2 + request.body.length, 0));
+      const view = new DataView(body.buffer);
+      let offset = 0;
+      for (const request of requests) {
+        view.setUint16(offset, request.body.length);
+        body.set(request.body, offset + 2);
+        offset += 2 + request.body.length;
+      }
+
+      const timeout = requests[0].timeout;
+      // The settled flag handles late callbacks and timers in Surge JSC.
+      setTimeout(() => fail("relay-timeout"), timeout * 1000);
+      try {
+        $httpClient.post({
+          url: "http://127.0.0.1:" + port + "/dns-batch",
+          policy: "DIRECT",
+          headers: { "Content-Type": media, "X-Relay-Key": args.relay_key },
+          body,
+          timeout,
+          "binary-mode": true,
+          "auto-cookie": false,
+          "auto-redirect": false,
+        }, receiveBatch);
+      } catch {
+        fail("relay-transport");
+      }
+    }
+
+    return {
+      http: {
+        post(options, callback) {
+          if (options.url !== upstream || requests.length === 2 ||
+              !(options.body instanceof Uint8Array) || options.body.length > 65535) {
+            callback("Expected one A and AAAA query");
+            return;
+          }
+          requests.push({ body: options.body, timeout: options.timeout, callback });
+          if (requests.length === 2) dispatch();
+        },
+      },
+      needsDirectRetry() {
+        if (!settled && requests.length === 2) fail("relay-timeout");
+        return failed;
+      },
+    };
+  }
+
   function parseReply(codec, kind, error, response, data) {
     if (error || !response) throw new Error("HTTPS request failed");
     if (response.status !== 200) throw new Error("HTTP status " + response.status);
@@ -209,7 +352,7 @@
     return result;
   }
 
-  function lookupFamily(codec, kind, options, log) {
+  function lookupFamily(codec, kind, options, log, http) {
     const packet = codec.query(kind);
     const family = kind === A ? "A" : "AAAA";
     return new Promise(resolve => {
@@ -267,7 +410,7 @@
         }
 
         try {
-          $httpClient[options.method](request, callback);
+          http[options.method](request, callback);
         } catch (error) {
           callback(error);
         }
@@ -275,7 +418,7 @@
     });
   }
 
-  async function resolveDomain(args, log) {
+  async function resolveDomain(args, log, http) {
     if (!args.doh) return {};
     const domain = $domain;
     if (!isAscii(domain) || domain.length > 254) throw new Error("Invalid DNS domain");
@@ -297,7 +440,7 @@
     }
 
     const codec = createCodec(domain, ecs, automatic, log);
-    const lookup = kind => lookupFamily(codec, kind, options, log);
+    const lookup = kind => lookupFamily(codec, kind, options, log, http);
     let results;
     if (options.parallel) {
       results = await Promise.all(options.types.map(lookup));
@@ -326,12 +469,21 @@
     return EMPTY;
   }
 
+  async function resolve(args, log) {
+    const relay = createRelay(args);
+    if (relay) {
+      const result = await resolveDomain({ ...args, fallback: "0" }, log, relay.http);
+      if (!relay.needsDirectRetry()) return result;
+    }
+    return resolveDomain(args, log, $httpClient);
+  }
+
   const args = readArguments();
   const log = message => {
     if (args.log === "1") console.log("[SCRIPT_DNS] " + message);
   };
 
-  resolveDomain(args, log).then(
+  resolve(args, log).then(
     result => $done(result),
     error => {
       log(error.message + ".");
