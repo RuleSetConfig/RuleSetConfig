@@ -17,8 +17,8 @@
     },
     "filter_1": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
-      "bytes": 5010097,
-      "sha256": "969e1971069730eda066b67e5c02b936602afea3fbded0d4ac0212325b05f157"
+      "bytes": 5016699,
+      "sha256": "69d0ce1b056ad1fad35f6b747d549ea6a66a34d8b9656629508ee8b3e35a3cae"
     },
     "filter_2": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
@@ -27,18 +27,18 @@
     },
     "filter_27": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt",
-      "bytes": 4929823,
-      "sha256": "68d93ba632701745631d704099c3bc60e1b03237ad74379315a7d4ba510337e7"
+      "bytes": 4920696,
+      "sha256": "6ee674bd999aa520ae11bb571238345b7c13e7d25e6af0e430f00bbd6828527d"
     },
     "filter_34": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
-      "bytes": 4121571,
-      "sha256": "01d11e904637476531f9e3b6c6a422fe2b0f406b0087a4f9a1a31aa6ea38f26b"
+      "bytes": 4124206,
+      "sha256": "5e3432ca282548dddd59eb99eae7b79b06e2f2e9052af6179a0d363e9bff884b"
     },
     "filter_5": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_5.txt",
-      "bytes": 1559606,
-      "sha256": "d2aabbecbdacb0d220b674603952cb3a3576271af96fc36d984037ac192eb1e4"
+      "bytes": 1563522,
+      "sha256": "f00b11e68b4c2b64bb505ac6828dddc64949ee276df77d133b7dc68d1a49bb05"
     },
     "filter_53": {
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
@@ -164,12 +164,12 @@
       "sha256": "b816bf2c8584da9c342a81d99a05e7fd95b6a95267a0ceee2df28ed68474f921"
     },
     "REJECT-RULE-SET.list": {
-      "bytes": 7352524,
-      "sha256": "0811e019035852129e2e12d3624f7ee11773ba0343cd5cc53929f6cd05df84af"
+      "bytes": 7362393,
+      "sha256": "9b5c93d10517f4bd156f828d4fc3bb81c963e4f55e6e7e244ab2311c65fc057a"
     },
     "REJECT-RULE-SET.srs": {
-      "bytes": 1860526,
-      "sha256": "9b2bcf0cc6f4fa330ce1d7a7d6e66cbeaeb1b2c4f3f222def587caa2fec73432"
+      "bytes": 1862613,
+      "sha256": "bfe4d457969470b93e47b1c2b8242c01c9f00163f277f8cb4ae3ebe701d08bfc"
     }
   },
   "filter": {
@@ -179,11 +179,11 @@
       "suffix": 1,
       "exact": 0,
       "patterns": 959,
-      "total": 209547,
+      "total": 209844,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
         "REJECT-IP-SET": 190,
-        "REJECT-RULE-SET": 209356
+        "REJECT-RULE-SET": 209653
       },
       "scope_compaction": null,
       "application_scope": {
@@ -358,7 +358,7 @@
         "mode": "source-only",
         "source": "reject-domain-set.list",
         "policy_sha256": "f028801b42e22ab1b666abfa5a47f7f5cb4e373af65d32e37efc9b3f2c3910f8",
-        "omitted_base_suffix": 991,
+        "omitted_base_suffix": 990,
         "omitted_base_exact": 290,
         "omitted_base_migration": "disabled"
       },
@@ -370,12 +370,12 @@
           "filter_1.txt",
           "filter_2.txt"
         ],
-        "inventory_sha256": "96533df25e1ccaa4c794ecb8fb43bf89b246f60642b6a606d510813295e9d182"
+        "inventory_sha256": "2148c1162691b78acc510bdaaacdee7658f67adde2a5620c5a92cbc46a17902d"
       },
       "rule_selection": null,
       "upstream_rule_projection": {
         "input": {
-          "suffix": 206464,
+          "suffix": 206761,
           "exact": 6540,
           "patterns": 1254,
           "ip_cidrs": 99
@@ -471,7 +471,7 @@
         "ip_rules": 0
       },
       "filter_5.txt": {
-        "suffix": 857,
+        "suffix": 856,
         "exact": 0,
         "patterns": 0,
         "ip_rules": 0
@@ -492,7 +492,7 @@
     "application_scope_sources": {
       "filter_1.txt": {
         "before": {
-          "suffix": 206464,
+          "suffix": 206761,
           "exact": 1,
           "patterns": 1353
         },
@@ -502,7 +502,7 @@
           "patterns": 232
         },
         "removed": {
-          "suffix": 205678,
+          "suffix": 205975,
           "exact": 1,
           "patterns": 1121
         },
@@ -581,17 +581,17 @@
       },
       "filter_5.txt": {
         "before": {
-          "suffix": 69346,
+          "suffix": 69523,
           "exact": 0,
           "patterns": 0
         },
         "selected": {
-          "suffix": 857,
+          "suffix": 856,
           "exact": 0,
           "patterns": 0
         },
         "removed": {
-          "suffix": 68489,
+          "suffix": 68667,
           "exact": 0,
           "patterns": 0
         },
@@ -612,7 +612,7 @@
           "media-games": 24,
           "meituan": 2,
           "microsoft": 31,
-          "mobile-ad-sdk": 89,
+          "mobile-ad-sdk": 88,
           "mozilla": 4,
           "netease": 19,
           "openai": 2,
@@ -698,7 +698,7 @@
     },
     "source_counts": {
       "filter_1.txt": {
-        "accepted": 207405,
+        "accepted": 207702,
         "badfilter": 5,
         "disabled-by-badfilter": 1,
         "exception-lines": 216,
@@ -709,13 +709,13 @@
         "accepted": 6540
       },
       "filter_27.txt": {
-        "accepted": 218884
+        "accepted": 218533
       },
       "filter_34.txt": {
-        "accepted": 178001
+        "accepted": 178128
       },
       "filter_5.txt": {
-        "accepted": 69346
+        "accepted": 69523
       },
       "filter_53.txt": {
         "accepted": 921
