@@ -7,23 +7,23 @@
   "sources": {
     "apnic": {
       "url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest",
-      "bytes": 4374598,
-      "sha256": "187f4a4c78359be2ee76be02675c1035f8a46109b5cfa734f7dbb3b0e24e8a5f"
+      "bytes": 4374984,
+      "sha256": "0f8e2d36d482544ec160954fd3b698fc547888d5ef575f5844792e5d19505961"
     },
     "apnic_md5": {
       "url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest.md5",
       "bytes": 64,
-      "sha256": "1932c235247067e97b9a963d75751352d45429767ae295315bb633ebb02481ec"
+      "sha256": "6b2690d5ce11600539dd3ab985cb0c683f82c4ffa1866d937c63a9cc780c53ee"
     }
   },
   "outputs": {
     "DIRECT-IP-SET.list": {
-      "bytes": 178146,
-      "sha256": "42486847d028810d3fa6d2d889ef337dd22f3bfdfa6655e1873bad6cb02c2e38"
+      "bytes": 178098,
+      "sha256": "1af340205c27511c99541f27599f13c690675a810130dd8a4a5d67fd34668f86"
     },
     "DIRECT-IP-SET.srs": {
-      "bytes": 33613,
-      "sha256": "a6c721d8f5edd7c5826045088ef276911c1de04fb1371d55c76e57d4a52375f2"
+      "bytes": 33600,
+      "sha256": "36090dfb88bca0a75408bfd8149a10d298c779547b21ef743e10e2f3a4f62884"
     }
   },
   "apnic": {
@@ -33,19 +33,19 @@
       "assigned"
     ],
     "country_semantics": "organisation allocation/assignment country; not physical geolocation",
-    "serial": "20261218",
+    "serial": "20261219",
     "start_date": "19830613",
-    "end_date": "20261217",
+    "end_date": "20261218",
     "utc_offset": "+1000",
-    "total_records": 90102,
+    "total_records": 90110,
     "type_records": {
-      "asn": 14107,
-      "ipv4": 58548,
-      "ipv6": 17447
+      "asn": 14108,
+      "ipv4": 58554,
+      "ipv6": 17448
     },
     "cn_records": {
       "ipv4": 8795,
-      "ipv6": 2046
+      "ipv6": 2044
     },
     "cn_status_counts": {
       "ipv4": {
@@ -53,21 +53,21 @@
         "assigned": 83
       },
       "ipv6": {
-        "allocated": 1975,
+        "allocated": 1973,
         "assigned": 71
       }
     },
     "unmerged_cidrs": {
       "ipv4": 8795,
-      "ipv6": 2046
+      "ipv6": 2044
     },
     "result_cidrs": {
       "ipv4": 5497,
-      "ipv6": 2018
+      "ipv6": 2016
     },
     "address_counts": {
       "ipv4": 342940160,
-      "ipv6": 5430298345770336710914802934874112
+      "ipv6": 5430139889445308182239615846973440
     }
   }
 }
