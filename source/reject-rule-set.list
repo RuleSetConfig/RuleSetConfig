@@ -217,6 +217,7 @@ DOMAIN-SUFFIX,u.openx.net
 DOMAIN-SUFFIX,ups.analytics.yahoo.com
 DOMAIN-SUFFIX,us-u.openx.net
 DOMAIN-SUFFIX,user-sync.fwmrm.net
+DOMAIN-SUFFIX,va.huya.com
 DOMAIN-SUFFIX,vidstat.taboola.com
 DOMAIN-SUFFIX,w.inmobi.com
 DOMAIN-SUFFIX,wf.taboola.com
@@ -235,7 +236,14 @@ DOMAIN-SUFFIX,ydycdn.com
 DOMAIN-SUFFIX,yingt.fun
 DOMAIN-SUFFIX,yumao.puata.info
 DOMAIN-WILDCARD,activity-ag.awemeughun.com
+DOMAIN-WILDCARD,ad.12306.cn
+DOMAIN-WILDCARD,apikey.map.qq.com
 DOMAIN-WILDCARD,game.weixin.qq.com
 DOMAIN-WILDCARD,lf-fe*.fqnovelstatic.com
+DOMAIN-WILDCARD,oth.bls.mdt.qq.com
+DOMAIN-WILDCARD,oth.str.mdt.qq.com
+DOMAIN-WILDCARD,report.qqweb.qq.com
+DOMAIN-WILDCARD,rtbapi.douyucdn.cn
+DOMAIN-WILDCARD,sensors.cloud.tencent.com
 DOMAIN-WILDCARD,sf3-ttcdn-tos.pstatp.com
 DOMAIN-WILDCARD,zlink.ugsdk.cn

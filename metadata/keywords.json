@@ -109,8 +109,8 @@
     },
     "reject_rule_set": {
       "url": "repository:REJECT-RULE-SET.list",
-      "bytes": 7362419,
-      "sha256": "76a4fd875874a5872ca3cfd3d303c48f3aeb0ca0eabc9585249163e274a54d05"
+      "bytes": 7362627,
+      "sha256": "0061611985126866c1d72635987ebb76c70e359706f7fe038358586230e73c05"
     },
     "companion_refresh": {
       "url": "repository:scripts/refresh-companions.py",

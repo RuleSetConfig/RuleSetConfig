@@ -117,8 +117,8 @@
     },
     "reject_rule_set_policy": {
       "url": "repository:source/reject-rule-set.list",
-      "bytes": 7839,
-      "sha256": "6276240f8352e081899f71c5e27d09bdc77302a5040b232115acbb2fa184afcb"
+      "bytes": 8110,
+      "sha256": "8079dfa6d8c54f55631cb6a3f8ba179f5204f768e5f7c05b600051cf80fd8e15"
     },
     "reject_upstream_notice": {
       "url": "repository:source/reject-upstream-NOTICE.md",
@@ -164,12 +164,12 @@
       "sha256": "151f94a4d000a11c8da271619dc517d70bbfeca7ce771ff3400f639413c1e175"
     },
     "REJECT-RULE-SET.list": {
-      "bytes": 7362419,
-      "sha256": "76a4fd875874a5872ca3cfd3d303c48f3aeb0ca0eabc9585249163e274a54d05"
+      "bytes": 7362627,
+      "sha256": "0061611985126866c1d72635987ebb76c70e359706f7fe038358586230e73c05"
     },
     "REJECT-RULE-SET.srs": {
-      "bytes": 1862590,
-      "sha256": "73128f311040b90e140b1dce7aaec088c87690336fa4e0b666c26fc4f9babe0b"
+      "bytes": 1862644,
+      "sha256": "d5103d9da01fcb7123d171d995fad5ea03dab736759c4ce20b0a5979df3c1219"
     }
   },
   "filter": {
@@ -179,11 +179,11 @@
       "suffix": 1,
       "exact": 0,
       "patterns": 959,
-      "total": 209845,
+      "total": 209853,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
         "REJECT-IP-SET": 190,
-        "REJECT-RULE-SET": 209654
+        "REJECT-RULE-SET": 209662
       },
       "scope_compaction": null,
       "application_scope": {
@@ -365,12 +365,12 @@
       "rule_set_policy": {
         "mode": "maintained-and-upstream",
         "source": "reject-rule-set.list",
-        "policy_sha256": "6276240f8352e081899f71c5e27d09bdc77302a5040b232115acbb2fa184afcb",
+        "policy_sha256": "8079dfa6d8c54f55631cb6a3f8ba179f5204f768e5f7c05b600051cf80fd8e15",
         "upstream_rule_imports": [
           "filter_1.txt",
           "filter_2.txt"
         ],
-        "inventory_sha256": "45d453dca9c49651487ee66ac086c8abf42b085c46852c010f7264a8444ddd9e"
+        "inventory_sha256": "e57e99833f0763b01ad48318d5c09c79fb807b43637c78e620a1224c0759ea3d"
       },
       "rule_selection": null,
       "upstream_rule_projection": {

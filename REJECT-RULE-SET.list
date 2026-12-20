@@ -190976,6 +190976,7 @@ DOMAIN-SUFFIX,v8tzeu2ocv8wpl9kv11x.rest
 DOMAIN-SUFFIX,v96h34w.lo417jfyll1kr32enmppbolh7egj4.cyou
 DOMAIN-SUFFIX,v9banners-com.cdn.ampproject.org
 DOMAIN-SUFFIX,v9banners.com
+DOMAIN-SUFFIX,va.huya.com
 DOMAIN-SUFFIX,va.vaalberg.com
 DOMAIN-SUFFIX,va3yq7si6w.com
 DOMAIN-SUFFIX,va6test.va6prodt.test.cjmadobe.com
@@ -206482,6 +206483,7 @@ DOMAIN,ad-exchange.toast.com
 DOMAIN,ad-hub.dable.io
 DOMAIN,ad-im-cmg.streamguys1.com
 DOMAIN,ad-mediation.tuanguwen.com
+DOMAIN,ad.12306.cn
 DOMAIN,ad.360in.com
 DOMAIN,ad.adapter.kaffnet.com
 DOMAIN,ad.admitad.com
@@ -206852,6 +206854,7 @@ DOMAIN,api2.amplitude.com
 DOMAIN,api4.1mobile.com
 DOMAIN,apicosdk.onemt.co
 DOMAIN,apicssdk.onemt.co
+DOMAIN,apikey.map.qq.com
 DOMAIN,apis.com.br
 DOMAIN,apitm.toolmatrix.plus
 DOMAIN,apituner.ecbsn.com
@@ -208074,6 +208077,8 @@ DOMAIN,oracleinfinity.io.edgekey.net
 DOMAIN,origin.optimost.io
 DOMAIN,ort-stsdk.vivo.com.cn
 DOMAIN,ort.stsdk.vivo.com.cn
+DOMAIN,oth.bls.mdt.qq.com
+DOMAIN,oth.str.mdt.qq.com
 DOMAIN,other.upqzfile.com
 DOMAIN,otherlevels.com
 DOMAIN,out.usbla.net
@@ -208261,6 +208266,7 @@ DOMAIN,remarketingpixel.com
 DOMAIN,remote-data.asnapieu.com
 DOMAIN,remote-data.urbanairship.com
 DOMAIN,renderer.apester.com
+DOMAIN,report.qqweb.qq.com
 DOMAIN,reports.ubimo.com
 DOMAIN,res.media.net
 DOMAIN,res.mmstat.com
@@ -208288,6 +208294,7 @@ DOMAIN,rtb-east-wins.crossinstall.com
 DOMAIN,rtb.adgrx.com.tech.akadns.net
 DOMAIN,rtb.ninthdecimal.com
 DOMAIN,rtb.openx.net
+DOMAIN,rtbapi.douyucdn.cn
 DOMAIN,rtp-static.marketo.com
 DOMAIN,rtr.innovid.com.akadns.net
 DOMAIN,rts.ssl2.duapps.com
@@ -208430,6 +208437,7 @@ DOMAIN,segment.a3cloud.net
 DOMAIN,segment.api.useinsider.com
 DOMAIN,segment.psg.nexstardigital.net
 DOMAIN,segmentapis.com
+DOMAIN,sensors.cloud.tencent.com
 DOMAIN,sensors.yodo1api.com
 DOMAIN,sentry.justwatch.com
 DOMAIN,serv-api.target2sell.com
