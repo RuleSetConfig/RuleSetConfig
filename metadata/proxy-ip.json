@@ -7,13 +7,13 @@
   "sources": {
     "google": {
       "url": "https://www.gstatic.com/ipranges/goog.json",
-      "bytes": 6314,
-      "sha256": "f02ceaea238f741105cba2a4975cb6ab56e51fbc823bacdd1944572e296f8195"
+      "bytes": 6315,
+      "sha256": "46483334123a365336f2e3923fbdb42b983b6288961e54d5f91a5c7220b8757b"
     },
     "google-cloud": {
       "url": "https://www.gstatic.com/ipranges/cloud.json",
-      "bytes": 119574,
-      "sha256": "75ce8b170ee4034f6c43a7fedd19fe735e31249eecaee0a704597e882bc80b96"
+      "bytes": 119575,
+      "sha256": "814c0a3003cc0fe7c14af09cd30b66cc1fc7d00056d025278b04ed1ac5ca48b0"
     },
     "microsoft365": {
       "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=1a018bf0-72b1-4ffd-8ce8-152303bc5927",
