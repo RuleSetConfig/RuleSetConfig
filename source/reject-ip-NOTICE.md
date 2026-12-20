@@ -51,6 +51,13 @@ DNSPod's doh.pub, dot.pub and dns64.doh.pub, 360's doh.360.cn and dot.360.cn,
 and OneDNS's doh.onedns.net, dot.onedns.net, doh-pure.onedns.net and
 dot-pure.onedns.net during the review.
 
+## Maintainer-selected IPv4 range
+
+On 2026-12-20 the maintainer expanded the six 114DNS host rules above to
+`114.114.112.0/21`. The rule covers all destination ports from `114.114.112.0`
+through `114.114.119.255`, including 2,042 additional addresses. The 114DNS
+reference above documents only the six published resolver addresses.
+
 ## Source attribution and snapshots
 
 SukkaW/Surge, Reject Non-IP:
