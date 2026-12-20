@@ -82,8 +82,8 @@
     },
     "merge_filter": {
       "url": "repository:scripts/merge-filter.py",
-      "bytes": 34190,
-      "sha256": "15aaf4b38f583e93357dba58f1da95595caad3c6aa879b2c6e7c3b9bd406ea63"
+      "bytes": 36981,
+      "sha256": "e89be94e3da69aeea1f511e5c8dfd33677bc74f59ff7bbf5ae4d78081e435a6d"
     },
     "reject_app_scope": {
       "url": "repository:source/reject-app-scope.json",
@@ -164,12 +164,12 @@
       "sha256": "151f94a4d000a11c8da271619dc517d70bbfeca7ce771ff3400f639413c1e175"
     },
     "REJECT-RULE-SET.list": {
-      "bytes": 7362627,
-      "sha256": "0061611985126866c1d72635987ebb76c70e359706f7fe038358586230e73c05"
+      "bytes": 1048575,
+      "sha256": "4d7bc805e8544c3f0fb1cfc2782d834e93c34c172fa0691779cd817cbb9c0523"
     },
     "REJECT-RULE-SET.srs": {
-      "bytes": 1862644,
-      "sha256": "d5103d9da01fcb7123d171d995fad5ea03dab736759c4ce20b0a5979df3c1219"
+      "bytes": 286447,
+      "sha256": "844158b5322c7a82af1491d071d416a40d34beda76f6a1e82659775e025e44ea"
     }
   },
   "filter": {
@@ -179,11 +179,11 @@
       "suffix": 1,
       "exact": 0,
       "patterns": 959,
-      "total": 209853,
+      "total": 30401,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
         "REJECT-IP-SET": 190,
-        "REJECT-RULE-SET": 209662
+        "REJECT-RULE-SET": 30210
       },
       "scope_compaction": null,
       "application_scope": {
@@ -370,7 +370,12 @@
           "filter_1.txt",
           "filter_2.txt"
         ],
-        "inventory_sha256": "e57e99833f0763b01ad48318d5c09c79fb807b43637c78e620a1224c0759ea3d"
+        "inventory_sha256": "1d9d4df44f3e7048d34ea3cad684cbbfb477e8d5b5a58fc01646c631105b90c7",
+        "byte_budget": {
+          "limit_bytes": 1048576,
+          "protected_suffixes": 1955,
+          "omitted_suffixes": 179452
+        }
       },
       "rule_selection": null,
       "upstream_rule_projection": {

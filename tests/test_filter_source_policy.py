@@ -28,6 +28,31 @@ MERGE = load("source_policy_merge", "merge-filter.py")
 VERIFY = load("source_policy_verify", "verify-all.py")
 
 class SourcePolicyTests(unittest.TestCase):
+    def test_reject_byte_limit_preserves_coverage_and_counts_header(self):
+        exact = ("domain", "exact.example")
+        manual = ("domain", "child.manual.example")
+        parent = ("domain_suffix", "manual.example")
+        ad = ("domain_suffix", "ads.example")
+        other = ("domain_suffix", "abc.example")
+        patterns = {("domain_keyword", "tracking"), ("ip_cidr", "192.0.2.1/32")}
+        domains = {exact, parent, ad, other}
+        expected = {exact, parent, ad}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            MERGE.write_filter_partitions(set(), set(), patterns, root, expected, upstream=True)
+            size = (root / "REJECT-RULE-SET.list").stat().st_size
+        kept, audit = MERGE.budget_domains(domains, patterns, {manual}, None, size)
+        self.assertEqual(kept, expected)
+        self.assertEqual(audit["omitted_suffixes"], 1)
+        smaller, _ = MERGE.budget_domains(domains, patterns, {manual}, None, size - 1)
+        self.assertEqual(smaller, {exact, parent})
+        with self.assertRaisesRegex(ValueError, "protected rejection rules"):
+            MERGE.budget_domains(domains, patterns, {manual}, None, 1)
+
+    def test_committed_reject_list_fits_budget(self):
+        path = ROOT / "REJECT-RULE-SET.list"
+        self.assertLessEqual(path.stat().st_size, 1024 * 1024)
+
     def test_domain_only_sources_cannot_contribute_ip_blocks(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

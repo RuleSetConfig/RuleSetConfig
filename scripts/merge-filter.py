@@ -226,6 +226,60 @@ def prune_patterns(suffix, patterns):
             if kind != "domain_wildcard" or not wildcard_covering_suffix(value, suffix)}
 
 
+def rule_header(upstream, entries):
+    text = "# Surge RULE-SET; use RULE-SET,URL,REJECT (not DOMAIN-SET).\n"
+    if upstream:
+        text += ("# Converted from the AdGuard DNS filter and AdAway Default Blocklist.\n"
+                 "# Attribution: https://github.com/RuleSetConfig/RuleSetConfig/blob/main/source/reject-upstream-NOTICE.md\n")
+    if any(kind in SURGE_ONLY_KINDS for kind, _ in entries):
+        text += "# Surge-only STUN/User-Agent entries are omitted from SRS; see README.\n"
+    return text
+
+
+REJECT_LIST_BYTES = 1024 * 1024
+AD_LABEL = re.compile(
+    r"(?:^|[.-])(?:ads?|adsense|adserver|adservice|adtech|adnetwork|adexchange|"
+    r"analytics|beacon|click|collect|counter|doubleclick|metrics|pixel|rtb|"
+    r"stats|telemetry|track(?:er|ing)?)[0-9]*(?:[.-]|$)")
+
+
+def budget_domains(domains, patterns, maintained, scope, limit=REJECT_LIST_BYTES):
+    """Keep exact hosts and patterns. Only drop optional suffixes after pruning."""
+    suffixes = {v for k, v in domains if k == "domain_suffix"}
+    required = set()
+    for kind, value in maintained:
+        if kind in {"domain", "domain_suffix", "domain_wildcard"}:
+            parent = wildcard_covering_suffix(value, suffixes)
+            if parent:
+                required.add(parent)
+    fixed = {(k, v) for k, v in patterns if k != "ip_cidr"}
+    fixed.update((k, v) for k, v in domains if k != "domain_suffix")
+    used = len(rule_header(True, fixed).encode())
+    used += sum(len(pattern_line(k, v).encode()) + 1 for k, v in fixed)
+    optional = []
+    for host in suffixes:
+        size = len(("DOMAIN-SUFFIX," + host + "\n").encode())
+        if host in required or (scope and (scope.base_family(host) or scope.family(host))):
+            required.add(host)
+            used += size
+            continue
+        # Prefer ads and telemetry, then local namespaces. Stable ties avoid
+        # alphabetical bias and wholesale churn when a feed adds a few rows.
+        priority = (not bool(AD_LABEL.search(host)), not host.endswith(".cn"),
+                    host.count("."), hashlib.sha256(host.encode()).digest())
+        optional.append((priority, host, size))
+    if used > limit:
+        raise ValueError("protected rejection rules exceed the list byte limit")
+    kept = set(required)
+    for _, host, size in sorted(optional):
+        if used + size <= limit:
+            kept.add(host)
+            used += size
+    audit = {"limit_bytes": limit, "protected_suffixes": len(required),
+             "omitted_suffixes": len(suffixes) - len(kept)}
+    return {(k, v) for k, v in domains if k != "domain_suffix" or v in kept}, audit
+
+
 def write_domain_rulesets(suffix, exact, list_path, json_path, patterns=(), *, no_domain=False,
                           upstream=False, ordered_and=None):
     """Write portable scopes plus audited Surge-only STUN and User-Agent rules."""
@@ -233,12 +287,7 @@ def write_domain_rulesets(suffix, exact, list_path, json_path, patterns=(), *, n
     ordered_and = ordered_and or {}
     lines = [ordered_and[value] if kind == "logical_and" and value in ordered_and
              else pattern_line(kind, value) for kind, value in sorted(entries)]
-    text = "# Surge RULE-SET; use RULE-SET,URL,REJECT (not DOMAIN-SET).\n"
-    if upstream:
-        text += ("# Converted from the AdGuard DNS filter and AdAway Default Blocklist.\n"
-                 "# Attribution: https://github.com/RuleSetConfig/RuleSetConfig/blob/main/source/reject-upstream-NOTICE.md\n")
-    if any(kind in SURGE_ONLY_KINDS for kind, _ in entries):
-        text += "# Surge-only STUN/User-Agent entries are omitted from SRS; see README.\n"
+    text = rule_header(upstream, entries)
     text += "\n".join(lines) + "\n"
     Path(list_path).write_text(sort_list_text(text), encoding="utf-8")
     fields, logical = {}, []
@@ -565,6 +614,14 @@ def build(args):
         patterns_for_report = brand_scope.filter(patterns) | {(k, v) for k, v in patterns if k == "ip_cidr"}
     else:
         patterns_for_report = patterns
+    if upstream:
+        protected = set(maintained_patterns)
+        for path in getattr(args, "domain_rules", []):
+            manual_suffix, manual_exact = read_domain_rules(path)
+            protected.update(("domain_suffix", h) for h in manual_suffix)
+            protected.update(("domain", h) for h in manual_exact)
+        selected_domains, budget = budget_domains(selected_domains, patterns, protected, scope)
+        rule_set_policy["byte_budget"] = budget
     partitions = write_filter_partitions(suffix, exact, patterns, output_dir, selected_domains,
                                          brand_scope=brand_scope,
                                          source_only_domains=bool(domain_set_source),
@@ -581,6 +638,8 @@ def build(args):
     if selection and selection["target_rules"] is not None and len(expanded_rows) != selection["target_rules"]:
         fail("expanded rule scope differs from the declared selection target")
     if upstream:
+        if rule_path.stat().st_size > REJECT_LIST_BYTES:
+            fail("generated REJECT-RULE-SET.list exceeds 1 MiB")
         rule_set_policy["inventory_sha256"] = inventory_digest(expanded_rows)
         scope_compaction = None
     else:

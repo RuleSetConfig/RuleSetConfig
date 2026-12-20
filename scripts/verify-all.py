@@ -708,6 +708,8 @@ def verify_manifests(root):
                         or summary is not None):
                     fail("rejection rule policy does not match its maintained source")
                 if policy.get("mode") == "maintained-and-upstream":
+                    if (root / "REJECT-RULE-SET.list").stat().st_size > 1024 * 1024:
+                        fail("REJECT-RULE-SET.list exceeds 1 MiB")
                     feeds = sorted(name for name, role in FILTER_SOURCE_ROLES.items()
                                    if role == "rule-set-and-ips")
                     if (policy.get("upstream_rule_imports") != feeds

@@ -138,6 +138,16 @@ for example, e.qq.com does not match qzone.qq.com or live.qq.com. Each AND
 requires both keyword conditions to match. The source's condition order is preserved in the generated text, while semantic verification treats equivalent
 AND orderings alike.
 
+The published `REJECT-RULE-SET.list` is limited to 1 MiB (1,048,576 bytes)
+including headers and line endings. The matching SRS uses the same selection.
+After exception handling and deduplication, the build keeps exact hosts,
+patterns, suffixes covering maintained entries and reviewed application
+namespaces. It fills the remaining space with existing suffixes, preferring
+advertising and telemetry labels, then .cn names and shallower domains.
+A stable hash breaks ties. This reduces upstream coverage. The filter manifest
+records the omitted suffix count. A build fails if protected rules alone
+exceed the limit. This limit does not apply to destination IP rules.
+
 The build validates all seven upstream lists. Filters 1 and 2 supply published
 hostname scopes and supported destination IP rules. Hosts-file entries retain
 exact hostname matching. The importer omits hostname rules that intersect a
