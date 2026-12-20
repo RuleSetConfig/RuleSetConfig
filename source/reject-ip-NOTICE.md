@@ -58,6 +58,17 @@ On 2026-12-20 the maintainer expanded the six 114DNS host rules above to
 through `114.114.119.255`, including 2,042 additional addresses. The 114DNS
 reference above documents only the six published resolver addresses.
 
+## Maintainer-selected network ranges
+
+On 2026-12-20 the maintainer selected `114.230.172.0/22` for rejection across all ports.
+STGame connected to `114.230.172.38` on TCP port 20006. Only this host was
+observed in the session.
+
+The maintainer also supplied 25 IPv4 and IPv6 prefixes labelled AS132203
+and AS45090. The supplement preserves their exact union, including DNSPod
+addresses. These broader rules apply to all services within the ranges.
+They do not track future ASN announcements.
+
 ## Source attribution and snapshots
 
 SukkaW/Surge, Reject Non-IP:
