@@ -137,6 +137,7 @@ class CompanionPolicyTests(unittest.TestCase):
             document = json.loads(block)
             if "route" not in document:
                 continue
+            self.assertEqual(document["route"]["final"], "proxy")
             references = [rule["rule_set"][0] for rule in document["route"]["rules"] if "rule_set" in rule]
             self.assertEqual(sorted(expected, key=references.index), expected)
 

@@ -53,7 +53,7 @@ jobs:
           cp metadata/proxy-ip.json release-assets/proxy-ip-manifest.json
           (cd release-assets && sha256sum -- * > SHA256SUMS)
 
-      - name: Publish immutable daily release
+      - name: Prepare daily release draft
         id: publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,16 +62,19 @@ jobs:
           set -euo pipefail
           tag="rulesets-$(date -u +%Y-%m-%d)-${SNAPSHOT_SHA:0:12}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release ${tag} already exists; leaving the immutable snapshot unchanged."
-            gh release edit "$tag" --latest
+          if state=$(gh release view "$tag" --json isDraft,targetCommitish --jq 'if .isDraft then .targetCommitish else "published" end'); then
+            if [[ "$state" != published && "$state" != "$SNAPSHOT_SHA" ]]; then
+              echo "Draft target does not match the checked-out snapshot." >&2
+              exit 1
+            fi
+            echo "Verifying existing release assets for $tag."
             exit 0
           fi
           gh release create "$tag" \
             --target "$SNAPSHOT_SHA" \
             --title "Rule sets $(date -u +%Y-%m-%d) (${SNAPSHOT_SHA:0:12})" \
             --notes "Automated immutable snapshot from ${SNAPSHOT_SHA}. See SHA256SUMS and the filter, tld, keywords, direct-ip and proxy-ip manifests for integrity and provenance." \
-            --latest \
+            --draft \
             -- release-assets/*
 
       - name: Verify uploaded Release assets
@@ -85,7 +88,14 @@ jobs:
           gh release download "$RELEASE_TAG" --dir "$download_dir"
           cmp -- release-assets/SHA256SUMS "$download_dir/SHA256SUMS"
           (cd "$download_dir" && sha256sum --check SHA256SUMS)
+          diff -qr release-assets "$download_dir"
           echo "VERIFIED_RELEASE_DIRECTORY=$download_dir" >> "$GITHUB_ENV"
+
+      - name: Publish verified Release as latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.publish.outputs.tag }}
+        run: gh release edit "$RELEASE_TAG" --draft=false --latest
 
       - name: Retain only the latest verified Release
         env:

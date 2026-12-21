@@ -61,7 +61,7 @@ class PublishPipelineTests(unittest.TestCase):
         workflow = PUBLISHER.parents[1] / ".github/workflows/publish-release.yml"
         text = workflow.read_text()
         record = re.search(r"id: snapshot\s+run: ([^\n]+)", text).group(1)
-        section = text.split("      - name: Publish immutable daily release", 1)[1]
+        section = text.split("      - name: Prepare daily release draft", 1)[1]
         section = section.split("      - name:", 1)[0]
         publish = section.split("        run: |\n", 1)[1]
         publish = "\n".join(line[10:] if line.startswith("          ") else line
@@ -91,6 +91,11 @@ class PublishPipelineTests(unittest.TestCase):
             subprocess.run(["bash", "-euc", publish], cwd=root, env=env,
                            capture_output=True, text=True, check=True)
             arguments = capture.read_text().splitlines()
+            self.assertIn("--draft", arguments)
+            self.assertNotIn("--latest", arguments)
+            self.assertLess(text.index("sha256sum --check SHA256SUMS"),
+                            text.index("--draft=false --latest"))
+            self.assertLess(text.index("--latest"), text.index("scripts/prune-releases.py"))
             self.assertEqual(arguments[arguments.index("--target") + 1], revision)
             self.assertIn(revision, arguments[arguments.index("--notes") + 1])
 

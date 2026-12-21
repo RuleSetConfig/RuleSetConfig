@@ -75,6 +75,7 @@ The route fragment requires existing `proxy`, `direct` and `dns-real` tags.
 ```json
 {
   "route": {
+    "final": "proxy",
     "rule_set": [
       {
         "type": "remote",
