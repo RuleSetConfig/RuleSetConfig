@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Retain the newest verified published Release and remove older publications."""
+"""Retain the two newest published Releases after verifying the latest."""
 
 import argparse
 from datetime import datetime
@@ -42,11 +42,11 @@ def deletion_plan(releases, keep_tag):
     published = [release for release in releases if not release.get("draft")]
     def chronology(release):
         return datetime.fromisoformat(release["published_at"]), release["id"]
-    if max(published, key=chronology)["id"] != keep["id"]:
+    published.sort(key=chronology)
+    if published[-1]["id"] != keep["id"]:
         raise ValueError("A newer Release exists; historical removal has been stopped.")
-    targets = sorted((release for release in published if release["id"] != keep["id"]),
-                     key=chronology)
-    return keep, targets
+    return published[-2:], published[:-2]
+
 
 
 def verify_assets(release, directory):
@@ -81,13 +81,13 @@ def verify_assets(release, directory):
 
 def prune(api, repository, keep_tag, directory):
     releases = list_releases(api, repository)
-    keep, targets = deletion_plan(releases, keep_tag)
-    verify_assets(keep, directory)
+    retained, targets = deletion_plan(releases, keep_tag)
+    verify_assets(retained[-1], directory)
     for release in targets:
         api("DELETE", f"repos/{repository}/releases/{release['id']}")
         print("Removed historical Release: " + release["tag_name"])
     remaining = [release for release in list_releases(api, repository) if not release.get("draft")]
-    if len(remaining) != 1 or remaining[0]["id"] != keep["id"]:
+    if sorted(r["id"] for r in remaining) != sorted(r["id"] for r in retained):
         raise ValueError("The final Release inventory differs from the retention policy.")
     print("Retained verified Release: " + keep_tag)
     return len(targets)

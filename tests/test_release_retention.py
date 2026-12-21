@@ -44,13 +44,21 @@ class ReleaseRetentionTests(unittest.TestCase):
             releases[:] = [release for release in releases if release["id"] != release_id]
         return api, calls
 
-    def test_only_newest_verified_publication_is_retained(self):
+    def test_two_newest_publications_are_retained(self):
         directory, releases = self.fixture()
         api, calls = self.client(releases)
         with redirect_stdout(io.StringIO()):
-            self.assertEqual(RETENTION.prune(api, "owner/repository", "rulesets-4", directory), 3)
-        self.assertEqual([release["id"] for release in releases], [4])
-        self.assertEqual([path.rsplit("/", 1)[1] for method, path in calls if method == "DELETE"], ["1", "2", "3"])
+            self.assertEqual(RETENTION.prune(api, "owner/repository", "rulesets-4", directory), 2)
+        self.assertEqual([release["id"] for release in releases], [3, 4])
+        self.assertEqual([path.rsplit("/", 1)[1] for method, path in calls if method == "DELETE"], ["1", "2"])
+
+    def test_one_or_two_publications_need_no_removal(self):
+        for count in (1, 2):
+            directory, releases = self.fixture()
+            api, calls = self.client(releases[-count:][::-1])
+            with self.subTest(count=count), redirect_stdout(io.StringIO()):
+                self.assertEqual(RETENTION.prune(api, "owner/repository", "rulesets-4", directory), 0)
+                self.assertFalse(any(method == "DELETE" for method, _ in calls))
 
     def test_missing_draft_or_older_retained_release_prevents_removal(self):
         directory, releases = self.fixture()
@@ -69,7 +77,7 @@ class ReleaseRetentionTests(unittest.TestCase):
         api, calls = self.client(releases)
         with redirect_stdout(io.StringIO()):
             RETENTION.prune(api, "owner/repository", "rulesets-4", directory)
-        self.assertEqual([release["id"] for release in releases], [4, 99])
+        self.assertEqual([release["id"] for release in releases], [3, 4, 99])
 
     def test_missing_or_corrupt_download_prevents_any_removal(self):
         for damage in ("missing", "corrupt"):
@@ -116,7 +124,7 @@ class ReleaseRetentionTests(unittest.TestCase):
     def test_workflow_verifies_uploads_before_retention(self):
         text = (ROOT / ".github/workflows/publish-release.yml").read_text()
         self.assertLess(text.index("- name: Verify uploaded Release assets"),
-                        text.index("- name: Retain only the latest verified Release"))
+                        text.index("- name: Retain the two newest published Releases"))
         self.assertIn("cmp -- release-assets/SHA256SUMS", text)
         self.assertIn("sha256sum --check SHA256SUMS", text)
         self.assertIn("--verified-directory", text)

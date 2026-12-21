@@ -97,7 +97,7 @@ jobs:
           RELEASE_TAG: ${{ steps.publish.outputs.tag }}
         run: gh release edit "$RELEASE_TAG" --draft=false --latest
 
-      - name: Retain only the latest verified Release
+      - name: Retain the two newest published Releases
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.publish.outputs.tag }}

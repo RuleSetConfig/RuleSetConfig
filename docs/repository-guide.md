@@ -205,7 +205,7 @@ Before historical Releases are removed, the workflow:
 2. uploads the 24 required assets;
 3. downloads them and compares SHA256SUMS with the local snapshot;
 4. checks every downloaded asset and its remote inventory;
-5. retains the newest verified published Release and removes older published Releases.
+5. retains the two newest published Releases and removes older published Releases.
 
 Drafts are excluded from automatic removal. The retention step does not delete
 Git tags or rewrite commit history. Publication or verification failures leave

@@ -304,9 +304,8 @@ Each Release records the checked-out commit in a
 `rulesets-YYYY-MM-DD-<12-character-commit>` tag. It is a fixed snapshot; `main`
 subscription URLs can advance before the next Release is published.
 
-Assets are downloaded and checked after upload. Only after successful
-verification are older published Releases and their assets removed. The newest
-published Release is retained; draft Releases, Git commits and tags are preserved.
+After verification, the workflow keeps the two newest published Releases
+and removes older Releases and their assets. Drafts, Git commits and tags are preserved.
 For a fixed subscription reference, replace `main` in a raw URL with the full
 commit SHA recorded by the Release.
 
