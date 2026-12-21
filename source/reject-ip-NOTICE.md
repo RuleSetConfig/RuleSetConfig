@@ -1,87 +1,56 @@
-# Reviewed supplementary rejection IP sources
+# Destination IP snapshot, 2026-12-21
 
-The supplement retains the original HTTPDNS and maintainer-selected Fanqie
-snapshot. The 2026-10-30 review adds four exact public IPv4 hosts present in both
-Sukka's current non-IP rejection list and blackmatrix7's dedicated BlockHttpDNS
-list:
+This one-time replacement starts from the listed inputs and the two
+maintainer-selected networks `114.114.112.0/21` and `114.230.172.0/22`.
+The latter includes the observed START streaming destination 114.230.172.38.
+Both apply across all ports. No previous IP entry was carried forward solely
+because of its presence in the earlier subscription.
 
-- 101.91.140.124/32
-- 101.91.140.224/32
-- 122.9.13.79/32
-- 122.9.15.129/32
+The existing filter build supplies the 89 collapsed base prefixes from
+AdGuard filter 1. Its IP coverage matched the snapshot below. The other
+inputs and the two selected networks form the static supplement. IP overlaps
+are collapsed again when the partitions are combined. The domain feeds and
+their original build fingerprints are unchanged.
 
-The complete reviewed HTTPDNS scope is covered after these additions. The
-reviewed additions overlap neither the maintained PROXY-IP-SET nor the explicit
-proxy service supplements. Mainland allocation overlap is expected: rejection
-precedes direct routing. Host scope is retained, with no parent subnet expansion.
-Source agreement records maintained list membership, not independent traffic or
-blocking-rate evidence. Other advertising, botnet and shared hosting candidates
-require a separate scope review. Current DNS answers were also sampled: they
-differ from these maintained HTTPDNS snapshots and were not used to infer
-exclusive ownership or to pin shared CDN networks.
+The [Surge Modules directory](https://son.zhiaon.top/) was used to locate
+advertising and rejection rule sets. The table records the seven direct feeds
+and additional directory files contributing IP rows. Entries without IP rows
+in the directory are omitted. One indexed link (WenJunDuan/Rlues,
+rule/ExtrmReject.list) returned 404 and was not used.
 
-## Tencent START HTTPDNS
+Only unconditional destination CIDRs, DNS-filter IP literals and exactly
+representable IP expressions were included. Domain lookups, hosts sinkholes,
+ASN expansion, conditional rules and port-specific patterns were excluded.
+Non-public entries removed: 0.0.0.0/24, 0.0.0.1/32, 10.72.25.0/24, 169.254.169.254/32.
+CIDRs with host bits were normalized within existing explicit prefixes.
+Counts are per input before cross-source deduplication.
 
-The maintainer added 119.29.29.29/32 on 2026-11-29 after observing Tencent
-START query the HTTPDNS endpoint on TCP port 80. The rule was removed on
-2026-12-05 to allow that connection. DNSPod Public DNS also uses this address
-on port 53.
+SukkaW/Surge retains its [AGPL-3.0 licence](https://github.com/SukkaW/Surge).
+See also [AdGuard and AdAway attribution](reject-upstream-NOTICE.md).
+The source URLs below identify their respective maintainers and upstream terms.
 
-## Mainland China public recursive DNS addresses
-
-The 2026-11-29 review covers addresses published for public recursive DNS
-services from mainland Chinese providers and the current addresses of their
-identified encrypted DNS endpoints. Each addition covers an individual host
-address across all destination ports.
-
-| Service | IPv4 | IPv6 | References |
-| --- | --- | --- | --- |
-| AliDNS | `223.5.5.5`, `223.6.6.6` | `2400:3200::1`, `2400:3200:baba::1` | [Alibaba Cloud public DNS](https://help.aliyun.com/zh/dns/free-service-disclaimer) |
-| DNSPod Public DNS | `1.12.12.12`, `120.53.53.53`, `1.12.34.56` | `2402:4e00::`, `2402:4e00:1::` | [Tencent Cloud device setup](https://cloud.tencent.com/document/product/302/110786), [DNSPod production encrypted endpoints](https://docs.dnspod.cn/notices/guan-yu-doh-dotdu-li-ce-shi-ipxia-xian-de-gong-gao/) |
-| 114DNS | `114.114.114.110`, `114.114.114.114`, `114.114.114.119`, `114.114.115.110`, `114.114.115.115`, `114.114.115.119` | — | [114DNS access addresses](https://www.114dns.com/) |
-| Baidu Public DNS | `180.76.76.76` | `2400:da00::6666` | [Baidu public DNS help](https://dudns.baidu.com/support/localdns/Address/index.html) |
-| 360 Secure DNS | `101.226.4.6`, `218.30.118.6`, `123.125.81.6`, `140.207.198.6`, `101.198.198.198`, `101.198.199.200`, `101.198.192.33`, `101.198.193.29` | — | [360 DNS device setup](https://sdns.360.net/dnsPublic.html), [360 mobile DNS setup](https://sdns.360.net/mobile/dnsPublic.html) |
-| CNNIC SDNS | `1.2.4.8`, `210.2.4.8` | — | [CNNIC recursive resolution](https://www.cnnic.cn/n4/2026/0105/c221-11459.html) |
-| Volcengine PublicDNS | `180.184.1.1`, `180.184.2.2` | — | [TrafficRoute public DNS addresses](https://docs.volcengine.com/docs/traffic-route-dns-suite/vpc-designated-exit-ip-resolution-based-on-privatezone-forwarding?lang=zh) |
-| OneDNS | `117.50.10.10`, `52.80.52.52`, `117.50.22.22`, `52.80.66.66`, `117.50.60.30`, `52.80.60.30`, `52.80.248.44`, `42.236.73.39`, `54.223.159.81` | `2400:7fc0:849e:200::4`, `2400:7fc0:849e:200::8`, `2404:c2c0:85d8:901::4`, `2404:c2c0:85d8:901::8` | [OneDNS personal service](https://www.onedns.net/personal), [AdGuard OneDNS connection settings](https://adguard-dns.io/kb/general/dns-providers/#onedns) |
-| BII IPv6 Public DNS | — | `240c::6644`, `240c::6666` | [Public launch and access addresses](https://www.cww.net.cn/article?id=480956), [Prefix in RIPE RIS](https://stat.ripe.net/240c%3A%3A%2F48) |
-
-Google Public DNS and Cloudflare DNS returned the same A records for
-DNSPod's doh.pub, dot.pub and dns64.doh.pub, 360's doh.360.cn and dot.360.cn,
-and OneDNS's doh.onedns.net, dot.onedns.net, doh-pure.onedns.net and
-dot-pure.onedns.net during the review.
-
-## Destination scope review (2026-12-21)
-
-The 2026-12-20 network expansions also covered unrelated destinations.
-The supplement now retains the six published 114DNS hosts instead of the
-entire /21 and only 114.230.172.38 for the selected START destination.
-The latter remains an all-port rule even though the observed stream used
-TCP port 20006.
-
-The broad AS132203 and AS45090 entries were removed. The historical DNSPod
-inventory above describes the original review. The current rules exempt
-1.12.12.12 and 120.53.53.53 to avoid blocking configured DoH resolvers.
-Other previously listed resolver addresses retain individual host rules.
-
-## Source attribution and snapshots
-
-SukkaW/Surge, Reject Non-IP:
-
-- Source: https://ruleset.skk.moe/List/non_ip/reject.conf
-- SHA-256: a20731d45036217728e6324ac46acc34cf1b0ab077b63424c24fc500aa7a7d12
-- Bytes: 13667
-
-blackmatrix7/ios_rule_script, BlockHttpDNS:
-
-- Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BlockHttpDNS/BlockHttpDNS.list
-- SHA-256: 52753614063eff40364dcbdbbcea14f974409e197c0fe71fa716baa6fb518051
-- Bytes: 2403
-
-Sukka's source data retains its upstream AGPL-3.0 terms and attribution:
-https://github.com/SukkaW/Surge and https://www.gnu.org/licenses/agpl-3.0.html.
-blackmatrix7's source attribution and download URL are retained above. The
-repository's original code licence remains recorded in the root LICENSE file.
-
-The automated base IP import remains AdGuard Registry filter 1. These reviewed
-manual supplements are maintained separately and are preserved by every build.
+| Source | IP rows or projected CIDRs | Public prefixes | SHA-256 |
+| --- | ---: | ---: | --- |
+| https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt | 0 | 0 | `bc11c9c25e3ed762fcf6858494c001c7c14ed48ee1f1d7b1a35e8060c4772032` |
+| https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt | 99 | 89 | `b6812152e45687d3a71daa5f6299da632fb11026539885d02288dac55d272c39` |
+| https://adguardteam.github.io/HostlistsRegistry/assets/filter_59.txt | 0 | 0 | `81c59816bcf8a3e52e2125f1d4ba174c75ecbc364b9ad4bcc168f46adb255cc6` |
+| https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt | 0 | 0 | `ddc1bf81b621cb9ba1431dcbd0ad77cbf7406db2ec7a74c2086f11f270219887` |
+| https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/reject.conf | 52 | 51 | `fc19efe886cfd7219f1a5ca9cff7a7843b4562be256d34cad97f760028a60f8f` |
+| https://ruleset.skk.moe/List/non_ip/reject.conf | 51 | 51 | `e35d7d685c4bdf41d92fbe798fa5c61b4658b69438dc69f689c716b94951c1b5` |
+| https://raw.githubusercontent.com/tickmao/Rules/master/Surge/Rules/Reject.list | 187 | 186 | `d9480a8122fdaa66490563e534cd09b78c500771615cf61c4d4d98a67904293e` |
+| https://ruleset.skk.moe/List/ip/reject.conf | 765 | 762 | `313124d1ead6dafadad17238c406416bdd83745518c11d65c73dafd880099a5a` |
+| https://raw.githubusercontent.com/tickmao/Rules/master/Surge/Rules/Ads_SukkaW.list | 489 | 486 | `e1809d65c9adac7c7278156b44a39f4a9e42439056127f620a3cf5e31555311f` |
+| https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Ads_DiDiChuXing.list | 7 | 7 | `68693317870c4e6ab99586ae81c03f22b0548277426f0a2d913fc065225afc5a` |
+| https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Ads_Dlerio.list | 57 | 55 | `41d00d8ad88bcd04205be4f86df78a6c07947a1e80db2fd42b092aa60e60f4f0` |
+| https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Ads_SukkaW.list | 51 | 51 | `0cc03e0948941fa2c8213bf3d9e25af3ce0f04d44f9221b0eaecc03b014b32dd` |
+| https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Reject.list | 22 | 21 | `c26a144df0a6b8f378522018697233fe7366720441d2ed39d63503cb41da12a2` |
+| https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Custom/Ads_DiDiChuXing.list | 7 | 7 | `0d8821ef817027277bb006105fa62ec201febfaa0636caa430f5c2987659b91d` |
+| https://raw.githubusercontent.com/HotKids/Rules/master/Surge/RULE-SET/Block.list | 8 | 8 | `98964e93a5fb693a2991867efa55c57c7d07a26c0bf32f64d4cd62aa9537c14b` |
+| https://raw.githubusercontent.com/Vaerios/Nyora/Surge/Rules/non_ip/reject.list | 51 | 51 | `c911d9e59eadc2bf81c27c98cd9cda3f06b0838f005bef12ec71bfdf53d07d89` |
+| https://raw.githubusercontent.com/Vaerios/Nyora/Surge/Rules/ip/reject.list | 765 | 762 | `8b086333be4d7e6760e2ce100b839e3126dda94b8502e661cdab5f6e2c92c8bf` |
+| https://raw.githubusercontent.com/deezertidal/Surge_Module/master/rule/ADLite.list | 128 | 108 | `f16a857b7736df5c0b12163392f92c199ce00ec645e44ea14ddafc26090d7622` |
+| https://raw.githubusercontent.com/deezertidal/Surge_Module/master/rule/AntiAD.list | 1163 | 1044 | `1e5f1bde3b30450c39d63e881d09e10fb49d2c814931ef4bc3591d90b93f89cb` |
+| https://raw.githubusercontent.com/Masamisuki/Tool/main/Rules/Ads_DiDiChuXing.list | 7 | 7 | `68693317870c4e6ab99586ae81c03f22b0548277426f0a2d913fc065225afc5a` |
+| https://raw.githubusercontent.com/Masamisuki/Tool/main/Rules/Ads_Dlerio.list | 57 | 55 | `41d00d8ad88bcd04205be4f86df78a6c07947a1e80db2fd42b092aa60e60f4f0` |
+| https://raw.githubusercontent.com/Masamisuki/Tool/main/Rules/Ads_SukkaW.list | 51 | 51 | `0cc03e0948941fa2c8213bf3d9e25af3ce0f04d44f9221b0eaecc03b014b32dd` |
+| https://raw.githubusercontent.com/Masamisuki/Tool/main/Rules/Reject.list | 22 | 21 | `c26a144df0a6b8f378522018697233fe7366720441d2ed39d63503cb41da12a2` |
