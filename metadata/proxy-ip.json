@@ -8,12 +8,12 @@
     "google": {
       "url": "https://www.gstatic.com/ipranges/goog.json",
       "bytes": 6315,
-      "sha256": "588d1c814297876a0d7a00a323bddf6d4199925b8f05b36dc5c7049a8197c7f1"
+      "sha256": "1e2f2e3a3d50a7d89145db1bca0ff332ed282f410a5e5c4edb85b44e135e50af"
     },
     "google-cloud": {
       "url": "https://www.gstatic.com/ipranges/cloud.json",
       "bytes": 119575,
-      "sha256": "43f4f5a89f0a700e733e668d0032399d557ad3346aa75e672d7a5b1aedf6268b"
+      "sha256": "432aaae3615d7cdff97a16352b0b1181f43e036e72057156c08662977febd713"
     },
     "microsoft365": {
       "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=1a018bf0-72b1-4ffd-8ce8-152303bc5927",
