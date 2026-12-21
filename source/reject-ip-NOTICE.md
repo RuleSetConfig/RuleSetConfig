@@ -51,23 +51,18 @@ DNSPod's doh.pub, dot.pub and dns64.doh.pub, 360's doh.360.cn and dot.360.cn,
 and OneDNS's doh.onedns.net, dot.onedns.net, doh-pure.onedns.net and
 dot-pure.onedns.net during the review.
 
-## Maintainer-selected IPv4 range
+## Destination scope review (2026-12-21)
 
-On 2026-12-20 the maintainer expanded the six 114DNS host rules above to
-`114.114.112.0/21`. The rule covers all destination ports from `114.114.112.0`
-through `114.114.119.255`, including 2,042 additional addresses. The 114DNS
-reference above documents only the six published resolver addresses.
+The 2026-12-20 network expansions also covered unrelated destinations.
+The supplement now retains the six published 114DNS hosts instead of the
+entire /21 and only 114.230.172.38 for the selected START destination.
+The latter remains an all-port rule even though the observed stream used
+TCP port 20006.
 
-## Maintainer-selected network ranges
-
-On 2026-12-20 the maintainer selected `114.230.172.0/22` for rejection across all ports.
-STGame connected to `114.230.172.38` on TCP port 20006. Only this host was
-observed in the session.
-
-The maintainer also supplied 25 IPv4 and IPv6 prefixes labelled AS132203
-and AS45090. The supplement preserves their exact union, including DNSPod
-addresses. These broader rules apply to all services within the ranges.
-They do not track future ASN announcements.
+The broad AS132203 and AS45090 entries were removed. The historical DNSPod
+inventory above describes the original review. The current rules exempt
+1.12.12.12 and 120.53.53.53 to avoid blocking configured DoH resolvers.
+Other previously listed resolver addresses retain individual host rules.
 
 ## Source attribution and snapshots
 

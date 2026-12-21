@@ -107,13 +107,13 @@
     },
     "reject_ip_extra": {
       "url": "repository:source/reject-ip-extra.list",
-      "bytes": 3544,
-      "sha256": "8fb1c159cf1ea9283ebb6442bc26f83d6ce0b7030bbd3bea4e4f05e8549e64ab"
+      "bytes": 3574,
+      "sha256": "289b8eff85cbf6d4f31378f6530c42f763472f8bd5a0c6a62a5a2f113f954800"
     },
     "reject_ip_notice": {
       "url": "repository:source/reject-ip-NOTICE.md",
-      "bytes": 5780,
-      "sha256": "1672dafa9dc8ee4c2b7ec4525e0dad6499e1cda02a1fec7597ad32da7a8b223a"
+      "bytes": 5594,
+      "sha256": "625aef534e2bfabd87e937200ce2e3294eee671d50ceab279cd28a26a96bcdf2"
     },
     "reject_rule_set_policy": {
       "url": "repository:source/reject-rule-set.list",
@@ -156,12 +156,12 @@
       "sha256": "36fab23d6c042affa3e44aab27c308afc12f178f162104157983abb20845f0f4"
     },
     "REJECT-IP-SET.list": {
-      "bytes": 4907,
-      "sha256": "f3c9debd5377de4f3883531010820d9e9f463177cdb7958e21739a5ce8152e25"
+      "bytes": 4937,
+      "sha256": "076a690524f73fab8e22c7d7280c0092da1549a55fa007c034c735871151c0bc"
     },
     "REJECT-IP-SET.srs": {
-      "bytes": 903,
-      "sha256": "151f94a4d000a11c8da271619dc517d70bbfeca7ce771ff3400f639413c1e175"
+      "bytes": 877,
+      "sha256": "4ae9386f0aa40438d251f8c1f3d2efd2e27bb8738d96ade2d3c9803511b58495"
     },
     "REJECT-RULE-SET.list": {
       "bytes": 1048576,
@@ -178,11 +178,11 @@
     "result": {
       "suffix": 1,
       "exact": 0,
-      "patterns": 959,
-      "total": 30397,
+      "patterns": 958,
+      "total": 30396,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
-        "REJECT-IP-SET": 190,
+        "REJECT-IP-SET": 189,
         "REJECT-RULE-SET": 30206
       },
       "scope_compaction": null,
@@ -409,13 +409,13 @@
         "input_pattern_types": {
           "domain_keyword": 39,
           "domain_wildcard": 800,
-          "ip_cidr": 190,
+          "ip_cidr": 189,
           "logical_and": 2
         },
         "output_pattern_types": {
           "domain_keyword": 39,
           "domain_wildcard": 728,
-          "ip_cidr": 190,
+          "ip_cidr": 189,
           "logical_and": 2
         },
         "coverage_removed_by_missing_logs": 0,
@@ -434,7 +434,7 @@
       "pattern_types": {
         "domain_keyword": 39,
         "domain_wildcard": 728,
-        "ip_cidr": 190,
+        "ip_cidr": 189,
         "logical_and": 2
       },
       "surge_only": [],
@@ -736,7 +736,7 @@
         "domain": 38
       },
       "reject-ip-extra.list": {
-        "ip_cidr": 101
+        "ip_cidr": 100
       }
     }
   }
