@@ -22,7 +22,7 @@ from filter_exclusions import (DEFAULT_DOMAIN_EXCLUSIONS, read_domain_exclusions
 from bisect import bisect_left
 from filter_patterns import (split_options, mask_rules, regex_globs, wildcard_regex,
                              ipv4_regex_networks, covering_suffix, wildcard_covering_suffix,
-                             read_pattern_rules, pattern_line, pattern_source_lines, parse_keyword_and, SURGE_ONLY_KINDS)
+                             read_pattern_rules, pattern_line, pattern_source_lines, parse_keyword_and, ASN_RULES, SURGE_ONLY_KINDS)
 from collections import Counter
 import hashlib
 import ipaddress
@@ -227,6 +227,8 @@ def prune_patterns(suffix, patterns):
 
 
 def rule_header(upstream, entries):
+    if upstream and any(kind == "asn_and" for kind, _ in entries):
+        return "# AdGuard + AdAway | source/reject-upstream-NOTICE.md\n"
     text = "# Surge RULE-SET; use RULE-SET,URL,REJECT (not DOMAIN-SET).\n"
     if upstream:
         text += ("# Converted from the AdGuard DNS filter and AdAway Default Blocklist.\n"
@@ -541,7 +543,7 @@ def build(args):
         patterns = collapse_ip_rules({(k, v) for k, v in patterns if k not in {"domain", "domain_suffix"}}
                                      | imported_patterns)
         ordered_and = {parse_keyword_and(line): line for line in pattern_source_lines(rule_set_source)
-                       if line.startswith("AND,")}
+                       if line.startswith("AND,") and line not in ASN_RULES}
         rule_set_policy.update(mode="maintained-and-upstream",
                                upstream_rule_imports=sorted(Path(path).name for path in upstream))
 

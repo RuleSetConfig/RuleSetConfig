@@ -62,8 +62,8 @@
     },
     "filter_patterns": {
       "url": "repository:scripts/filter_patterns.py",
-      "bytes": 14585,
-      "sha256": "ca274872ee3f53f9e3a81d0144eb3ee70bfc00193910f77ac2577e5eff4b056a"
+      "bytes": 14923,
+      "sha256": "067d1d1e11e82427680a09d75f47677849fdd4818397ab891d61315557fbd965"
     },
     "filter_scope": {
       "url": "repository:scripts/filter_scope.py",
@@ -82,8 +82,8 @@
     },
     "merge_filter": {
       "url": "repository:scripts/merge-filter.py",
-      "bytes": 36981,
-      "sha256": "e89be94e3da69aeea1f511e5c8dfd33677bc74f59ff7bbf5ae4d78081e435a6d"
+      "bytes": 37158,
+      "sha256": "bc0c4701902331997e7284ccfe57a0ff8282689fd6e95fe0f0766fbdfe707a88"
     },
     "reject_app_scope": {
       "url": "repository:source/reject-app-scope.json",
@@ -117,8 +117,8 @@
     },
     "reject_rule_set_policy": {
       "url": "repository:source/reject-rule-set.list",
-      "bytes": 8110,
-      "sha256": "8079dfa6d8c54f55631cb6a3f8ba179f5204f768e5f7c05b600051cf80fd8e15"
+      "bytes": 8275,
+      "sha256": "a05408ce81dfb1650c5ebf4e0eedd893550dd506f288b7d1067f6c156ae8b479"
     },
     "reject_upstream_notice": {
       "url": "repository:source/reject-upstream-NOTICE.md",
@@ -164,12 +164,12 @@
       "sha256": "710ee889697275f4c5ced7a34ef4bb3d98ed4226fdcca00b04f3c5f7157f5a45"
     },
     "REJECT-RULE-SET.list": {
-      "bytes": 1048576,
-      "sha256": "9a5b489a34a93a31be96647661baac08f67f7798a3494328ebab9ed1ccedc970"
+      "bytes": 1048551,
+      "sha256": "cc3806b04eb291685911227c824178ca1239b533088281a21681cb6c7255b524"
     },
     "REJECT-RULE-SET.srs": {
-      "bytes": 286440,
-      "sha256": "91e0f2e7b8b5a512ebc28e5152a578bbd3f5e27042cbdd30efc7f14e55fcc293"
+      "bytes": 286491,
+      "sha256": "d72f74cc7a81e7efd059f1c21d3f97e767cd1c343018943cdcb13c00fdd3aecc"
     }
   },
   "filter": {
@@ -177,13 +177,13 @@
     "exception_policy": "protect-exceptions-in-published-feeds",
     "result": {
       "suffix": 1,
-      "exact": 0,
-      "patterns": 2032,
-      "total": 31470,
+      "exact": 1,
+      "patterns": 2034,
+      "total": 31473,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
         "REJECT-IP-SET": 1263,
-        "REJECT-RULE-SET": 30206
+        "REJECT-RULE-SET": 30209
       },
       "scope_compaction": null,
       "application_scope": {
@@ -365,7 +365,7 @@
       "rule_set_policy": {
         "mode": "maintained-and-upstream",
         "source": "reject-rule-set.list",
-        "policy_sha256": "8079dfa6d8c54f55631cb6a3f8ba179f5204f768e5f7c05b600051cf80fd8e15",
+        "policy_sha256": "a05408ce81dfb1650c5ebf4e0eedd893550dd506f288b7d1067f6c156ae8b479",
         "upstream_rule_imports": [
           "filter_1.txt",
           "filter_2.txt"
@@ -375,7 +375,7 @@
           "protected_suffixes": 1955,
           "omitted_suffixes": 179832
         },
-        "inventory_sha256": "c7aeb28aac25a5ce873b655adcf5f52f869198e83a831279ae09e921cb84fc61"
+        "inventory_sha256": "90a8c928de3dc740fd15f4ce8e14fe1f7856e011ae5f2c9e14656cfee28080be"
       },
       "rule_selection": null,
       "upstream_rule_projection": {
@@ -432,12 +432,16 @@
         "removed_exact": []
       },
       "pattern_types": {
+        "asn_and": 2,
         "domain_keyword": 39,
         "domain_wildcard": 728,
         "ip_cidr": 1263,
         "logical_and": 2
       },
-      "surge_only": [],
+      "surge_only": [
+        "AND,((IP-ASN,45090,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))",
+        "AND,((IP-ASN,63646,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))"
+      ],
       "source_roles": {
         "filter_1.txt": "rule-set-and-ips",
         "filter_2.txt": "rule-set-and-ips",
@@ -449,7 +453,10 @@
       },
       "overlapping_exception_domains": 1
     },
-    "surge_only": [],
+    "surge_only": [
+      "AND,((IP-ASN,45090,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))",
+      "AND,((IP-ASN,63646,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))"
+    ],
     "source_inclusions": {
       "filter_1.txt": {
         "suffix": 786,

@@ -18,7 +18,11 @@ except ImportError:  # Python 3.9
 KINDS = {"domain": "DOMAIN", "domain_suffix": "DOMAIN-SUFFIX",
          "domain_keyword": "DOMAIN-KEYWORD", "domain_wildcard": "DOMAIN-WILDCARD", "ip_cidr": "IP-CIDR",
          "logical_and": "AND", "protocol": "PROTOCOL", "user_agent": "USER-AGENT"}
-SURGE_ONLY_KINDS = frozenset({"protocol", "user_agent"})
+ASN_RULES = frozenset(
+    f"AND,((IP-ASN,{asn},no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))"
+    for asn in (45090, 63646)
+)
+SURGE_ONLY_KINDS = frozenset({"protocol", "user_agent", "asn_and"})
 LIMIT = 512
 
 
@@ -35,6 +39,8 @@ def parse_keyword_and(line):
 
 
 def pattern_line(kind, value):
+    if kind == "asn_and" and value in ASN_RULES:
+        return value
     if kind == "logical_and":
         return "AND,(" + ",".join("(DOMAIN-KEYWORD," + key + ")" for key in value) + ")"
     if kind == "user_agent":
@@ -68,6 +74,9 @@ def read_pattern_rules(path, *, skip_domains=False):
             if skip_domains and len(parts) == 2 and parts[0] in {"DOMAIN", "DOMAIN-SUFFIX"}:
                 if not re.fullmatch(r"[a-z0-9_](?:[a-z0-9_.-]*[a-z0-9_])?", parts[1]):
                     raise ValueError("invalid generated hostname")
+                continue
+            if line in ASN_RULES:
+                rules.add(("asn_and", line))
                 continue
             if line.upper().startswith("AND,"):
                 rules.add(("logical_and", parse_keyword_and(line)))
@@ -112,7 +121,7 @@ def pattern_source_lines(path):
     conjunctions = {}
     for raw in Path(path).read_text(encoding="utf-8").splitlines():
         line = raw.strip()
-        if line.upper().startswith("AND,"):
+        if line not in ASN_RULES and line.upper().startswith("AND,"):
             key = parse_keyword_and(line)
             terms = tuple(dict.fromkeys(re.findall(r"DOMAIN-KEYWORD,([a-z0-9_.\-]+)",
                                                   line.lower(), re.IGNORECASE)))

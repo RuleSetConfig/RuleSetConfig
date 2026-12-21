@@ -15,7 +15,7 @@ import tempfile
 from iana_direct import verify_direct_snapshot
 from iana_proxy import verify_proxy_snapshot
 from filter_patterns import (wildcard_regex, covering_domain_entry, covering_suffix,
-                             wildcard_covering_suffix, read_pattern_rules, parse_keyword_and, SURGE_ONLY_KINDS)
+                             wildcard_covering_suffix, read_pattern_rules, parse_keyword_and, ASN_RULES, SURGE_ONLY_KINDS)
 from filter_ips import collapse_ip_rules, read_ip_rules
 from filter_domains import read_domain_rules
 from filter_optimizer import PatternCoverage, optimize_filter, read_optional_patterns
@@ -233,14 +233,18 @@ def parse_cidr(value):
 def parse_list(path):
     """Surge rule lines -> {"kind": {values}}."""
     out = {"domain_suffix": set(), "domain": set(), "domain_keyword": set(), "domain_regex": set(),
-           "ip_cidr": set(), "logical_and": [], "protocol": set(), "user_agent": set(), "process_name": set()}
+           "ip_cidr": set(), "logical_and": [], "protocol": set(), "user_agent": set(), "asn_and": set(), "process_name": set()}
     with open(path, encoding="utf-8", errors="ignore") as f:
         for number, line in enumerate(expand_text(f.read()).splitlines(), 1):
             s = line.strip()
             if not s or s.startswith(("#", "//")):
                 continue
             upper = s.upper()
-            if upper.startswith("AND,("):
+            if s in ASN_RULES:
+                if Path(path).name != "REJECT-RULE-SET.list":
+                    fail(f"{path}:{number}: unexpected ASN rule")
+                out["asn_and"].add(s)
+            elif upper.startswith("AND,("):
                 try:
                     keys = parse_keyword_and(s)
                 except ValueError as error:
@@ -539,7 +543,7 @@ def verify(list_path, decompiled_path):
               f"got {doc.get('version')!r}", file=sys.stderr)
         return 1
     compiled = {"domain_suffix": set(), "domain": set(), "domain_keyword": set(), "domain_regex": set(),
-                "ip_cidr": set(), "logical_and": [], "protocol": set(), "user_agent": set(), "process_name": set()}
+                "ip_cidr": set(), "logical_and": [], "protocol": set(), "user_agent": set(), "asn_and": set(), "process_name": set()}
     walk_decompiled(doc, compiled)
 
     problems = []
@@ -742,7 +746,7 @@ def verify_manifests(root):
                         or summary.get("selection_sha256") != selection_digest(additions)):
                     fail("bounded reject rule selection does not match its policy or manifest")
                 print(f"reviewed reject rule selection verified: {count} entries")
-            expected = sorted(["PROTOCOL," + value.upper() for value in listed["protocol"]] +
+            expected = sorted(list(listed["asn_and"]) + ["PROTOCOL," + value.upper() for value in listed["protocol"]] +
                               ["USER-AGENT," + value for value in listed["user_agent"]])
             audit = document.get("filter", {})
             if audit.get("surge_only", []) != expected or audit.get("result", {}).get("surge_only", []) != expected:

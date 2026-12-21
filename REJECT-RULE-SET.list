@@ -1,8 +1,8 @@
-# Surge RULE-SET; use RULE-SET,URL,REJECT (not DOMAIN-SET).
-# Converted from the AdGuard DNS filter and AdAway Default Blocklist.
-# Attribution: https://github.com/RuleSetConfig/RuleSetConfig/blob/main/source/reject-upstream-NOTICE.md
+# AdGuard + AdAway | source/reject-upstream-NOTICE.md
 AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,zijieapi))
 AND,((DOMAIN-KEYWORD,misc),(DOMAIN-KEYWORD,fqnovel))
+AND,((IP-ASN,45090,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))
+AND,((IP-ASN,63646,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))
 DOMAIN-KEYWORD,-misc-lf.amemv.com
 DOMAIN-KEYWORD,ad-sign.byteimg
 DOMAIN-KEYWORD,ad.qznovelvod
@@ -28190,6 +28190,7 @@ DOMAIN,guard.mob.com
 DOMAIN,guardianapps.co.uk
 DOMAIN,gurgle.zdbb.net
 DOMAIN,gusabid.adview.com
+DOMAIN,gwp.xiaojukeji.com
 DOMAIN,gxb.mmstat.com
 DOMAIN,ha.pushwoosh.com
 DOMAIN,haaretz.pushwoosh.com

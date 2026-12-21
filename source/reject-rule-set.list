@@ -4,6 +4,8 @@
 # Upstream blob 70dbac178b2c9464d8d44a73e2b885d372ec0332; complete domain scopes included.
 AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,zijieapi))
 AND,((DOMAIN-KEYWORD,misc),(DOMAIN-KEYWORD,fqnovel))
+AND,((IP-ASN,45090,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))
+AND,((IP-ASN,63646,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))
 DOMAIN-KEYWORD,-misc-lf.amemv.com
 DOMAIN-KEYWORD,ad-sign.byteimg
 DOMAIN-KEYWORD,ad.qznovelvod
@@ -239,6 +241,7 @@ DOMAIN-WILDCARD,activity-ag.awemeughun.com
 DOMAIN-WILDCARD,ad.12306.cn
 DOMAIN-WILDCARD,apikey.map.qq.com
 DOMAIN-WILDCARD,game.weixin.qq.com
+DOMAIN-WILDCARD,gwp.xiaojukeji.com
 DOMAIN-WILDCARD,lf-fe*.fqnovelstatic.com
 DOMAIN-WILDCARD,oth.bls.mdt.qq.com
 DOMAIN-WILDCARD,oth.str.mdt.qq.com
