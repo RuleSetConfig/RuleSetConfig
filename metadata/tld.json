@@ -7,8 +7,8 @@
   "sources": {
     "iana": {
       "url": "https://data.iana.org/TLD/v1/tlds.json",
-      "bytes": 2917027,
-      "sha256": "3a8de91f5525436d571127b78347cc64663abeb50c725ee0a9f77a3f0b375220",
+      "bytes": 2916573,
+      "sha256": "452f630c90d920958291f5cbe72f7e87a32a083af03589576efa261db08f7288",
       "domain_entries": 1603
     },
     "iana_direct_selector": {
