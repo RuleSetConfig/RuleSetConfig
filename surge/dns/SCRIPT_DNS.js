@@ -1,1 +1,3 @@
-$done({servers:network.dns})
+$done({
+  servers: $network.dns,
+});
