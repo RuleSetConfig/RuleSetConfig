@@ -7,8 +7,8 @@
   "sources": {
     "iana": {
       "url": "https://data.iana.org/TLD/v1/tlds.json",
-      "bytes": 2915518,
-      "sha256": "500ae76c8617364aac33123a245cc16160391c10ee66624d65a260c15266082e",
+      "bytes": 2915700,
+      "sha256": "72bdecfc59fce9d8d350b1397b8e63760f034ef15b332bf660dcea8d8e0756d7",
       "domain_entries": 1603
     },
     "iana_direct_selector": {
@@ -213,7 +213,7 @@
           "type": "country-code",
           "manager": ".au Domain Administration (auDA)",
           "country_iso": "AU",
-          "nameserver_count": 5
+          "nameserver_count": 7
         },
         {
           "tld": "audible",
