@@ -49,7 +49,7 @@ MANIFEST_CONTRACTS = {
         "sources": {"filter_1", "filter_2", "filter_5", "filter_27", "filter_34", "filter_53", "filter_59",
                     "filter_selection", "reject_rule_set_policy",
                     "filter_optimizer", "glob_optimizer", "scope_compactor", "reject_domain_exclusions",
-                    "reject_domain_extra", "reject_domain_set_policy", "reject_ip_extra", "reject_ip_notice",
+                    "reject_domain_extra", "reject_domain_set_policy", "reject_ip_extra", "reject_ip_exclusions", "reject_ip_notice",
                     "filter_patterns", "rule_sorting", "merge_filter", "filter_imports",
                     "reject_upstream_notice", "traffic_brand_priority",
                     "reject_app_scope", "filter_scope", "write_manifest"},
@@ -72,6 +72,7 @@ MANIFEST_CONTRACTS = {
             "reject_domain_extra": "source/reject-domain-extra.list",
             "reject_domain_set_policy": "source/reject-domain-set.list",
             "reject_ip_extra": "source/reject-ip-extra.list",
+            "reject_ip_exclusions": "source/reject-ip-exclusions.list",
             "reject_ip_notice": "source/reject-ip-NOTICE.md",
         },
     },
@@ -458,6 +459,14 @@ def verify_supplemental_ips(root):
     expected = read_ip_rules(source)
     actual = [ipaddress.ip_network(cidr) for _, cidr in
               collapse_ip_rules(read_ip_rules(root / "REJECT-IP-SET.list"))]
+    exclusion_path = root / "source/reject-ip-exclusions.list"
+    if exclusion_path.is_file():
+        exclusions = read_networks(exclusion_path)
+        if any(net.version == excluded.version and net.overlaps(excluded)
+               for net in actual for excluded in exclusions):
+            fail("reviewed destination IP exclusion is blocked")
+        expected = {("ip_cidr", str(net)) for net in subtract(
+            [ipaddress.ip_network(cidr) for _, cidr in expected], exclusions)}
     for _, cidr in sorted(expected):
         network = ipaddress.ip_network(cidr)
         if not any(network.version == covered.version and network.subnet_of(covered)

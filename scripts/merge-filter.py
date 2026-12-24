@@ -34,6 +34,7 @@ from ruleset_format import RULE_SET_VERSION
 from filter_optimizer import optimize_filter
 from scope_compaction import compact_file, expand_text, inventory_digest, records as scope_records
 from filter_imports import select_upstream_rules
+from ip_rulesets import subtract
 from filter_scope import AppScope
 from filter_selection import RuleSelection
 
@@ -63,6 +64,7 @@ SOURCE_FLOORS = {
 }
 
 PARTITIONS = ("REJECT-DOMAIN-SET", "REJECT-IP-SET", "REJECT-RULE-SET")
+DEFAULT_IP_EXCLUSIONS = Path(__file__).resolve().parents[1] / "source/reject-ip-exclusions.list"
 RULE_SET_ROLE = "rule-set-and-ips"
 
 
@@ -547,6 +549,16 @@ def build(args):
         rule_set_policy.update(mode="maintained-and-upstream",
                                upstream_rule_imports=sorted(Path(path).name for path in upstream))
 
+    # Subtract reviewed destination exclusions after all source imports,
+    # including covering CIDRs that could otherwise reintroduce an exception.
+    ip_exclusion_path = Path(getattr(args, "ip_exclusions", DEFAULT_IP_EXCLUSIONS))
+    excluded_ips = read_ip_rules(ip_exclusion_path)
+    networks = [ipaddress.ip_network(value) for kind, value in patterns if kind == "ip_cidr"]
+    retained = subtract(networks, [ipaddress.ip_network(value) for _, value in excluded_ips])
+    patterns = {(kind, value) for kind, value in patterns if kind != "ip_cidr"} | {
+        ("ip_cidr", str(net)) for net in retained}
+    sources[ip_exclusion_path.name] = {"counts": {"manual-ip-exclusions": len(excluded_ips)}}
+
     patterns_before = len(patterns)
     patterns = prune_patterns(suffix, patterns)
     parent_pruned_patterns = patterns_before - len(patterns)
@@ -700,6 +712,8 @@ def main():
                            help="supplementary Surge DOMAIN-SET source, may be repeated")
     build_cmd.add_argument("--pattern-rules", action="append", default=[],
                            help="supplementary patterns and reviewed Surge-only STUN/User-Agent source; may be repeated")
+    build_cmd.add_argument("--ip-exclusions", default=str(DEFAULT_IP_EXCLUSIONS),
+                           help="reviewed destination IP exclusions; defaults to repository source")
     build_cmd.add_argument("--domain-exclusions", default=str(DEFAULT_DOMAIN_EXCLUSIONS),
                            help="reviewed hostname exclusions; defaults to repository source")
     build_cmd.add_argument("--domain-set-source",

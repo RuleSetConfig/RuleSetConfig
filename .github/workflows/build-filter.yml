@@ -74,6 +74,7 @@ jobs:
             --domain-only-adblock "$FILTER_BUILD_DIR/upstream/filter_53.txt" \
             --domain-only-adblock "$FILTER_BUILD_DIR/upstream/filter_59.txt" \
             --ip-rules source/reject-ip-extra.list \
+            --ip-exclusions source/reject-ip-exclusions.list \
             --domain-rules source/reject-domain-extra.list \
             --domain-set-source source/reject-domain-set.list \
             --rule-set-source source/reject-rule-set.list \
@@ -155,6 +156,7 @@ jobs:
             sources+=(--source "filter_${id}|$FILTER_BUILD_DIR/upstream/filter_${id}.txt|https://adguardteam.github.io/HostlistsRegistry/assets/filter_${id}.txt")
           done
           sources+=(--source "reject_ip_extra|source/reject-ip-extra.list|repository:source/reject-ip-extra.list")
+          sources+=(--source "reject_ip_exclusions|source/reject-ip-exclusions.list|repository:source/reject-ip-exclusions.list")
           sources+=(--source "reject_ip_notice|source/reject-ip-NOTICE.md|repository:source/reject-ip-NOTICE.md")
           sources+=(--source "reject_upstream_notice|source/reject-upstream-NOTICE.md|repository:source/reject-upstream-NOTICE.md")
           sources+=(--source "reject_domain_extra|source/reject-domain-extra.list|repository:source/reject-domain-extra.list")

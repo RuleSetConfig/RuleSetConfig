@@ -73,6 +73,35 @@ class ExtraIpTests(unittest.TestCase):
             audit = json.loads((new / "filter-audit.json").read_text())
             self.assertEqual(audit["sources"]["extra.list"]["counts"]["ip_cidr"], 4)
 
+    def test_reviewed_ip_exclusion_removes_whole_range_even_from_covering_prefix(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            upstream = root / "ads.txt"
+            upstream.write_text("||ads.example^\ntracker.example\n||192.0.2.0^\n")
+            extra = root / "extra.list"
+            extra.write_text("IP-CIDR,114.230.168.0/21\nIP-CIDR,114.230.172.38/32\n"
+                             "IP-CIDR,114.230.176.0/24\nIP-CIDR6,2001:db8::1/128\n")
+            excluded = root / "excluded.list"
+            excluded.write_text("IP-CIDR,114.230.172.0/22\n")
+            with patch.object(MERGE, "MIN_ADBLOCK", 1), patch.object(MERGE, "MIN_SUFFIX", 1), patch.object(MERGE, "MIN_EXACT", 1):
+                MERGE.build(argparse.Namespace(adblock=[str(upstream)], ip_rules=[str(extra)],
+                                               ip_exclusions=excluded, output_dir=root))
+            output = root / "REJECT-IP-SET.list"
+            rules = read_ip_rules(output)
+            self.assertEqual(rules, {("ip_cidr", "192.0.2.0/32"),
+                                     ("ip_cidr", "114.230.168.0/22"),
+                                     ("ip_cidr", "114.230.176.0/24"),
+                                     ("ip_cidr", "2001:db8::1/128")})
+            self.assertEqual(VERIFY.verify(output, root / "REJECT-IP-SET.json"), 0)
+            (root / "source").mkdir()
+            (root / "source/reject-ip-extra.list").write_text(extra.read_text())
+            (root / "source/reject-ip-exclusions.list").write_text(excluded.read_text())
+            self.assertEqual(VERIFY.verify_supplemental_ips(root), 0)
+            with output.open("a") as stream:
+                stream.write("IP-CIDR,114.230.172.38/32\n")
+            with self.assertRaises(SystemExit):
+                VERIFY.verify_supplemental_ips(root)
+
     def test_verifier_rejects_lost_coverage_and_accepts_covering_parent(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

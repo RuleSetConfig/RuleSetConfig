@@ -1,0 +1,2 @@
+# Maintainer-reviewed destination IP exclusions; applied to both formats.
+IP-CIDR,114.230.172.0/22

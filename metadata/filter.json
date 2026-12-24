@@ -82,8 +82,8 @@
     },
     "merge_filter": {
       "url": "repository:scripts/merge-filter.py",
-      "bytes": 37158,
-      "sha256": "bc0c4701902331997e7284ccfe57a0ff8282689fd6e95fe0f0766fbdfe707a88"
+      "bytes": 38176,
+      "sha256": "4888115472f17c99745c2c47a5585bd1bee4ec6227c164b00b6e49f76aac9693"
     },
     "reject_app_scope": {
       "url": "repository:source/reject-app-scope.json",
@@ -105,15 +105,20 @@
       "bytes": 6,
       "sha256": "f028801b42e22ab1b666abfa5a47f7f5cb4e373af65d32e37efc9b3f2c3910f8"
     },
+    "reject_ip_exclusions": {
+      "url": "repository:source/reject-ip-exclusions.list",
+      "bytes": 99,
+      "sha256": "07b079d6b8e6bf0e4c4a6f51580d90ad28a084c5288484927b7431d91ca8ddc5"
+    },
     "reject_ip_extra": {
       "url": "repository:source/reject-ip-extra.list",
-      "bytes": 32186,
-      "sha256": "f12a72bd9daf2f4bd35ea41793fcae886a82093255dc0edb64c4d3e3decf3682"
+      "bytes": 32161,
+      "sha256": "f4d733db906aaa8c0e13013b8a69feed8652d1752be4c2e60f4a0f592426449a"
     },
     "reject_ip_notice": {
       "url": "repository:source/reject-ip-NOTICE.md",
-      "bytes": 14260,
-      "sha256": "424854e15e0df817d5d6a6b9adca3b98097c4e755d9031f03095c42196af520a"
+      "bytes": 14466,
+      "sha256": "621dc738eb1483b4eba3f74b7d3d4f5dfddfff2c1b8caef1278a36e3ecc4c259"
     },
     "reject_rule_set_policy": {
       "url": "repository:source/reject-rule-set.list",
@@ -156,12 +161,12 @@
       "sha256": "36fab23d6c042affa3e44aab27c308afc12f178f162104157983abb20845f0f4"
     },
     "REJECT-IP-SET.list": {
-      "bytes": 32206,
-      "sha256": "905d2ec76a57017651c6fe30876c70ed4689468cdef72c0f297d4e7dea504ffb"
+      "bytes": 32181,
+      "sha256": "f641988c84c4696036e77da6e3c6bb8c34e8dea4974dc216c5c1adf1506d3020"
     },
     "REJECT-IP-SET.srs": {
-      "bytes": 4667,
-      "sha256": "710ee889697275f4c5ced7a34ef4bb3d98ed4226fdcca00b04f3c5f7157f5a45"
+      "bytes": 4657,
+      "sha256": "035765583a4bdfc4158b0e8d4af68e2f01fe4ed01878d0b817fefc945782f654"
     },
     "REJECT-RULE-SET.list": {
       "bytes": 1048563,
@@ -178,11 +183,11 @@
     "result": {
       "suffix": 1,
       "exact": 0,
-      "patterns": 2034,
-      "total": 31453,
+      "patterns": 2033,
+      "total": 31452,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
-        "REJECT-IP-SET": 1263,
+        "REJECT-IP-SET": 1262,
         "REJECT-RULE-SET": 30189
       },
       "scope_compaction": null,
@@ -437,7 +442,7 @@
         "asn_and": 2,
         "domain_keyword": 39,
         "domain_wildcard": 728,
-        "ip_cidr": 1263,
+        "ip_cidr": 1262,
         "logical_and": 2
       },
       "surge_only": [
@@ -744,8 +749,11 @@
         "domain_suffix": 34,
         "domain": 38
       },
+      "reject-ip-exclusions.list": {
+        "manual-ip-exclusions": 1
+      },
       "reject-ip-extra.list": {
-        "ip_cidr": 1258
+        "ip_cidr": 1257
       }
     }
   }

@@ -3,7 +3,10 @@
 This one-time replacement starts from the listed inputs and the two
 maintainer-selected networks `114.114.112.0/21` and `114.230.172.0/22`.
 The latter includes the observed START streaming destination 114.230.172.38.
-Both apply across all ports. No previous IP entry was carried forward solely
+Both originally applied across all ports. On 2026-12-25 the maintainer removed
+114.230.172.0/22 from the shared rejection coverage; the permanent exclusion
+is maintained in reject-ip-exclusions.list, including future upstream imports.
+No previous IP entry was carried forward solely
 because of its presence in the earlier subscription.
 
 The existing filter build supplies the 89 collapsed base prefixes from
