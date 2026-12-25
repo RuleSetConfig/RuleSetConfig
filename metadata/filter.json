@@ -122,8 +122,8 @@
     },
     "reject_rule_set_policy": {
       "url": "repository:source/reject-rule-set.list",
-      "bytes": 8516,
-      "sha256": "b50a1ca892afc1540d1f9cf2169f95942ec8d76e0ebf664f7ef2a6d8fe620997"
+      "bytes": 9087,
+      "sha256": "e0209359f6b8650b1878764e568d6c839aaaf7fb93ff05594e037d7c6bf430fe"
     },
     "reject_upstream_notice": {
       "url": "repository:source/reject-upstream-NOTICE.md",
@@ -169,12 +169,12 @@
       "sha256": "035765583a4bdfc4158b0e8d4af68e2f01fe4ed01878d0b817fefc945782f654"
     },
     "REJECT-RULE-SET.list": {
-      "bytes": 1045257,
-      "sha256": "a26a011179d7bbeee5200deb0338a5899edcd483d2c426ac5842464a67064fe4"
+      "bytes": 1045684,
+      "sha256": "3f3ecc56edac487edee1c910c86a304a354f3c4e923faa13e6fdbfa21ecc609e"
     },
     "REJECT-RULE-SET.srs": {
-      "bytes": 286616,
-      "sha256": "a0f24850e4dd6b67c5fa8ff36f80dc594730d4b724b6cf1b33124c2b3d65c91b"
+      "bytes": 286723,
+      "sha256": "5ebff703023921e72fdb82809a00d8517f2a8ae594daa426301820f0ba21afdd"
     }
   },
   "filter": {
@@ -184,24 +184,24 @@
       "suffix": 1,
       "exact": 0,
       "patterns": 2033,
-      "total": 31459,
+      "total": 31475,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
         "REJECT-IP-SET": 1262,
-        "REJECT-RULE-SET": 30196
+        "REJECT-RULE-SET": 30212
       },
       "scope_compaction": {
         "schema": 1,
-        "source_rules": 30196,
-        "published_rules": 30008,
+        "source_rules": 30212,
+        "published_rules": 30024,
         "rules_removed": 188,
-        "source_bytes": 1048741,
-        "published_bytes": 1045257,
+        "source_bytes": 1049168,
+        "published_bytes": 1045684,
         "certificate_groups": 44,
         "exact_groups": 16,
         "suffix_groups": 28,
-        "source_inventory_sha256": "b573e0835738d6307b3cecd514bdc4928e096f41bade75208f838defb3db06da",
-        "expanded_inventory_sha256": "b573e0835738d6307b3cecd514bdc4928e096f41bade75208f838defb3db06da",
+        "source_inventory_sha256": "3ccb23d7d5ce0a865ce309a06fb50e6545d8069f9b43a3c68144ae7b3699c81a",
+        "expanded_inventory_sha256": "3ccb23d7d5ce0a865ce309a06fb50e6545d8069f9b43a3c68144ae7b3699c81a",
         "proof": "exact finite character-class union with complete inverse expansion",
         "new_matching_scope": 0
       },
@@ -384,7 +384,7 @@
       "rule_set_policy": {
         "mode": "maintained-and-upstream",
         "source": "reject-rule-set.list",
-        "policy_sha256": "b50a1ca892afc1540d1f9cf2169f95942ec8d76e0ebf664f7ef2a6d8fe620997",
+        "policy_sha256": "e0209359f6b8650b1878764e568d6c839aaaf7fb93ff05594e037d7c6bf430fe",
         "upstream_rule_imports": [
           "filter_1.txt",
           "filter_2.txt"
@@ -394,7 +394,7 @@
           "protected_suffixes": 1955,
           "omitted_suffixes": 180646
         },
-        "inventory_sha256": "b573e0835738d6307b3cecd514bdc4928e096f41bade75208f838defb3db06da"
+        "inventory_sha256": "3ccb23d7d5ce0a865ce309a06fb50e6545d8069f9b43a3c68144ae7b3699c81a"
       },
       "rule_selection": null,
       "upstream_rule_projection": {

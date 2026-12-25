@@ -26907,6 +26907,7 @@ DOMAIN,ad.api.ateam-ad.jp
 DOMAIN,ad.api.kaffnet.com
 DOMAIN,ad.atdmt.com
 DOMAIN,ad.auditude.com
+DOMAIN,ad.browser.qq.com
 DOMAIN,ad.crwdcntrl.net
 DOMAIN,ad.jiguang.cn
 DOMAIN,ad.leadbolt.net
@@ -26918,13 +26919,18 @@ DOMAIN,ad.turn.com.akadns.net
 DOMAIN,adap.tv
 DOMAIN,adapi.inlcorp.com
 DOMAIN,adapter.kaffnet.com
+DOMAIN,adashx.ut.amap.com
 DOMAIN,adbox.sina.com.cn
 DOMAIN,adbsc.flyermobi.com
 DOMAIN,adbsdk.flyermobi.com
 DOMAIN,adc.flyermobi.com
 DOMAIN,adcanopus.offerstrack.net
+DOMAIN,adcdn.tencentmusic.com
+DOMAIN,adcdn6.tencentmusic.com
+DOMAIN,adclick.tencentmusic.com
 DOMAIN,addelivery-engine-api.voodoo-ads.io
 DOMAIN,addthis.com.edgekey.net
+DOMAIN,adexpo.tencentmusic.com
 DOMAIN,adfalcon.com
 DOMAIN,adformdsp.net
 DOMAIN,adgrx.com.tech.akadns.net
@@ -26945,6 +26951,7 @@ DOMAIN,adm.fwmrm.net
 DOMAIN,adm3.autoimg.cn
 DOMAIN,admitad.com
 DOMAIN,adn-tktracking-virginia-621472495.us-east-1.elb.amazonaws.com
+DOMAIN,adnet.qq.com
 DOMAIN,adnetwork.vn
 DOMAIN,adobe.tt.omtrdc.net
 DOMAIN,adobetag.com.edgekey.net
@@ -27034,6 +27041,7 @@ DOMAIN,adserver.videohub.tv
 DOMAIN,adserverwc.adtechus.com
 DOMAIN,adservetx.media.net
 DOMAIN,adservex.media.net
+DOMAIN,adservice.kugou.com
 DOMAIN,adserving.aan.speedshiftmedia.com
 DOMAIN,adserving.speedshiftmedia.com
 DOMAIN,adservingvpc-1239633584.eu-west-1.elb.amazonaws.com
@@ -27985,6 +27993,7 @@ DOMAIN,gurgle.zdbb.net
 DOMAIN,gusabid.adview.com
 DOMAIN,gwp.xiaojukeji.com
 DOMAIN,gxb.mmstat.com
+DOMAIN,h-adashx.ut.amap.com
 DOMAIN,ha.pushwoosh.com
 DOMAIN,haaretz.pushwoosh.com
 DOMAIN,hades.getsocial.im
@@ -28162,6 +28171,7 @@ DOMAIN,lg.smardroid.com
 DOMAIN,lib.vmweb.net
 DOMAIN,lightning.cnn.com
 DOMAIN,live-api.immomo.com
+DOMAIN,livep.l.ott.video.qq.com
 DOMAIN,lives.l.qq.com
 DOMAIN,lm.serving-sys.com
 DOMAIN,load.fomo.com
@@ -28409,6 +28419,7 @@ DOMAIN,optaim.com
 DOMAIN,optimized-by-1.rubiconproject.com
 DOMAIN,optimized-by-2.rubiconproject.com
 DOMAIN,optimized-by.rubiconproject.com
+DOMAIN,optimus-ads.amap.com
 DOMAIN,oracleinfinity.io.edgekey.net
 DOMAIN,origin.optimost.io
 DOMAIN,ort-stsdk.vivo.com.cn
@@ -28995,6 +29006,9 @@ DOMAIN,tileswan.cmcm.com
 DOMAIN,tj.ijinshan.com
 DOMAIN,tkclick.smardroid.com
 DOMAIN,tls.dxsvr.com
+DOMAIN,tmead.y.qq.com
+DOMAIN,tmeadbak.y.qq.com
+DOMAIN,tmeadcomm.y.qq.com
 DOMAIN,tools.3g.qq.com
 DOMAIN,topapps-func.pinsightmedia.com
 DOMAIN,tp-emea.exactag.com
@@ -29123,6 +29137,7 @@ DOMAIN,vanguard.demdex.net
 DOMAIN,vast.aniview.com
 DOMAIN,vastproxy.brand.inmobi.com
 DOMAIN,vcardsdkservice.vivo.com.cn
+DOMAIN,vd.l.qq.com
 DOMAIN,vendimob.pl
 DOMAIN,verification.jiguang.cn
 DOMAIN,verify.mob.com
@@ -29229,6 +29244,7 @@ DOMAIN,www.talkable.com
 DOMAIN,www.tapresearch.com
 DOMAIN,www.usefomo.com
 DOMAIN,www.zergnet.com
+DOMAIN,wxsnsad.tc.qq.com
 DOMAIN,wxsnsdy.wxs.qq.com
 DOMAIN,x.fidelity-media.com
 DOMAIN,xpig-dev.directservices.it
