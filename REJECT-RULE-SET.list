@@ -1,4 +1,48 @@
 # AdGuard + AdAway | source/reject-upstream-NOTICE.md
+#@scope-v1 exact [impr-tx].skimresources.com
+#@scope-v1 exact app-ab[0-2][5-9].marketo.com
+#@scope-v1 exact app-ab[0-3][1-4].marketo.com
+#@scope-v1 exact app-ab[1-3]0.marketo.com
+#@scope-v1 exact app-ab[a-djkmq].marketo.com
+#@scope-v1 exact app-lon0[2-8].marketo.com
+#@scope-v1 exact app-sj[0-2][45].marketo.com
+#@scope-v1 exact app-sj[01][3679].marketo.com
+#@scope-v1 exact app-sj[02][28].marketo.com
+#@scope-v1 exact app-sj[12][01].marketo.com
+#@scope-v1 exact app-sj[f-in-p].marketo.com
+#@scope-v1 exact bd-nplb0[1-3].foresee.com
+#@scope-v1 exact prod-m-node-[1-3]111.ssp.advertising.com
+#@scope-v1 exact r[1-3].visualwebsiteoptimizer.com
+#@scope-v1 exact sjrtp[2-8]-cdn.marketo.com
+#@scope-v1 exact sjrtp[2-8].marketo.com
+#@scope-v1 suffix ad[1-5].udn.com
+#@scope-v1 suffix ads[135-7]-adnow.com
+#@scope-v1 suffix analytics.pipelife.[bdeis]e
+#@scope-v1 suffix analytics.wienerberger.[bdes]e
+#@scope-v1 suffix bugs011[3689]1ko.com
+#@scope-v1 suffix collect.calvinklein.[ailp]t
+#@scope-v1 suffix collect.calvinklein.[bdeis]e
+#@scope-v1 suffix fr13110220[2-5]eur.click
+#@scope-v1 suffix metrics.egencia.[abdis]e
+#@scope-v1 suffix mxn19110220[1-35]nm.click
+#@scope-v1 suffix sp[0-3].baidu.com
+#@scope-v1 suffix stats.seat.[bdis]e
+#@scope-v1 suffix tracking.[bhlu]t.se
+#@scope-v1 suffix tracking[1-5].labcorp.com
+#@scope-v1 suffix vonsieu[b-dm]toc.com
+#@scope-v1 suffix webstt00[0-46-8]8.onofficeom.com
+#@scope-v1 suffix webstt00[02-4679]4.onofficeom.com
+#@scope-v1 suffix webstt00[1-589]2.onofficeom.com
+#@scope-v1 suffix webstt00[1-8]9.onofficeom.com
+#@scope-v1 suffix webstt00[1-9]0.onofficeom.com
+#@scope-v1 suffix webstt00[137-9]5.onofficeom.com
+#@scope-v1 suffix webstt00[2-7]1.onofficeom.com
+#@scope-v1 suffix webstt00[235-8]3.onofficeom.com
+#@scope-v1 suffix webstt00[35-7]7.onofficeom.com
+#@scope-v1 suffix webstt00[4-9]6.onofficeom.com
+#@scope-v1 suffix webstt0[01]0[2359].onofficeom.com
+#@scope-v1 suffix webstt0[01]1[146].onofficeom.com
+#@scope-v1 suffix webstt0[01][0-2]7.onofficeom.com
 AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,zijieapi))
 AND,((DOMAIN-KEYWORD,misc),(DOMAIN-KEYWORD,fqnovel))
 AND,((IP-ASN,45090,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP))
@@ -934,23 +978,18 @@ DOMAIN-SUFFIX,ad1.girls-affiliate.com
 DOMAIN-SUFFIX,ad1.missyusa.com
 DOMAIN-SUFFIX,ad1.sportschosun.com
 DOMAIN-SUFFIX,ad1.tone.ne.jp
-DOMAIN-SUFFIX,ad1.udn.com
 DOMAIN-SUFFIX,ad123.ynet.com
 DOMAIN-SUFFIX,ad1n.net
 DOMAIN-SUFFIX,ad2.freeasianmovies.cam
 DOMAIN-SUFFIX,ad2.mimint.co.kr
 DOMAIN-SUFFIX,ad2.rambler.ru
-DOMAIN-SUFFIX,ad2.udn.com
 DOMAIN-SUFFIX,ad20.net
 DOMAIN-SUFFIX,ad2adnetwork.biz
 DOMAIN-SUFFIX,ad3.rambler.ru
-DOMAIN-SUFFIX,ad3.udn.com
 DOMAIN-SUFFIX,ad4.com.cn
-DOMAIN-SUFFIX,ad4.udn.com
 DOMAIN-SUFFIX,ad4989.co.kr
 DOMAIN-SUFFIX,ad4game.com
 DOMAIN-SUFFIX,ad5.koreadaily.com
-DOMAIN-SUFFIX,ad5.udn.com
 DOMAIN-SUFFIX,ad62c988a3.com
 DOMAIN-SUFFIX,ad7.com
 DOMAIN-SUFFIX,ad7.cuteasianvideos.store
@@ -1415,19 +1454,14 @@ DOMAIN-SUFFIX,ads.zascdn.me
 DOMAIN-SUFFIX,ads.zdn.vn
 DOMAIN-SUFFIX,ads.zunia.vn
 DOMAIN-SUFFIX,ads01.pages.dev
-DOMAIN-SUFFIX,ads1-adnow.com
 DOMAIN-SUFFIX,ads1.careerbuilder.vn
 DOMAIN-SUFFIX,ads2.hsoub.com
 DOMAIN-SUFFIX,ads2.pbxware.ru
 DOMAIN-SUFFIX,ads2.tadalaspray.com.br
 DOMAIN-SUFFIX,ads2.videy.co
 DOMAIN-SUFFIX,ads2550.bid
-DOMAIN-SUFFIX,ads3-adnow.com
 DOMAIN-SUFFIX,ads3.loja.guiadoexcel.com.br
 DOMAIN-SUFFIX,ads3.videy.co
-DOMAIN-SUFFIX,ads5-adnow.com
-DOMAIN-SUFFIX,ads6-adnow.com
-DOMAIN-SUFFIX,ads7-adnow.com
 DOMAIN-SUFFIX,ads724.com
 DOMAIN-SUFFIX,ads8.fpt.vn
 DOMAIN-SUFFIX,adsame.com
@@ -3423,20 +3457,16 @@ DOMAIN-SUFFIX,analytics.pingaja.com
 DOMAIN-SUFFIX,analytics.pipelife-bewaesserung.at
 DOMAIN-SUFFIX,analytics.pipelife.at
 DOMAIN-SUFFIX,analytics.pipelife.ba
-DOMAIN-SUFFIX,analytics.pipelife.be
 DOMAIN-SUFFIX,analytics.pipelife.bg
 DOMAIN-SUFFIX,analytics.pipelife.co.uk
 DOMAIN-SUFFIX,analytics.pipelife.com
 DOMAIN-SUFFIX,analytics.pipelife.com.tr
 DOMAIN-SUFFIX,analytics.pipelife.cz
-DOMAIN-SUFFIX,analytics.pipelife.de
 DOMAIN-SUFFIX,analytics.pipelife.dk
-DOMAIN-SUFFIX,analytics.pipelife.ee
 DOMAIN-SUFFIX,analytics.pipelife.fi
 DOMAIN-SUFFIX,analytics.pipelife.gr
 DOMAIN-SUFFIX,analytics.pipelife.hr
 DOMAIN-SUFFIX,analytics.pipelife.hu
-DOMAIN-SUFFIX,analytics.pipelife.ie
 DOMAIN-SUFFIX,analytics.pipelife.lt
 DOMAIN-SUFFIX,analytics.pipelife.lv
 DOMAIN-SUFFIX,analytics.pipelife.nl
@@ -3444,7 +3474,6 @@ DOMAIN-SUFFIX,analytics.pipelife.no
 DOMAIN-SUFFIX,analytics.pipelife.pl
 DOMAIN-SUFFIX,analytics.pipelife.ro
 DOMAIN-SUFFIX,analytics.pipelife.rs
-DOMAIN-SUFFIX,analytics.pipelife.se
 DOMAIN-SUFFIX,analytics.pipelife.si
 DOMAIN-SUFFIX,analytics.pipelife.sk
 DOMAIN-SUFFIX,analytics.pitchblackcardlist.com
@@ -4130,13 +4159,10 @@ DOMAIN-SUFFIX,analytics.wienerberger-building-solutions.com
 DOMAIN-SUFFIX,analytics.wienerberger.al
 DOMAIN-SUFFIX,analytics.wienerberger.at
 DOMAIN-SUFFIX,analytics.wienerberger.ba
-DOMAIN-SUFFIX,analytics.wienerberger.be
 DOMAIN-SUFFIX,analytics.wienerberger.bg
 DOMAIN-SUFFIX,analytics.wienerberger.co.uk
 DOMAIN-SUFFIX,analytics.wienerberger.com
 DOMAIN-SUFFIX,analytics.wienerberger.cz
-DOMAIN-SUFFIX,analytics.wienerberger.de
-DOMAIN-SUFFIX,analytics.wienerberger.ee
 DOMAIN-SUFFIX,analytics.wienerberger.fi
 DOMAIN-SUFFIX,analytics.wienerberger.fr
 DOMAIN-SUFFIX,analytics.wienerberger.hr
@@ -4150,7 +4176,6 @@ DOMAIN-SUFFIX,analytics.wienerberger.no
 DOMAIN-SUFFIX,analytics.wienerberger.pl
 DOMAIN-SUFFIX,analytics.wienerberger.ro
 DOMAIN-SUFFIX,analytics.wienerberger.rs
-DOMAIN-SUFFIX,analytics.wienerberger.se
 DOMAIN-SUFFIX,analytics.wienerberger.si
 DOMAIN-SUFFIX,analytics.wienerberger.sk
 DOMAIN-SUFFIX,analytics.wienerberger.ua
@@ -5268,10 +5293,6 @@ DOMAIN-SUFFIX,budtimekusso.cfd
 DOMAIN-SUFFIX,bugalaeddied.com
 DOMAIN-SUFFIX,buggedsnuggly.com
 DOMAIN-SUFFIX,bugs01100ko.com
-DOMAIN-SUFFIX,bugs01131ko.com
-DOMAIN-SUFFIX,bugs01161ko.com
-DOMAIN-SUFFIX,bugs01181ko.com
-DOMAIN-SUFFIX,bugs01191ko.com
 DOMAIN-SUFFIX,bugs01210ko.com
 DOMAIN-SUFFIX,bugs01220ko.com
 DOMAIN-SUFFIX,bugs01221ko.com
@@ -6093,32 +6114,23 @@ DOMAIN-SUFFIX,collect.breakit.se
 DOMAIN-SUFFIX,collect.bronnum.dk
 DOMAIN-SUFFIX,collect.buckeyevalleybeef.com
 DOMAIN-SUFFIX,collect.businesslendingblueprint.com
-DOMAIN-SUFFIX,collect.calvinklein.at
-DOMAIN-SUFFIX,collect.calvinklein.be
 DOMAIN-SUFFIX,collect.calvinklein.bg
 DOMAIN-SUFFIX,collect.calvinklein.ca
 DOMAIN-SUFFIX,collect.calvinklein.ch
 DOMAIN-SUFFIX,collect.calvinklein.co.uk
 DOMAIN-SUFFIX,collect.calvinklein.com
 DOMAIN-SUFFIX,collect.calvinklein.cz
-DOMAIN-SUFFIX,collect.calvinklein.de
 DOMAIN-SUFFIX,collect.calvinklein.dk
-DOMAIN-SUFFIX,collect.calvinklein.ee
 DOMAIN-SUFFIX,collect.calvinklein.es
 DOMAIN-SUFFIX,collect.calvinklein.fi
 DOMAIN-SUFFIX,collect.calvinklein.fr
 DOMAIN-SUFFIX,collect.calvinklein.hr
 DOMAIN-SUFFIX,collect.calvinklein.hu
-DOMAIN-SUFFIX,collect.calvinklein.ie
-DOMAIN-SUFFIX,collect.calvinklein.it
-DOMAIN-SUFFIX,collect.calvinklein.lt
 DOMAIN-SUFFIX,collect.calvinklein.lu
 DOMAIN-SUFFIX,collect.calvinklein.lv
 DOMAIN-SUFFIX,collect.calvinklein.nl
 DOMAIN-SUFFIX,collect.calvinklein.pl
-DOMAIN-SUFFIX,collect.calvinklein.pt
 DOMAIN-SUFFIX,collect.calvinklein.ru
-DOMAIN-SUFFIX,collect.calvinklein.se
 DOMAIN-SUFFIX,collect.calvinklein.si
 DOMAIN-SUFFIX,collect.calvinklein.sk
 DOMAIN-SUFFIX,collect.cap.ch
@@ -8228,10 +8240,6 @@ DOMAIN-SUFFIX,fr121102201eur.click
 DOMAIN-SUFFIX,fr121102207.click
 DOMAIN-SUFFIX,fr121102208eur.click
 DOMAIN-SUFFIX,fr121102209eur.click
-DOMAIN-SUFFIX,fr131102202eur.click
-DOMAIN-SUFFIX,fr131102203eur.click
-DOMAIN-SUFFIX,fr131102204eur.click
-DOMAIN-SUFFIX,fr131102205eur.click
 DOMAIN-SUFFIX,fr131102206aced.click
 DOMAIN-SUFFIX,fr191102203eura.click
 DOMAIN-SUFFIX,fr191102204eura.click
@@ -12156,8 +12164,6 @@ DOMAIN-SUFFIX,metrics.ee.co.uk
 DOMAIN-SUFFIX,metrics.ef.com.cn
 DOMAIN-SUFFIX,metrics.efanniemae.com
 DOMAIN-SUFFIX,metrics.efeso.com
-DOMAIN-SUFFIX,metrics.egencia.ae
-DOMAIN-SUFFIX,metrics.egencia.be
 DOMAIN-SUFFIX,metrics.egencia.ca
 DOMAIN-SUFFIX,metrics.egencia.ch
 DOMAIN-SUFFIX,metrics.egencia.co.in
@@ -12170,17 +12176,14 @@ DOMAIN-SUFFIX,metrics.egencia.com.hk
 DOMAIN-SUFFIX,metrics.egencia.com.sg
 DOMAIN-SUFFIX,metrics.egencia.com.tr
 DOMAIN-SUFFIX,metrics.egencia.cz
-DOMAIN-SUFFIX,metrics.egencia.de
 DOMAIN-SUFFIX,metrics.egencia.dk
 DOMAIN-SUFFIX,metrics.egencia.es
 DOMAIN-SUFFIX,metrics.egencia.fi
 DOMAIN-SUFFIX,metrics.egencia.fr
-DOMAIN-SUFFIX,metrics.egencia.ie
 DOMAIN-SUFFIX,metrics.egencia.it
 DOMAIN-SUFFIX,metrics.egencia.nl
 DOMAIN-SUFFIX,metrics.egencia.no
 DOMAIN-SUFFIX,metrics.egencia.pl
-DOMAIN-SUFFIX,metrics.egencia.se
 DOMAIN-SUFFIX,metrics.ehc.com
 DOMAIN-SUFFIX,metrics.ehealthinsurance.com
 DOMAIN-SUFFIX,metrics.ehl.de
@@ -14818,10 +14821,6 @@ DOMAIN-SUFFIX,mwrgi.com
 DOMAIN-SUFFIX,mwyxaylcphacl.site
 DOMAIN-SUFFIX,mwzbp.iask.com.cn
 DOMAIN-SUFFIX,mxlun.com
-DOMAIN-SUFFIX,mxn191102201nm.click
-DOMAIN-SUFFIX,mxn191102202nm.click
-DOMAIN-SUFFIX,mxn191102203nm.click
-DOMAIN-SUFFIX,mxn191102205nm.click
 DOMAIN-SUFFIX,mxnmjvipn.com
 DOMAIN-SUFFIX,mxnsdgojduycx.online
 DOMAIN-SUFFIX,mxoiuuceaesfg.space
@@ -18318,10 +18317,6 @@ DOMAIN-SUFFIX,soylrpvbnwrua.website
 DOMAIN-SUFFIX,soysnoonspetto.qpon
 DOMAIN-SUFFIX,sp-trk.com
 DOMAIN-SUFFIX,sp-wukong-tracker.b-cdn.net
-DOMAIN-SUFFIX,sp0.baidu.com
-DOMAIN-SUFFIX,sp1.baidu.com
-DOMAIN-SUFFIX,sp2.baidu.com
-DOMAIN-SUFFIX,sp3.baidu.com
 DOMAIN-SUFFIX,sp6788.com
 DOMAIN-SUFFIX,spaderonium.com
 DOMAIN-SUFFIX,spahierectercandyh.cyou
@@ -20286,15 +20281,11 @@ DOMAIN-SUFFIX,stats.searchftps.net
 DOMAIN-SUFFIX,stats.searchftps.org
 DOMAIN-SUFFIX,stats.searchsight.com
 DOMAIN-SUFFIX,stats.seat-auto.pl
-DOMAIN-SUFFIX,stats.seat.be
 DOMAIN-SUFFIX,stats.seat.com.tr
-DOMAIN-SUFFIX,stats.seat.de
 DOMAIN-SUFFIX,stats.seat.es
 DOMAIN-SUFFIX,stats.seat.fr
-DOMAIN-SUFFIX,stats.seat.ie
 DOMAIN-SUFFIX,stats.seat.mx
 DOMAIN-SUFFIX,stats.seat.pt
-DOMAIN-SUFFIX,stats.seat.se
 DOMAIN-SUFFIX,stats.sebastiandombrowski.de
 DOMAIN-SUFFIX,stats.sebastianzehner.com
 DOMAIN-SUFFIX,stats.sebbenandsebben.com
@@ -23297,7 +23288,6 @@ DOMAIN-SUFFIX,tracking.brgeneral.org
 DOMAIN-SUFFIX,tracking.brice.fr
 DOMAIN-SUFFIX,tracking.broadpeak.io
 DOMAIN-SUFFIX,tracking.bt-blue.com
-DOMAIN-SUFFIX,tracking.bt.se
 DOMAIN-SUFFIX,tracking.bugece.co
 DOMAIN-SUFFIX,tracking.bulava.in
 DOMAIN-SUFFIX,tracking.burningbutter.com
@@ -23720,7 +23710,6 @@ DOMAIN-SUFFIX,tracking.hpc-industrial.com
 DOMAIN-SUFFIX,tracking.hraj2048.com
 DOMAIN-SUFFIX,tracking.hrajsudoku.com
 DOMAIN-SUFFIX,tracking.hsn.com
-DOMAIN-SUFFIX,tracking.ht.se
 DOMAIN-SUFFIX,tracking.hubs.vn
 DOMAIN-SUFFIX,tracking.humblecollectivecbd.com
 DOMAIN-SUFFIX,tracking.hungaryesim.net
@@ -23856,7 +23845,6 @@ DOMAIN-SUFFIX,tracking.lp.ongekendgezond.nl
 DOMAIN-SUFFIX,tracking.lqm.io
 DOMAIN-SUFFIX,tracking.lseg.com
 DOMAIN-SUFFIX,tracking.lsvn.vn
-DOMAIN-SUFFIX,tracking.lt.se
 DOMAIN-SUFFIX,tracking.ltz.se
 DOMAIN-SUFFIX,tracking.lucky.nl
 DOMAIN-SUFFIX,tracking.luckybag.fr
@@ -24446,7 +24434,6 @@ DOMAIN-SUFFIX,tracking.urineshefa.store
 DOMAIN-SUFFIX,tracking.usenext.com
 DOMAIN-SUFFIX,tracking.usj.es
 DOMAIN-SUFFIX,tracking.ustream.tv
-DOMAIN-SUFFIX,tracking.ut.se
 DOMAIN-SUFFIX,tracking.utas.edu.au
 DOMAIN-SUFFIX,tracking.utedesign.no
 DOMAIN-SUFFIX,tracking.utlservice.com
@@ -24583,7 +24570,6 @@ DOMAIN-SUFFIX,tracking1.cigna.com.hk
 DOMAIN-SUFFIX,tracking1.cignaglobal.com
 DOMAIN-SUFFIX,tracking1.cignaglobalhealth.com
 DOMAIN-SUFFIX,tracking1.cignasalud.es
-DOMAIN-SUFFIX,tracking1.labcorp.com
 DOMAIN-SUFFIX,tracking1.questdiagnostics.com
 DOMAIN-SUFFIX,tracking1466.we-escape.de
 DOMAIN-SUFFIX,tracking2.channeladvisor.com
@@ -24596,14 +24582,10 @@ DOMAIN-SUFFIX,tracking2.cignaglobal.com
 DOMAIN-SUFFIX,tracking2.cignaglobalhealth.com
 DOMAIN-SUFFIX,tracking2.dnahairlab.com
 DOMAIN-SUFFIX,tracking2.kalypso.com
-DOMAIN-SUFFIX,tracking2.labcorp.com
 DOMAIN-SUFFIX,tracking2.questdiagnostics.com
 DOMAIN-SUFFIX,tracking2.vnncdn.net
 DOMAIN-SUFFIX,tracking202.com
-DOMAIN-SUFFIX,tracking3.labcorp.com
 DOMAIN-SUFFIX,tracking3.vnncdn.net
-DOMAIN-SUFFIX,tracking4.labcorp.com
-DOMAIN-SUFFIX,tracking5.labcorp.com
 DOMAIN-SUFFIX,tracking7.thermofisher.com
 DOMAIN-SUFFIX,trackingtraffo.com
 DOMAIN-SUFFIX,trackmarketing.staubli.cn
@@ -25514,10 +25496,6 @@ DOMAIN-SUFFIX,vongquayngoc.com
 DOMAIN-SUFFIX,vongquaysieupham-grnfreefirevietnam.club
 DOMAIN-SUFFIX,vongquaysieuphamfreefirevn.club
 DOMAIN-SUFFIX,vonocltx.club
-DOMAIN-SUFFIX,vonsieubtoc.com
-DOMAIN-SUFFIX,vonsieuctoc.com
-DOMAIN-SUFFIX,vonsieudtoc.com
-DOMAIN-SUFFIX,vonsieumtoc.com
 DOMAIN-SUFFIX,vopddrdsxkeff.space
 DOMAIN-SUFFIX,voqhfpygpzece.website
 DOMAIN-SUFFIX,vortex.data.microsoft.com
@@ -25749,94 +25727,8 @@ DOMAIN-SUFFIX,webshark.pl
 DOMAIN-SUFFIX,website-stats.sladew.org
 DOMAIN-SUFFIX,webstat.no
 DOMAIN-SUFFIX,webstt.onofficeom.com
-DOMAIN-SUFFIX,webstt0002.onofficeom.com
-DOMAIN-SUFFIX,webstt0003.onofficeom.com
-DOMAIN-SUFFIX,webstt0004.onofficeom.com
-DOMAIN-SUFFIX,webstt0005.onofficeom.com
-DOMAIN-SUFFIX,webstt0007.onofficeom.com
-DOMAIN-SUFFIX,webstt0008.onofficeom.com
-DOMAIN-SUFFIX,webstt0009.onofficeom.com
-DOMAIN-SUFFIX,webstt0010.onofficeom.com
-DOMAIN-SUFFIX,webstt0011.onofficeom.com
-DOMAIN-SUFFIX,webstt0012.onofficeom.com
-DOMAIN-SUFFIX,webstt0014.onofficeom.com
-DOMAIN-SUFFIX,webstt0015.onofficeom.com
-DOMAIN-SUFFIX,webstt0016.onofficeom.com
-DOMAIN-SUFFIX,webstt0017.onofficeom.com
-DOMAIN-SUFFIX,webstt0018.onofficeom.com
-DOMAIN-SUFFIX,webstt0019.onofficeom.com
-DOMAIN-SUFFIX,webstt0020.onofficeom.com
-DOMAIN-SUFFIX,webstt0021.onofficeom.com
-DOMAIN-SUFFIX,webstt0022.onofficeom.com
-DOMAIN-SUFFIX,webstt0023.onofficeom.com
-DOMAIN-SUFFIX,webstt0024.onofficeom.com
-DOMAIN-SUFFIX,webstt0027.onofficeom.com
-DOMAIN-SUFFIX,webstt0028.onofficeom.com
-DOMAIN-SUFFIX,webstt0029.onofficeom.com
-DOMAIN-SUFFIX,webstt0030.onofficeom.com
-DOMAIN-SUFFIX,webstt0031.onofficeom.com
-DOMAIN-SUFFIX,webstt0032.onofficeom.com
-DOMAIN-SUFFIX,webstt0033.onofficeom.com
-DOMAIN-SUFFIX,webstt0034.onofficeom.com
-DOMAIN-SUFFIX,webstt0035.onofficeom.com
-DOMAIN-SUFFIX,webstt0037.onofficeom.com
-DOMAIN-SUFFIX,webstt0038.onofficeom.com
-DOMAIN-SUFFIX,webstt0039.onofficeom.com
-DOMAIN-SUFFIX,webstt0040.onofficeom.com
-DOMAIN-SUFFIX,webstt0041.onofficeom.com
-DOMAIN-SUFFIX,webstt0042.onofficeom.com
-DOMAIN-SUFFIX,webstt0044.onofficeom.com
-DOMAIN-SUFFIX,webstt0046.onofficeom.com
-DOMAIN-SUFFIX,webstt0048.onofficeom.com
-DOMAIN-SUFFIX,webstt0049.onofficeom.com
-DOMAIN-SUFFIX,webstt0050.onofficeom.com
-DOMAIN-SUFFIX,webstt0051.onofficeom.com
-DOMAIN-SUFFIX,webstt0052.onofficeom.com
-DOMAIN-SUFFIX,webstt0053.onofficeom.com
-DOMAIN-SUFFIX,webstt0056.onofficeom.com
-DOMAIN-SUFFIX,webstt0057.onofficeom.com
-DOMAIN-SUFFIX,webstt0059.onofficeom.com
-DOMAIN-SUFFIX,webstt0060.onofficeom.com
-DOMAIN-SUFFIX,webstt0061.onofficeom.com
-DOMAIN-SUFFIX,webstt0063.onofficeom.com
-DOMAIN-SUFFIX,webstt0064.onofficeom.com
-DOMAIN-SUFFIX,webstt0066.onofficeom.com
-DOMAIN-SUFFIX,webstt0067.onofficeom.com
-DOMAIN-SUFFIX,webstt0068.onofficeom.com
-DOMAIN-SUFFIX,webstt0069.onofficeom.com
-DOMAIN-SUFFIX,webstt0070.onofficeom.com
-DOMAIN-SUFFIX,webstt0071.onofficeom.com
-DOMAIN-SUFFIX,webstt0073.onofficeom.com
-DOMAIN-SUFFIX,webstt0074.onofficeom.com
-DOMAIN-SUFFIX,webstt0075.onofficeom.com
-DOMAIN-SUFFIX,webstt0076.onofficeom.com
-DOMAIN-SUFFIX,webstt0077.onofficeom.com
-DOMAIN-SUFFIX,webstt0078.onofficeom.com
-DOMAIN-SUFFIX,webstt0079.onofficeom.com
-DOMAIN-SUFFIX,webstt0080.onofficeom.com
-DOMAIN-SUFFIX,webstt0082.onofficeom.com
-DOMAIN-SUFFIX,webstt0083.onofficeom.com
-DOMAIN-SUFFIX,webstt0085.onofficeom.com
-DOMAIN-SUFFIX,webstt0086.onofficeom.com
-DOMAIN-SUFFIX,webstt0088.onofficeom.com
-DOMAIN-SUFFIX,webstt0089.onofficeom.com
-DOMAIN-SUFFIX,webstt0090.onofficeom.com
-DOMAIN-SUFFIX,webstt0092.onofficeom.com
-DOMAIN-SUFFIX,webstt0094.onofficeom.com
-DOMAIN-SUFFIX,webstt0095.onofficeom.com
-DOMAIN-SUFFIX,webstt0096.onofficeom.com
 DOMAIN-SUFFIX,webstt0100.onofficeom.com
-DOMAIN-SUFFIX,webstt0102.onofficeom.com
-DOMAIN-SUFFIX,webstt0103.onofficeom.com
-DOMAIN-SUFFIX,webstt0105.onofficeom.com
-DOMAIN-SUFFIX,webstt0107.onofficeom.com
-DOMAIN-SUFFIX,webstt0109.onofficeom.com
-DOMAIN-SUFFIX,webstt0111.onofficeom.com
 DOMAIN-SUFFIX,webstt0113.onofficeom.com
-DOMAIN-SUFFIX,webstt0114.onofficeom.com
-DOMAIN-SUFFIX,webstt0116.onofficeom.com
-DOMAIN-SUFFIX,webstt0117.onofficeom.com
-DOMAIN-SUFFIX,webstt0127.onofficeom.com
 DOMAIN-SUFFIX,webtarget.logitech.com.cn
 DOMAIN-SUFFIX,webtarget.logitechg.com.cn
 DOMAIN-SUFFIX,webtrack.pospal.cn
@@ -27147,6 +27039,8 @@ DOMAIN,adserving.speedshiftmedia.com
 DOMAIN,adservingvpc-1239633584.eu-west-1.elb.amazonaws.com
 DOMAIN,adsinter1.addealsnetwork.com
 DOMAIN,adsk-pnxproxy-prd-1753980530.us-east-1.elb.amazonaws.com
+DOMAIN,adsmind.apdcdn.tc.qq.com
+DOMAIN,adsmind.tc.qq.com
 DOMAIN,adsmogo.org
 DOMAIN,adspecs.yahoo.com
 DOMAIN,adstax-match-proxy.adrtx.net
@@ -27389,89 +27283,11 @@ DOMAIN,app-5f80612999bcf5c9.mobileapi.usebutton.com
 DOMAIN,app-67a1a4bb9dffba86.mobileapi.usebutton.com
 DOMAIN,app-6b7903104cffc647.mobileapi.usebutton.com
 DOMAIN,app-7101fcd60945d6ec.mobileapi.usebutton.com
-DOMAIN,app-ab01.marketo.com
-DOMAIN,app-ab02.marketo.com
-DOMAIN,app-ab03.marketo.com
-DOMAIN,app-ab04.marketo.com
-DOMAIN,app-ab05.marketo.com
-DOMAIN,app-ab06.marketo.com
-DOMAIN,app-ab07.marketo.com
-DOMAIN,app-ab08.marketo.com
-DOMAIN,app-ab09.marketo.com
-DOMAIN,app-ab10.marketo.com
-DOMAIN,app-ab11.marketo.com
-DOMAIN,app-ab12.marketo.com
-DOMAIN,app-ab13.marketo.com
-DOMAIN,app-ab14.marketo.com
-DOMAIN,app-ab15.marketo.com
-DOMAIN,app-ab16.marketo.com
-DOMAIN,app-ab17.marketo.com
-DOMAIN,app-ab18.marketo.com
-DOMAIN,app-ab19.marketo.com
-DOMAIN,app-ab20.marketo.com
-DOMAIN,app-ab21.marketo.com
-DOMAIN,app-ab22.marketo.com
-DOMAIN,app-ab23.marketo.com
-DOMAIN,app-ab24.marketo.com
-DOMAIN,app-ab25.marketo.com
-DOMAIN,app-ab26.marketo.com
-DOMAIN,app-ab27.marketo.com
-DOMAIN,app-ab28.marketo.com
-DOMAIN,app-ab29.marketo.com
-DOMAIN,app-ab30.marketo.com
-DOMAIN,app-ab31.marketo.com
-DOMAIN,app-ab32.marketo.com
-DOMAIN,app-ab33.marketo.com
-DOMAIN,app-ab34.marketo.com
-DOMAIN,app-aba.marketo.com
-DOMAIN,app-abb.marketo.com
-DOMAIN,app-abc.marketo.com
-DOMAIN,app-abd.marketo.com
-DOMAIN,app-abj.marketo.com
-DOMAIN,app-abk.marketo.com
-DOMAIN,app-abm.marketo.com
-DOMAIN,app-abq.marketo.com
 DOMAIN,app-adforce.jp
 DOMAIN,app-config.enhance.co
 DOMAIN,app-e.marketo.com
 DOMAIN,app-icons.apptentive.com
-DOMAIN,app-lon02.marketo.com
-DOMAIN,app-lon03.marketo.com
-DOMAIN,app-lon04.marketo.com
-DOMAIN,app-lon05.marketo.com
-DOMAIN,app-lon06.marketo.com
-DOMAIN,app-lon07.marketo.com
-DOMAIN,app-lon08.marketo.com
 DOMAIN,app-sj01.marketo.com
-DOMAIN,app-sj02.marketo.com
-DOMAIN,app-sj03.marketo.com
-DOMAIN,app-sj04.marketo.com
-DOMAIN,app-sj05.marketo.com
-DOMAIN,app-sj06.marketo.com
-DOMAIN,app-sj07.marketo.com
-DOMAIN,app-sj08.marketo.com
-DOMAIN,app-sj09.marketo.com
-DOMAIN,app-sj10.marketo.com
-DOMAIN,app-sj11.marketo.com
-DOMAIN,app-sj13.marketo.com
-DOMAIN,app-sj14.marketo.com
-DOMAIN,app-sj15.marketo.com
-DOMAIN,app-sj16.marketo.com
-DOMAIN,app-sj17.marketo.com
-DOMAIN,app-sj19.marketo.com
-DOMAIN,app-sj20.marketo.com
-DOMAIN,app-sj21.marketo.com
-DOMAIN,app-sj22.marketo.com
-DOMAIN,app-sj24.marketo.com
-DOMAIN,app-sj25.marketo.com
-DOMAIN,app-sj28.marketo.com
-DOMAIN,app-sjf.marketo.com
-DOMAIN,app-sjg.marketo.com
-DOMAIN,app-sjh.marketo.com
-DOMAIN,app-sji.marketo.com
-DOMAIN,app-sjn.marketo.com
-DOMAIN,app-sjo.marketo.com
-DOMAIN,app-sjp.marketo.com
 DOMAIN,app-sjqe.marketo.com
 DOMAIN,app-sn01.marketo.com
 DOMAIN,app.adjust.net.in
@@ -27602,9 +27418,6 @@ DOMAIN,bayercaftdisplay369718976092.s.moatpixel.com
 DOMAIN,bayerusftdisplay331911571035.s.moatpixel.com
 DOMAIN,bc.marfeel.com
 DOMAIN,bcdn-god.we-stats.com
-DOMAIN,bd-nplb01.foresee.com
-DOMAIN,bd-nplb02.foresee.com
-DOMAIN,bd-nplb03.foresee.com
 DOMAIN,beacon-cdn-custom.walmart.com.akadns.net
 DOMAIN,beacon-cdn.walmart.com.akadns.net
 DOMAIN,beacon-eu-ams3.rubiconproject.com
@@ -28204,7 +28017,6 @@ DOMAIN,hybridclient.naiadsystems.com
 DOMAIN,hydra.alibaba.com
 DOMAIN,i.connatix.com
 DOMAIN,i.onthe.io
-DOMAIN,i.skimresources.com
 DOMAIN,i2i.jp
 DOMAIN,iabmap.evidon.com
 DOMAIN,iad.g.163.com
@@ -28389,7 +28201,6 @@ DOMAIN,lynx-prod-beacon-alb-498367235.us-east-1.elb.amazonaws.com
 DOMAIN,m.ib.sin1.geoadnxs.com
 DOMAIN,m.irs01.com
 DOMAIN,m.servedby-buysellads.com
-DOMAIN,m.skimresources.com
 DOMAIN,m.vpon.com
 DOMAIN,m.yap.yahoo.com
 DOMAIN,m1.torrenti.al
@@ -28615,7 +28426,6 @@ DOMAIN,owneriq.net.edgekey.net
 DOMAIN,p-kube.skimresources.com
 DOMAIN,p.adsymptotic.com
 DOMAIN,p.brid.tv
-DOMAIN,p.skimresources.com
 DOMAIN,p.webengage.com
 DOMAIN,p1.parsely.com
 DOMAIN,p102-clb.allstarcluster.com
@@ -28657,6 +28467,8 @@ DOMAIN,personalization.centech.glulive.com
 DOMAIN,pg-prebid-server-aws-ane1.rubiconproject.com
 DOMAIN,pg-prebid-server-aws-usw2.rubiconproject.com
 DOMAIN,pg-prebid-server.rubiconproject.com
+DOMAIN,pgdt.gtimg.com
+DOMAIN,pgdt.ugdtimg.com
 DOMAIN,pgpl.g5e.com
 DOMAIN,pgthetradedeskv275874568748.s.moatpixel.com
 DOMAIN,pgthetradedeskvideo910663478306.s.moatpixel.com
@@ -28723,10 +28535,7 @@ DOMAIN,prod-ash-beacon-1960876484.us-east-1.elb.amazonaws.com
 DOMAIN,prod-collecticon.outlookmobile.com
 DOMAIN,prod-dcs-eventlog.decagames.com
 DOMAIN,prod-defaulting-subscriptiontool.gismart.xyz
-DOMAIN,prod-m-node-1111.ssp.advertising.com
 DOMAIN,prod-m-node-1211.ssp.advertising.com
-DOMAIN,prod-m-node-2111.ssp.advertising.com
-DOMAIN,prod-m-node-3111.ssp.advertising.com
 DOMAIN,prod-pdx-beacon-1406086907.us-west-2.elb.amazonaws.com
 DOMAIN,prod.cloud.ogury.io
 DOMAIN,prod.pr.analytics.console.aws.a2z.com
@@ -28770,10 +28579,6 @@ DOMAIN,r.casalemedia.com.edgekey.net
 DOMAIN,r.mradx.net
 DOMAIN,r.popin.cc
 DOMAIN,r.remarketingpixel.com
-DOMAIN,r.skimresources.com
-DOMAIN,r1.visualwebsiteoptimizer.com
-DOMAIN,r2.visualwebsiteoptimizer.com
-DOMAIN,r3.visualwebsiteoptimizer.com
 DOMAIN,r8qs.adj.st
 DOMAIN,rambler.pushwoosh.com
 DOMAIN,rcn.asapp.com
@@ -28841,7 +28646,6 @@ DOMAIN,s.innovid.com.akadns.net
 DOMAIN,s.jsrdn.com
 DOMAIN,s.moatpixel.com
 DOMAIN,s.sharethis.com
-DOMAIN,s.skimresources.com
 DOMAIN,s.thebrighttag.com
 DOMAIN,s.tpctrust.com
 DOMAIN,s.update.rubiconproject.com
@@ -29007,20 +28811,6 @@ DOMAIN,sj-mknodepub.marketo.com
 DOMAIN,sj.ijinshan.com
 DOMAIN,sjrtp-cdn.marketo.com
 DOMAIN,sjrtp1.marketo.com
-DOMAIN,sjrtp2-cdn.marketo.com
-DOMAIN,sjrtp2.marketo.com
-DOMAIN,sjrtp3-cdn.marketo.com
-DOMAIN,sjrtp3.marketo.com
-DOMAIN,sjrtp4-cdn.marketo.com
-DOMAIN,sjrtp4.marketo.com
-DOMAIN,sjrtp5-cdn.marketo.com
-DOMAIN,sjrtp5.marketo.com
-DOMAIN,sjrtp6-cdn.marketo.com
-DOMAIN,sjrtp6.marketo.com
-DOMAIN,sjrtp7-cdn.marketo.com
-DOMAIN,sjrtp7.marketo.com
-DOMAIN,sjrtp8-cdn.marketo.com
-DOMAIN,sjrtp8.marketo.com
 DOMAIN,slapi-bts.logsss.com
 DOMAIN,slicktext.com
 DOMAIN,slog.trackingio.com
@@ -29053,6 +28843,7 @@ DOMAIN,sparkusdiscoverdcm781744349491.s.moatpixel.com
 DOMAIN,specialdeals.g5e.com
 DOMAIN,spire.aarki.net
 DOMAIN,splash-screen.voodoo-ads.io
+DOMAIN,splashqqlive.gtimg.com
 DOMAIN,spotxcdn.com.edgekey.net
 DOMAIN,sprint-srs-appopen.asapp.com
 DOMAIN,sprint.asapp.com
@@ -29155,7 +28946,6 @@ DOMAIN,synchroscript.deliveryengine.adswizz.com
 DOMAIN,t.appsflyer.com
 DOMAIN,t.global.yyapi.net
 DOMAIN,t.singular.net
-DOMAIN,t.skimresources.com
 DOMAIN,t.teads.tv.edgekey.net
 DOMAIN,t.vi-serve.com
 DOMAIN,tag.adincube.com
@@ -29309,6 +29099,7 @@ DOMAIN,us-west-2.prod.pr.analytics.console.aws.a2z.com
 DOMAIN,us-wf.taboola.com
 DOMAIN,us.dev.zeronaught.com
 DOMAIN,us.inmobi.koneomobiledsp.com
+DOMAIN,us.l.qq.com
 DOMAIN,us1-sdk.bluedot.io
 DOMAIN,userflows.ingest.crittercism.com
 DOMAIN,users.api.jeeng.com
@@ -29438,8 +29229,8 @@ DOMAIN,www.talkable.com
 DOMAIN,www.tapresearch.com
 DOMAIN,www.usefomo.com
 DOMAIN,www.zergnet.com
+DOMAIN,wxsnsdy.wxs.qq.com
 DOMAIN,x.fidelity-media.com
-DOMAIN,x.skimresources.com
 DOMAIN,xpig-dev.directservices.it
 DOMAIN,xpromo.g5e.com
 DOMAIN,yads.c.yimg.jp
@@ -29499,6 +29290,7 @@ DOMAIN-WILDCARD,*.ad*.zonaplus.tv
 DOMAIN-WILDCARD,*.ad-*.amazonaws.com
 DOMAIN-WILDCARD,*.ad-*.appacc.dbankedge.cn
 DOMAIN-WILDCARD,*.ad-host-backup-*.aliyuncs.com
+DOMAIN-WILDCARD,*.ad[1-5].udn.com
 DOMAIN-WILDCARD,*.adapi*.boomplaymusic.com
 DOMAIN-WILDCARD,*.adcounter*.uptolike.ru
 DOMAIN-WILDCARD,*.adcs-*.myappsget.com
@@ -29512,6 +29304,7 @@ DOMAIN-WILDCARD,*.ads*.textra.me
 DOMAIN-WILDCARD,*.ads-*-nfl.yinzcam.com
 DOMAIN-WILDCARD,*.ads-*.v.ssp.yahoo.com
 DOMAIN-WILDCARD,*.ads-dmp-collect.*.karrotmarket.com
+DOMAIN-WILDCARD,*.ads[135-7]-adnow.com
 DOMAIN-WILDCARD,*.adserver*.euroweeklynews.com
 DOMAIN-WILDCARD,*.adserver.*.yahoodns.net
 DOMAIN-WILDCARD,*.adv0*.msa.cdn.mediaset.net
@@ -29530,6 +29323,8 @@ DOMAIN-WILDCARD,*.analytics-*-nfl.yinzcam.com
 DOMAIN-WILDCARD,*.analytics-rollout-*.amazonaws.com
 DOMAIN-WILDCARD,*.analytics-v*.eip.telegraph.co.uk
 DOMAIN-WILDCARD,*.analytics.*.sky.com
+DOMAIN-WILDCARD,*.analytics.pipelife.[bdeis]e
+DOMAIN-WILDCARD,*.analytics.wienerberger.[bdes]e
 DOMAIN-WILDCARD,*.analyzer*.fc2.com
 DOMAIN-WILDCARD,*.api*.batmobi.net
 DOMAIN-WILDCARD,*.api*.batmobil.net
@@ -29559,6 +29354,7 @@ DOMAIN-WILDCARD,*.bi-eventtracker-*.amazonaws.com
 DOMAIN-WILDCARD,*.block.s*block.com
 DOMAIN-WILDCARD,*.broredir*s.site
 DOMAIN-WILDCARD,*.browser-intake-*-datadoghq.com
+DOMAIN-WILDCARD,*.bugs011[3689]1ko.com
 DOMAIN-WILDCARD,*.c*hit.zerkalo.io
 DOMAIN-WILDCARD,*.cdn*.swaxis.com
 DOMAIN-WILDCARD,*.cdn-*.gravityfield.ai
@@ -29568,6 +29364,8 @@ DOMAIN-WILDCARD,*.client.rum.*.amazonaws.com
 DOMAIN-WILDCARD,*.clog*.yuanfudao.com
 DOMAIN-WILDCARD,*.collect-elb-*.amazonaws.com
 DOMAIN-WILDCARD,*.collect-v*.51.la
+DOMAIN-WILDCARD,*.collect.calvinklein.[ailp]t
+DOMAIN-WILDCARD,*.collect.calvinklein.[bdeis]e
 DOMAIN-WILDCARD,*.counter*-yadro*-ru.unblocked.lol
 DOMAIN-WILDCARD,*.counter*.stat.ovh
 DOMAIN-WILDCARD,*.cpa1.ru
@@ -29602,6 +29400,7 @@ DOMAIN-WILDCARD,*.fanpingbi*.gaokao.com
 DOMAIN-WILDCARD,*.flurry.agentportal-*.yahoodns.net
 DOMAIN-WILDCARD,*.flurry.agentportal.*.yahoodns.net
 DOMAIN-WILDCARD,*.fp-*it*.fengkongcloud.com
+DOMAIN-WILDCARD,*.fr13110220[2-5]eur.click
 DOMAIN-WILDCARD,*.gameleads.ru
 DOMAIN-WILDCARD,*.gbxreport-*.wf.com
 DOMAIN-WILDCARD,*.gcw*.2liang.cn
@@ -29674,6 +29473,7 @@ DOMAIN-WILDCARD,*.mcs.*.tiktokv.com
 DOMAIN-WILDCARD,*.mediate-ios-*.hyprmx.com
 DOMAIN-WILDCARD,*.metric*.rediff.com
 DOMAIN-WILDCARD,*.metrics*.fitanalytics.com
+DOMAIN-WILDCARD,*.metrics.egencia.[abdis]e
 DOMAIN-WILDCARD,*.minitds-*.info
 DOMAIN-WILDCARD,*.mob*.novanewsapp.com
 DOMAIN-WILDCARD,*.mobiadvert*.livesportmedia.eu
@@ -29689,6 +29489,7 @@ DOMAIN-WILDCARD,*.mon-va*.capcutapi.com
 DOMAIN-WILDCARD,*.ms*.applvn.com
 DOMAIN-WILDCARD,*.mssdk*.capcutapi.com
 DOMAIN-WILDCARD,*.mtag-*.wedevs.com
+DOMAIN-WILDCARD,*.mxn19110220[1-35]nm.click
 DOMAIN-WILDCARD,*.n.2.1.js
 DOMAIN-WILDCARD,*.n.2.1.l60.js
 DOMAIN-WILDCARD,*.nelonenmedia-pmd-ads-*.nm-stream.nelonenmedia.fi
@@ -29733,6 +29534,7 @@ DOMAIN-WILDCARD,*.sdk.fra-*.braze.eu
 DOMAIN-WILDCARD,*.sensorsdata*.read.duokan.com
 DOMAIN-WILDCARD,*.skadsdkless.appsflyersdk.com
 DOMAIN-WILDCARD,*.sock*-goguardian.pusher.com
+DOMAIN-WILDCARD,*.sp[0-3].baidu.com
 DOMAIN-WILDCARD,*.spa-tracker*.spapi.io
 DOMAIN-WILDCARD,*.ssp*.rtb.beeline.ru
 DOMAIN-WILDCARD,*.st-*.dynamicyield.com
@@ -29744,6 +29546,7 @@ DOMAIN-WILDCARD,*.stats*.videonow.ru
 DOMAIN-WILDCARD,*.stats-*.p2pnow.ru
 DOMAIN-WILDCARD,*.stats.*.ronghub.com
 DOMAIN-WILDCARD,*.stats.*.rongnav.com
+DOMAIN-WILDCARD,*.stats.seat.[bdis]e
 DOMAIN-WILDCARD,*.stats2.*.fdnames.com
 DOMAIN-WILDCARD,*.stlog*-local.kakao.com
 DOMAIN-WILDCARD,*.suite*.linximpulse.net
@@ -29766,6 +29569,8 @@ DOMAIN-WILDCARD,*.tracking*.euroads.fi
 DOMAIN-WILDCARD,*.tracking-*.trnox.com
 DOMAIN-WILDCARD,*.tracking-v*.a.run.app
 DOMAIN-WILDCARD,*.tracking.*.miui.com
+DOMAIN-WILDCARD,*.tracking.[bhlu]t.se
+DOMAIN-WILDCARD,*.tracking[1-5].labcorp.com
 DOMAIN-WILDCARD,*.trk*.vidible.tv
 DOMAIN-WILDCARD,*.tw-726620180914.*.run.app
 DOMAIN-WILDCARD,*.u*.takru.com
@@ -29784,8 +29589,22 @@ DOMAIN-WILDCARD,*.v*.sitecounter.site
 DOMAIN-WILDCARD,*.v.tzbox*.xyz
 DOMAIN-WILDCARD,*.vipko.ru
 DOMAIN-WILDCARD,*.vitals-prod-*.run.app
+DOMAIN-WILDCARD,*.vonsieu[b-dm]toc.com
 DOMAIN-WILDCARD,*.w*statistics.info
 DOMAIN-WILDCARD,*.webhop.net
+DOMAIN-WILDCARD,*.webstt00[0-46-8]8.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[02-4679]4.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[1-589]2.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[1-8]9.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[1-9]0.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[137-9]5.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[2-7]1.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[235-8]3.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[35-7]7.onofficeom.com
+DOMAIN-WILDCARD,*.webstt00[4-9]6.onofficeom.com
+DOMAIN-WILDCARD,*.webstt0[01]0[2359].onofficeom.com
+DOMAIN-WILDCARD,*.webstt0[01]1[146].onofficeom.com
+DOMAIN-WILDCARD,*.webstt0[01][0-2]7.onofficeom.com
 DOMAIN-WILDCARD,*.www.fuze-hill*.xyz
 DOMAIN-WILDCARD,*.www.fuze-sea*.xyz
 DOMAIN-WILDCARD,*.xlog*-*.tiktokv.com
@@ -29807,6 +29626,7 @@ DOMAIN-WILDCARD,*register.appsflyersdk.com
 DOMAIN-WILDCARD,*two-gun-volley.pages.dev
 DOMAIN-WILDCARD,*vkcdnservice.appspot.com
 DOMAIN-WILDCARD,[ac].[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].com
+DOMAIN-WILDCARD,[impr-tx].skimresources.com
 DOMAIN-WILDCARD,a*.chajiaotong.com
 DOMAIN-WILDCARD,ac*.786ip.com
 DOMAIN-WILDCARD,ac*.faxingchina.com
@@ -29824,6 +29644,7 @@ DOMAIN-WILDCARD,ad*.zonaplus.tv
 DOMAIN-WILDCARD,ad-*.amazonaws.com
 DOMAIN-WILDCARD,ad-*.appacc.dbankedge.cn
 DOMAIN-WILDCARD,ad-host-backup-*.aliyuncs.com
+DOMAIN-WILDCARD,ad[1-5].udn.com
 DOMAIN-WILDCARD,adapi*.boomplaymusic.com
 DOMAIN-WILDCARD,adcounter*.uptolike.ru
 DOMAIN-WILDCARD,adcs-*.myappsget.com
@@ -29837,6 +29658,7 @@ DOMAIN-WILDCARD,ads*.textra.me
 DOMAIN-WILDCARD,ads-*-nfl.yinzcam.com
 DOMAIN-WILDCARD,ads-*.v.ssp.yahoo.com
 DOMAIN-WILDCARD,ads-dmp-collect.*.karrotmarket.com
+DOMAIN-WILDCARD,ads[135-7]-adnow.com
 DOMAIN-WILDCARD,adserver*.euroweeklynews.com
 DOMAIN-WILDCARD,adserver.*.yahoodns.net
 DOMAIN-WILDCARD,adv0*.msa.cdn.mediaset.net
@@ -29854,6 +29676,8 @@ DOMAIN-WILDCARD,analytics-*-nfl.yinzcam.com
 DOMAIN-WILDCARD,analytics-rollout-*.amazonaws.com
 DOMAIN-WILDCARD,analytics-v*.eip.telegraph.co.uk
 DOMAIN-WILDCARD,analytics.*.sky.com
+DOMAIN-WILDCARD,analytics.pipelife.[bdeis]e
+DOMAIN-WILDCARD,analytics.wienerberger.[bdes]e
 DOMAIN-WILDCARD,analyzer*.fc2.com
 DOMAIN-WILDCARD,anon1?gt[0-9][0-9][0-9][0-9][0-9][0-9]?com
 DOMAIN-WILDCARD,api*.batmobi.net
@@ -29862,7 +29686,17 @@ DOMAIN-WILDCARD,api*.moengage.com
 DOMAIN-WILDCARD,api-*.hismarttv.com
 DOMAIN-WILDCARD,api16-access-ttp*.tiktokpangle-b.us
 DOMAIN-WILDCARD,apiproxy-log-nlb-1f304af4d3ac01a4.elb.us-east-*.amazonaws.com
+DOMAIN-WILDCARD,app-ab[0-2][5-9].marketo.com
+DOMAIN-WILDCARD,app-ab[0-3][1-4].marketo.com
+DOMAIN-WILDCARD,app-ab[1-3]0.marketo.com
+DOMAIN-WILDCARD,app-ab[a-djkmq].marketo.com
 DOMAIN-WILDCARD,app-analytics-*.snapchat.com
+DOMAIN-WILDCARD,app-lon0[2-8].marketo.com
+DOMAIN-WILDCARD,app-sj[0-2][45].marketo.com
+DOMAIN-WILDCARD,app-sj[01][3679].marketo.com
+DOMAIN-WILDCARD,app-sj[02][28].marketo.com
+DOMAIN-WILDCARD,app-sj[12][01].marketo.com
+DOMAIN-WILDCARD,app-sj[f-in-p].marketo.com
 DOMAIN-WILDCARD,appanalysis*.banggood.com
 DOMAIN-WILDCARD,apple-*.le.com
 DOMAIN-WILDCARD,as*.prog.hu
@@ -29876,6 +29710,7 @@ DOMAIN-WILDCARD,bar*.shinobi.jp
 DOMAIN-WILDCARD,basvformu*.xyz
 DOMAIN-WILDCARD,batchlogging*-eu.truecaller.com
 DOMAIN-WILDCARD,batchlogging*-noneu.truecaller.com
+DOMAIN-WILDCARD,bd-nplb0[1-3].foresee.com
 DOMAIN-WILDCARD,bdcpro*.techweb.com.cn
 DOMAIN-WILDCARD,bdlm*.hc360.com
 DOMAIN-WILDCARD,beacons*.gvt3.com
@@ -29884,6 +29719,7 @@ DOMAIN-WILDCARD,bi-eventtracker-*.amazonaws.com
 DOMAIN-WILDCARD,block.s*block.com
 DOMAIN-WILDCARD,broredir*s.site
 DOMAIN-WILDCARD,browser-intake-*-datadoghq.com
+DOMAIN-WILDCARD,bugs011[3689]1ko.com
 DOMAIN-WILDCARD,c*hit.zerkalo.io
 DOMAIN-WILDCARD,cdn*.swaxis.com
 DOMAIN-WILDCARD,cdn-*.gravityfield.ai
@@ -29893,6 +29729,8 @@ DOMAIN-WILDCARD,client.rum.*.amazonaws.com
 DOMAIN-WILDCARD,clog*.yuanfudao.com
 DOMAIN-WILDCARD,collect-elb-*.amazonaws.com
 DOMAIN-WILDCARD,collect-v*.51.la
+DOMAIN-WILDCARD,collect.calvinklein.[ailp]t
+DOMAIN-WILDCARD,collect.calvinklein.[bdeis]e
 DOMAIN-WILDCARD,counter*-yadro*-ru.unblocked.lol
 DOMAIN-WILDCARD,counter*.stat.ovh
 DOMAIN-WILDCARD,creative*.bidease.com
@@ -29924,6 +29762,7 @@ DOMAIN-WILDCARD,fanpingbi*.gaokao.com
 DOMAIN-WILDCARD,flurry.agentportal-*.yahoodns.net
 DOMAIN-WILDCARD,flurry.agentportal.*.yahoodns.net
 DOMAIN-WILDCARD,fp-*it*.fengkongcloud.com
+DOMAIN-WILDCARD,fr13110220[2-5]eur.click
 DOMAIN-WILDCARD,fri[0-9].[0-9a-z_][0-9a-z_][0-9][0-9][0-9][0-9][0-9][0-9][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_].com
 DOMAIN-WILDCARD,fri[0-9].[0-9a-z_][0-9a-z_][0-9][0-9][0-9][0-9][0-9][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_].com
 DOMAIN-WILDCARD,fri[0-9].[0-9a-z_][0-9a-z_][0-9][0-9][0-9][0-9][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_].com
@@ -30006,6 +29845,7 @@ DOMAIN-WILDCARD,mcs.*.tiktokv.com
 DOMAIN-WILDCARD,mediate-ios-*.hyprmx.com
 DOMAIN-WILDCARD,metric*.rediff.com
 DOMAIN-WILDCARD,metrics*.fitanalytics.com
+DOMAIN-WILDCARD,metrics.egencia.[abdis]e
 DOMAIN-WILDCARD,minitds-*.info
 DOMAIN-WILDCARD,mob*.novanewsapp.com
 DOMAIN-WILDCARD,mobiadvert*.livesportmedia.eu
@@ -30033,6 +29873,7 @@ DOMAIN-WILDCARD,mon[0-9][0-9].[0-9a-z_][0-9a-z_][0-9][0-9a-z_][0-9a-z_][0-9a-z_]
 DOMAIN-WILDCARD,ms*.applvn.com
 DOMAIN-WILDCARD,mssdk*.capcutapi.com
 DOMAIN-WILDCARD,mtag-*.wedevs.com
+DOMAIN-WILDCARD,mxn19110220[1-35]nm.click
 DOMAIN-WILDCARD,nelonenmedia-pmd-ads-*.nm-stream.nelonenmedia.fi
 DOMAIN-WILDCARD,orbit*.lun.ua
 DOMAIN-WILDCARD,orderana*.spankbang.com
@@ -30047,12 +29888,14 @@ DOMAIN-WILDCARD,pixelapi-*.cs.mysamba.tv
 DOMAIN-WILDCARD,powa-ingest-prod-*.video-player.arcpublishing.com
 DOMAIN-WILDCARD,prebid-*.rubiconproject.com
 DOMAIN-WILDCARD,prebid-cache*.ifunny.co
+DOMAIN-WILDCARD,prod-m-node-[1-3]111.ssp.advertising.com
 DOMAIN-WILDCARD,production-adserver-*.amazonaws.com
 DOMAIN-WILDCARD,px*.mediahills.ru
 DOMAIN-WILDCARD,pxl-*.ozone.ru
 DOMAIN-WILDCARD,q*-publick.club
 DOMAIN-WILDCARD,qpb*.sohu.com
 DOMAIN-WILDCARD,quangcao-*.epicdn.me
+DOMAIN-WILDCARD,r[1-3].visualwebsiteoptimizer.com
 DOMAIN-WILDCARD,rb*.design.ru
 DOMAIN-WILDCARD,reachableads-av.*.amazonaws.com
 DOMAIN-WILDCARD,real*traf.ru
@@ -30083,7 +29926,10 @@ DOMAIN-WILDCARD,sat[0-9][0-9].[0-9a-z_][0-9a-z_][0-9][0-9a-z_][0-9a-z_][0-9a-z_]
 DOMAIN-WILDCARD,sdk-*.moengage.com
 DOMAIN-WILDCARD,sdk.fra-*.braze.eu
 DOMAIN-WILDCARD,sensorsdata*.read.duokan.com
+DOMAIN-WILDCARD,sjrtp[2-8]-cdn.marketo.com
+DOMAIN-WILDCARD,sjrtp[2-8].marketo.com
 DOMAIN-WILDCARD,sock*-goguardian.pusher.com
+DOMAIN-WILDCARD,sp[0-3].baidu.com
 DOMAIN-WILDCARD,spa-tracker*.spapi.io
 DOMAIN-WILDCARD,ssp*.rtb.beeline.ru
 DOMAIN-WILDCARD,st-*.dynamicyield.com
@@ -30095,6 +29941,7 @@ DOMAIN-WILDCARD,stats*.videonow.ru
 DOMAIN-WILDCARD,stats-*.p2pnow.ru
 DOMAIN-WILDCARD,stats.*.ronghub.com
 DOMAIN-WILDCARD,stats.*.rongnav.com
+DOMAIN-WILDCARD,stats.seat.[bdis]e
 DOMAIN-WILDCARD,stats2.*.fdnames.com
 DOMAIN-WILDCARD,stlog*-local.kakao.com
 DOMAIN-WILDCARD,suite*.linximpulse.net
@@ -30139,6 +29986,8 @@ DOMAIN-WILDCARD,tracking*.euroads.fi
 DOMAIN-WILDCARD,tracking-*.trnox.com
 DOMAIN-WILDCARD,tracking-v*.a.run.app
 DOMAIN-WILDCARD,tracking.*.miui.com
+DOMAIN-WILDCARD,tracking.[bhlu]t.se
+DOMAIN-WILDCARD,tracking[1-5].labcorp.com
 DOMAIN-WILDCARD,trk*.vidible.tv
 DOMAIN-WILDCARD,tue[0-9].[0-9a-z_][0-9a-z_][0-9][0-9][0-9][0-9][0-9][0-9][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_].com
 DOMAIN-WILDCARD,tue[0-9].[0-9a-z_][0-9a-z_][0-9][0-9][0-9][0-9][0-9][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_].com
@@ -30168,7 +30017,21 @@ DOMAIN-WILDCARD,v*-ad.video.yximgs.com
 DOMAIN-WILDCARD,v*.sitecounter.site
 DOMAIN-WILDCARD,v.tzbox*.xyz
 DOMAIN-WILDCARD,vitals-prod-*.run.app
+DOMAIN-WILDCARD,vonsieu[b-dm]toc.com
 DOMAIN-WILDCARD,w*statistics.info
+DOMAIN-WILDCARD,webstt00[0-46-8]8.onofficeom.com
+DOMAIN-WILDCARD,webstt00[02-4679]4.onofficeom.com
+DOMAIN-WILDCARD,webstt00[1-589]2.onofficeom.com
+DOMAIN-WILDCARD,webstt00[1-8]9.onofficeom.com
+DOMAIN-WILDCARD,webstt00[1-9]0.onofficeom.com
+DOMAIN-WILDCARD,webstt00[137-9]5.onofficeom.com
+DOMAIN-WILDCARD,webstt00[2-7]1.onofficeom.com
+DOMAIN-WILDCARD,webstt00[235-8]3.onofficeom.com
+DOMAIN-WILDCARD,webstt00[35-7]7.onofficeom.com
+DOMAIN-WILDCARD,webstt00[4-9]6.onofficeom.com
+DOMAIN-WILDCARD,webstt0[01]0[2359].onofficeom.com
+DOMAIN-WILDCARD,webstt0[01]1[146].onofficeom.com
+DOMAIN-WILDCARD,webstt0[01][0-2]7.onofficeom.com
 DOMAIN-WILDCARD,wed[0-9].[0-9a-z_][0-9a-z_][0-9][0-9][0-9][0-9][0-9][0-9][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_].com
 DOMAIN-WILDCARD,wed[0-9].[0-9a-z_][0-9a-z_][0-9][0-9][0-9][0-9][0-9][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_].com
 DOMAIN-WILDCARD,wed[0-9].[0-9a-z_][0-9a-z_][0-9][0-9][0-9][0-9][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_].com

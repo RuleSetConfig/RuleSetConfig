@@ -122,8 +122,8 @@
     },
     "reject_rule_set_policy": {
       "url": "repository:source/reject-rule-set.list",
-      "bytes": 8275,
-      "sha256": "a05408ce81dfb1650c5ebf4e0eedd893550dd506f288b7d1067f6c156ae8b479"
+      "bytes": 8516,
+      "sha256": "b50a1ca892afc1540d1f9cf2169f95942ec8d76e0ebf664f7ef2a6d8fe620997"
     },
     "reject_upstream_notice": {
       "url": "repository:source/reject-upstream-NOTICE.md",
@@ -169,12 +169,12 @@
       "sha256": "035765583a4bdfc4158b0e8d4af68e2f01fe4ed01878d0b817fefc945782f654"
     },
     "REJECT-RULE-SET.list": {
-      "bytes": 1048563,
-      "sha256": "88055a25c1373a713fbef3cfbe49144885f4cbcbbc82beaa47e19e2d484c1d87"
+      "bytes": 1045257,
+      "sha256": "a26a011179d7bbeee5200deb0338a5899edcd483d2c426ac5842464a67064fe4"
     },
     "REJECT-RULE-SET.srs": {
-      "bytes": 286561,
-      "sha256": "028aa002071ee4fb5024f6dd1801b78be727c940646b8126f12d4c401251cc90"
+      "bytes": 286616,
+      "sha256": "a0f24850e4dd6b67c5fa8ff36f80dc594730d4b724b6cf1b33124c2b3d65c91b"
     }
   },
   "filter": {
@@ -184,13 +184,27 @@
       "suffix": 1,
       "exact": 0,
       "patterns": 2033,
-      "total": 31452,
+      "total": 31459,
       "partitions": {
         "REJECT-DOMAIN-SET": 1,
         "REJECT-IP-SET": 1262,
-        "REJECT-RULE-SET": 30189
+        "REJECT-RULE-SET": 30196
       },
-      "scope_compaction": null,
+      "scope_compaction": {
+        "schema": 1,
+        "source_rules": 30196,
+        "published_rules": 30008,
+        "rules_removed": 188,
+        "source_bytes": 1048741,
+        "published_bytes": 1045257,
+        "certificate_groups": 44,
+        "exact_groups": 16,
+        "suffix_groups": 28,
+        "source_inventory_sha256": "b573e0835738d6307b3cecd514bdc4928e096f41bade75208f838defb3db06da",
+        "expanded_inventory_sha256": "b573e0835738d6307b3cecd514bdc4928e096f41bade75208f838defb3db06da",
+        "proof": "exact finite character-class union with complete inverse expansion",
+        "new_matching_scope": 0
+      },
       "application_scope": {
         "schema": 1,
         "policy_sha256": "95e5704068e1affe6e713afc11452e88ed66311dbe09c8c24ca2e17553952cad",
@@ -370,7 +384,7 @@
       "rule_set_policy": {
         "mode": "maintained-and-upstream",
         "source": "reject-rule-set.list",
-        "policy_sha256": "a05408ce81dfb1650c5ebf4e0eedd893550dd506f288b7d1067f6c156ae8b479",
+        "policy_sha256": "b50a1ca892afc1540d1f9cf2169f95942ec8d76e0ebf664f7ef2a6d8fe620997",
         "upstream_rule_imports": [
           "filter_1.txt",
           "filter_2.txt"
@@ -380,7 +394,7 @@
           "protected_suffixes": 1955,
           "omitted_suffixes": 180646
         },
-        "inventory_sha256": "5d109ecfbc029985988f5501a58a738a75bc8cfcfb71d04c6387fadc7d32b433"
+        "inventory_sha256": "b573e0835738d6307b3cecd514bdc4928e096f41bade75208f838defb3db06da"
       },
       "rule_selection": null,
       "upstream_rule_projection": {
