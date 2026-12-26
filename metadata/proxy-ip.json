@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "proxy-ip",
   "generator": {
-    "sing_box": "1.14.4"
+    "sing_box": "1.14.11"
   },
   "sources": {
     "google": {
@@ -23,7 +23,7 @@
     "meta": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
       "bytes": 63060,
-      "sha256": "9b403a60aed3b5cc5b4589d4a06cfcba48141bb00f6978a2929c3587f5fbd1a3",
+      "sha256": "f9856e1af78ee4751af6b1447874ace3f625442c89c9afcf52c8b94efc7bace1",
       "representation": "canonical RIPEstat resource, query interval and prefix timelines"
     },
     "curated": {
@@ -83,7 +83,7 @@
     ],
     "meta": {
       "asn": 32934,
-      "query_endtime": "2026-12-25T16:00:00",
+      "query_endtime": "2026-12-26T00:00:00",
       "observed_prefixes": 550,
       "active_prefixes": 544
     },
