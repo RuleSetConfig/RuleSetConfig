@@ -26,13 +26,18 @@ fingerprints and output hashes.
 
 ### Formats and compatibility
 
+The Surge profile targets [Mac 6.13.1](https://nssurge.com/support/mac/release-notes)
+and [iOS 6.1.1](https://apps.apple.com/app/id1442620678) stable releases.
+The [nested rule-set syntax](https://manual.nssurge.com/rules/ruleset.html)
+is checked statically. Confirm policy order in the client after importing.
+
 - Load `*-DOMAIN-SET.list` through Surge `DOMAIN-SET`. A bare hostname matches
   exactly; a leading dot matches the apex and its descendants.
 - Load `*-RULE-SET.list` and `*-IP-SET.list` through Surge `RULE-SET`. `IP-SET`
   is the repository's file naming convention.
 - Subscribe to `.srs` files as remote binary rule sets in sing-box. They use
   [format version 5](https://sing-box.sagernet.org/configuration/rule-set/source-format/),
-  which requires sing-box 1.14.0 or later. Builds and native checks pin 1.14.4 in the
+  which requires sing-box 1.14.0 or later. Builds and native checks pin 1.14.11 in the
   [shared compiler action](.github/actions/setup-sing-box/action.yml).
 - `DOMAIN-KEYWORD` matches a substring. Dots remain literal characters:
   `qq.com` can also match `notqq.com` and `qq.com.invalid`. A dotted keyword
@@ -134,8 +139,10 @@ suffixes, keywords and logical AND conditions for REJECT-RULE-SET. The daily
 build also converts hostname rules from the AdGuard DNS filter (filter 1)
 and the AdAway Default Blocklist (filter 2).
 Suffixes include their apex and descendants while preserving hostname boundaries;
-for example, e.qq.com does not match qzone.qq.com or live.qq.com. Each AND
-requires both keyword conditions to match. The source's condition order is preserved in the generated text, while semantic verification treats equivalent
+for example, e.qq.com does not match qzone.qq.com or live.qq.com. All conditions in an AND must match.
+The maintained rules combine either two hostname keywords or a destination
+ASN, TCP and destination port 25641. A broader keyword can independently
+reject the same request. The source's condition order is preserved in the generated text, while semantic verification treats equivalent
 AND orderings alike.
 
 The published `REJECT-RULE-SET.list` is limited to 1 MiB (1,048,576 bytes)
@@ -256,13 +263,22 @@ change bypasses only that size guard; semantic validation still applies.
 
 ## Maintenance and validation
 
+Run `python3 scripts/audit-routing.py` to see the rejection byte budget,
+omitted suffix count and examples of overlapping keyword policies.
+The audit checks literal substring containment and two-keyword conjunctions.
+It cannot predict the final action without the client profile. For example,
+`misc.fqnovel.com` matches both a rejection conjunction and a DIRECT keyword.
+Review the order of those policies before adding an exception.
+See the [ranking attribution](source/ranked-domain-NOTICE.md).
+
+
 Edit the authoritative inputs in `source/`, then regenerate every affected
 `.list`, `.srs` and manifest together. Keyword changes also need the matching
 brand scope and review evidence. Use the relevant workflow's commands to build
 isolated candidates and review the resulting diff before publication.
 
 Local checks require Python 3.11 or later, Rust 1.85 or later with Cargo, and the
-pinned sing-box 1.14.4 executable on `PATH`. Dependency versions are locked in
+pinned sing-box 1.14.11 executable on `PATH`. Dependency versions are locked in
 [Cargo.lock](rust/ruleset-core/Cargo.lock). The core checks are:
 
 ```sh

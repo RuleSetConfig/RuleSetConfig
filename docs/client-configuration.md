@@ -5,6 +5,11 @@ proxy policy, outbound tags and real-address DNS server where appropriate.
 
 ## Surge
 
+The Surge profile targets [Mac 6.13.1](https://nssurge.com/support/mac/release-notes)
+and [iOS 6.1.1](https://apps.apple.com/app/id1442620678) stable releases.
+The [nested rule-set syntax](https://manual.nssurge.com/rules/ruleset.html)
+is checked statically. Confirm policy order in the client after importing.
+
 Merge these `[Rule]` and `[Ruleset]` sections into the existing profile, using
 its configured `PROXY` policy. They include the local direct exceptions,
 pre-matching rejection, STUN rule, IP stages and the later `RESOLVE` group.
@@ -69,7 +74,7 @@ STUN is configured locally in `REJECT_SET`. The `RESOLVE` group references
 ## sing-box
 
 The published binaries use rule-set format version 5 and require sing-box 1.14.0
-or later. Builds use a checksum-verified 1.14.4 compiler.
+or later. Builds use a checksum-verified 1.14.11 compiler.
 The route fragment requires existing `proxy`, `direct` and `dns-real` tags.
 
 ```json

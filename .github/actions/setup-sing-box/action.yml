@@ -5,11 +5,11 @@ inputs:
   version:
     description: sing-box version without the leading v
     required: false
-    default: "1.14.4"
+    default: "1.14.11"
   sha256:
     description: SHA-256 of the Linux amd64 release archive
     required: false
-    default: "699a1b510aa4396b2176d32d1181920399ebf1e267835da6f3b598d0f7c24968"
+    default: "4ee312005becc6cdb9315508f42238d2908eac62cde895d2000aa278ec7feeec"
 
 outputs:
   version:
