@@ -8,12 +8,12 @@
     "apnic": {
       "url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest",
       "bytes": 4377143,
-      "sha256": "5b89a2cee0e77d6b12e2c472658b58de7b6d2dd56593608fc6d52244f6bd7d62"
+      "sha256": "69b3ae25438301fa331eaefca93cb35a2db59586023072a293026ad051fb8dd2"
     },
     "apnic_md5": {
       "url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest.md5",
       "bytes": 64,
-      "sha256": "0df6b6e0756aabda048217de5e1117823a40de972fc3279b6c6a09e04e369922"
+      "sha256": "fc0d026a121618e1cc29c3fb7a7ec184313f91416f4fc5c970871d4df53e2452"
     }
   },
   "outputs": {
@@ -33,7 +33,7 @@
       "assigned"
     ],
     "country_semantics": "organisation allocation/assignment country; not physical geolocation",
-    "serial": "20261225",
+    "serial": "20261226",
     "start_date": "19830613",
     "end_date": "20261224",
     "utc_offset": "+1000",
