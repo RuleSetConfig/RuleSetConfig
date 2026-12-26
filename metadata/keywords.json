@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "keywords",
   "generator": {
-    "sing_box": "1.14.4"
+    "sing_box": "1.14.11"
   },
   "scope_compaction": {
     "proxy": {
